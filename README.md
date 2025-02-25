@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lithuanian Tax Spending Transparency
 
-## Getting Started
+A web application that visualizes Lithuanian tax spending with full transparency, holding all 141 Seimas members accountable. Built with Next.js, TypeScript, and SQLite (via sql.js).
 
-First, run the development server:
+## Features
 
+- Hierarchical visualization of tax spending (sectors → subcategories → transactions)
+- Interactive charts:
+  - Bar charts showing spending by sector
+  - Scatter plots with MP photos showing spending patterns
+- MP accountability tracking with photos and details (all 141 Seimas members)
+- Real-time filtering by sector, MP, and date
+- Animated transitions using Framer Motion
+- Client-side SQLite database using sql.js
+- Transactions down to €0.50 (e.g., single pencil)
+
+## Prerequisites
+
+- Node.js 18.x or later
+- npm 9.x or later
+- Git
+
+## Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/gov.git
+   cd gov
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Generate sample data:
+   ```bash
+   # This will:
+   # 1. Download sql.js WebAssembly files
+   # 2. Generate 141 sample MPs
+   # 3. Create the SQLite database
+   npm run build
+   ```
+
+## Development
+
+Run the development server:
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Data Sources
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application can use data from:
+- LietuvosFinansai.lt for budget data
+- www.lrs.lt for MP details
 
-## Learn More
+To use real data instead of sample data:
+```bash
+npm run scrape-data
+```
 
-To learn more about Next.js, take a look at the following resources:
+The scraped data will be saved as JSON files in the `data` directory and automatically converted to SQLite format.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Building for Production
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Build the static site:
+```bash
+npm run build
+```
 
-## Deploy on Vercel
+The output will be in the `out` directory.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment to GitHub Pages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Create a new repository on GitHub named `gov`
+
+2. Initialize Git and push to GitHub:
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit"
+   git branch -M main
+   git remote add origin https://github.com/yourusername/gov.git
+   git push -u origin main
+   ```
+
+3. Deploy to GitHub Pages:
+   ```bash
+   npm run deploy
+   ```
+
+The site will be available at `https://yourusername.github.io/gov`
+
+## Project Structure
+
+```
+gov/
+├── src/
+│   ├── app/                    # Next.js app directory
+│   │   ├── page.tsx           # Main page
+│   │   └── sectors/[sector]/  # Individual sector pages
+│   ├── components/            # React components
+│   │   ├── Filters.tsx       # Filtering interface
+│   │   ├── SectorChart.tsx   # Sector visualization
+│   │   └── TransactionList.tsx # Transaction display
+│   └── lib/                   # Utilities
+│       ├── db.ts             # Database operations
+│       └── types.ts          # TypeScript types
+├── scripts/
+│   ├── download-sql-wasm.ts  # Download sql.js files
+│   ├── generate-sample-mps.ts # Generate MP data
+│   ├── generate-db.ts        # Create SQLite database
+│   └── scrape-data.ts        # Web scraping script
+└── public/                   # Static files
+    └── transactions.db       # SQLite database
+```
+
+## License
+
+MIT

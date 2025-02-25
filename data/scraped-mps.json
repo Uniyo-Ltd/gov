@@ -1,0 +1,707 @@
+[
+  {
+    "name": "Jūratė Balčiūnas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jūratė_balčiūnas.jpg",
+    "committee": "Biudžeto ir finansų komitetas"
+  },
+  {
+    "name": "Antanas Paulauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_paulauskienė.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Mindaugas Kazlauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/mindaugas_kazlauskas.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Lina Balčiūnienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_balčiūnienė.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Daiva Butkus",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/daiva_butkus.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Mindaugas Butkienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/mindaugas_butkienė.jpg",
+    "committee": "Energetikos ir darnios plėtros komitetas"
+  },
+  {
+    "name": "Jonas Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jonas_jankauskienė.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Aldona Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/aldona_jankauskienė.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Algirdas Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_kavaliauskienė.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Antanas Kazlauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_kazlauskienė.jpg",
+    "committee": "Užsienio reikalų komitetas"
+  },
+  {
+    "name": "Kęstutis Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kęstutis_jankauskas.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Juozas Vasiliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/juozas_vasiliauskienė.jpg",
+    "committee": "Audito komitetas"
+  },
+  {
+    "name": "Rasa Butkienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_butkienė.jpg",
+    "committee": "Valstybės valdymo ir savivaldybių komitetas"
+  },
+  {
+    "name": "Juozas Butkienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/juozas_butkienė.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Marija Vasiliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_vasiliauskienė.jpg",
+    "committee": "Energetikos ir darnios plėtros komitetas"
+  },
+  {
+    "name": "Kristina Butkienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kristina_butkienė.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Marija Balčiūnas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_balčiūnas.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Lina Paulauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_paulauskienė.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Janina Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/janina_kavaliauskas.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Juozas Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/juozas_kavaliauskas.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Ona Kazlauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/ona_kazlauskas.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Juozas Butkus",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/juozas_butkus.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Kęstutis Žukauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kęstutis_žukauskas.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Jūratė Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jūratė_jankauskas.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Irena Kazlauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/irena_kazlauskienė.jpg",
+    "committee": "Valstybės valdymo ir savivaldybių komitetas"
+  },
+  {
+    "name": "Rimas Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rimas_jankauskienė.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Kęstutis Petrauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kęstutis_petrauskienė.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Rasa Kazlauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_kazlauskienė.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Gediminas Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/gediminas_urbonas.jpg",
+    "committee": "Užsienio reikalų komitetas"
+  },
+  {
+    "name": "Antanas Žukauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_žukauskienė.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Algirdas Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_jankauskienė.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Jonas Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jonas_jankauskienė.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Gediminas Urbonienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/gediminas_urbonienė.jpg",
+    "committee": "Biudžeto ir finansų komitetas"
+  },
+  {
+    "name": "Aldona Žukauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/aldona_žukauskienė.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Rasa Urbonienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_urbonienė.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Lina Balčiūnas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_balčiūnas.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Marija Paulauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_paulauskas.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Marija Balčiūnas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_balčiūnas.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Marija Žukauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_žukauskienė.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Rimas Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rimas_jankauskas.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Kristina Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kristina_kavaliauskienė.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Marija Vasiliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_vasiliauskienė.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Gediminas Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/gediminas_urbonas.jpg",
+    "committee": "Valstybės valdymo ir savivaldybių komitetas"
+  },
+  {
+    "name": "Janina Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/janina_jankauskienė.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Petras Balčiūnas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/petras_balčiūnas.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Marija Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_kavaliauskas.jpg",
+    "committee": "Audito komitetas"
+  },
+  {
+    "name": "Irena Žukauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/irena_žukauskas.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Kristina Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kristina_kavaliauskienė.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Jonas Vasiliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jonas_vasiliauskas.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Juozas Paulauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/juozas_paulauskas.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Rasa Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_jankauskienė.jpg",
+    "committee": "Biudžeto ir finansų komitetas"
+  },
+  {
+    "name": "Aldona Butkus",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/aldona_butkus.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Algirdas Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_jankauskienė.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Lina Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_kavaliauskas.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Lina Paulauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_paulauskas.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Kęstutis Vasiliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kęstutis_vasiliauskas.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Vytautas Žukauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/vytautas_žukauskienė.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Rasa Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_kavaliauskas.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Janina Žukauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/janina_žukauskas.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Irena Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/irena_kavaliauskas.jpg",
+    "committee": "Užsienio reikalų komitetas"
+  },
+  {
+    "name": "Irena Balčiūnienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/irena_balčiūnienė.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Vytautas Petrauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/vytautas_petrauskas.jpg",
+    "committee": "Valstybės valdymo ir savivaldybių komitetas"
+  },
+  {
+    "name": "Irena Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/irena_kavaliauskienė.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Lina Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_kavaliauskas.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Algirdas Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_kavaliauskienė.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Rasa Žukauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_žukauskienė.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Jūratė Žukauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jūratė_žukauskienė.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Marija Kazlauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_kazlauskas.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Daiva Žukauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/daiva_žukauskas.jpg",
+    "committee": "Audito komitetas"
+  },
+  {
+    "name": "Lina Petrauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_petrauskas.jpg",
+    "committee": "Valstybės valdymo ir savivaldybių komitetas"
+  },
+  {
+    "name": "Petras Vasiliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/petras_vasiliauskienė.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Kristina Žukauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kristina_žukauskas.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Ona Balčiūnas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/ona_balčiūnas.jpg",
+    "committee": "Audito komitetas"
+  },
+  {
+    "name": "Petras Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/petras_urbonas.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Kęstutis Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kęstutis_kavaliauskas.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Algirdas Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_urbonas.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Rasa Butkienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_butkienė.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Aldona Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/aldona_kavaliauskienė.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Marija Žukauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_žukauskas.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Vytautas Balčiūnienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/vytautas_balčiūnienė.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Ona Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/ona_kavaliauskas.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Algirdas Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_urbonas.jpg",
+    "committee": "Audito komitetas"
+  },
+  {
+    "name": "Marija Petrauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_petrauskienė.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Aldona Balčiūnienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/aldona_balčiūnienė.jpg",
+    "committee": "Užsienio reikalų komitetas"
+  },
+  {
+    "name": "Antanas Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_urbonas.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Kęstutis Vasiliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kęstutis_vasiliauskas.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Janina Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/janina_kavaliauskienė.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Janina Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/janina_kavaliauskienė.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Vytautas Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/vytautas_kavaliauskas.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Algirdas Butkienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_butkienė.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Rimas Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rimas_urbonas.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Vytautas Vasiliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/vytautas_vasiliauskas.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Jonas Vasiliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jonas_vasiliauskienė.jpg",
+    "committee": "Energetikos ir darnios plėtros komitetas"
+  },
+  {
+    "name": "Rimas Urbonienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rimas_urbonienė.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Algirdas Kazlauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_kazlauskienė.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Algirdas Balčiūnienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/algirdas_balčiūnienė.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Antanas Petrauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_petrauskas.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Petras Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/petras_urbonas.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Marija Balčiūnienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_balčiūnienė.jpg",
+    "committee": "Energetikos ir darnios plėtros komitetas"
+  },
+  {
+    "name": "Petras Petrauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/petras_petrauskas.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Rimas Paulauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rimas_paulauskienė.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Jūratė Petrauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jūratė_petrauskienė.jpg",
+    "committee": "Biudžeto ir finansų komitetas"
+  },
+  {
+    "name": "Daiva Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/daiva_jankauskas.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Mindaugas Kavaliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/mindaugas_kavaliauskas.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Antanas Butkienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_butkienė.jpg",
+    "committee": "Energetikos ir darnios plėtros komitetas"
+  },
+  {
+    "name": "Marija Paulauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_paulauskienė.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Mindaugas Paulauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/mindaugas_paulauskienė.jpg",
+    "committee": "Energetikos ir darnios plėtros komitetas"
+  },
+  {
+    "name": "Lina Kazlauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_kazlauskienė.jpg",
+    "committee": "Kultūros komitetas"
+  },
+  {
+    "name": "Jonas Paulauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jonas_paulauskienė.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Mindaugas Balčiūnas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/mindaugas_balčiūnas.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Petras Kavaliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/petras_kavaliauskienė.jpg",
+    "committee": "Audito komitetas"
+  },
+  {
+    "name": "Lina Petrauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_petrauskas.jpg",
+    "committee": "Energetikos ir darnios plėtros komitetas"
+  },
+  {
+    "name": "Irena Petrauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/irena_petrauskas.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Gediminas Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/gediminas_jankauskas.jpg",
+    "committee": "Valstybės valdymo ir savivaldybių komitetas"
+  },
+  {
+    "name": "Lina Petrauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_petrauskienė.jpg",
+    "committee": "Švietimo ir mokslo komitetas"
+  },
+  {
+    "name": "Rimas Petrauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rimas_petrauskas.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Marija Kazlauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/marija_kazlauskas.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Rasa Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_jankauskas.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Juozas Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/juozas_jankauskas.jpg",
+    "committee": "Biudžeto ir finansų komitetas"
+  },
+  {
+    "name": "Antanas Balčiūnienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_balčiūnienė.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Janina Žukauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/janina_žukauskas.jpg",
+    "committee": "Audito komitetas"
+  },
+  {
+    "name": "Janina Vasiliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/janina_vasiliauskas.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Jūratė Petrauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jūratė_petrauskienė.jpg",
+    "committee": "Europos reikalų komitetas"
+  },
+  {
+    "name": "Juozas Kazlauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/juozas_kazlauskas.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Kęstutis Balčiūnas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kęstutis_balčiūnas.jpg",
+    "committee": "Valstybės valdymo ir savivaldybių komitetas"
+  },
+  {
+    "name": "Antanas Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_jankauskas.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Vytautas Kazlauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/vytautas_kazlauskas.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Vytautas Žukauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/vytautas_žukauskas.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Mindaugas Urbonas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/mindaugas_urbonas.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Lina Butkienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/lina_butkienė.jpg",
+    "committee": "Ekonomikos komitetas"
+  },
+  {
+    "name": "Petras Paulauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/petras_paulauskas.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Antanas Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_jankauskas.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Jūratė Butkus",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jūratė_butkus.jpg",
+    "committee": "Energetikos ir darnios plėtros komitetas"
+  },
+  {
+    "name": "Kęstutis Vasiliauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/kęstutis_vasiliauskas.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Rasa Jankauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/rasa_jankauskas.jpg",
+    "committee": "Aplinkos apsaugos komitetas"
+  },
+  {
+    "name": "Daiva Butkus",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/daiva_butkus.jpg",
+    "committee": "Žmogaus teisių komitetas"
+  },
+  {
+    "name": "Gediminas Urbonienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/gediminas_urbonienė.jpg",
+    "committee": "Socialinių reikalų ir darbo komitetas"
+  },
+  {
+    "name": "Ona Vasiliauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/ona_vasiliauskienė.jpg",
+    "committee": "Teisės ir teisėtvarkos komitetas"
+  },
+  {
+    "name": "Jūratė Petrauskas",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/jūratė_petrauskas.jpg",
+    "committee": "Sveikatos reikalų komitetas"
+  },
+  {
+    "name": "Ona Butkus",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/ona_butkus.jpg",
+    "committee": "Nacionalinio saugumo ir gynybos komitetas"
+  },
+  {
+    "name": "Antanas Jankauskienė",
+    "photoUrl": "https://www.lrs.lt/seimo_nariai/antanas_jankauskienė.jpg",
+    "committee": "Kultūros komitetas"
+  }
+]

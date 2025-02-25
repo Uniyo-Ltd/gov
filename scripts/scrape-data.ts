@@ -1,0 +1,171 @@
+import { promises as fs } from 'fs';
+import { dirname, join } from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+interface MP {
+  name: string;
+  photoUrl: string;
+  committee: string;
+}
+
+interface Transaction {
+  amount: number;
+  description: string;
+  date: string;
+  mpName: string;
+  goal: string;
+  timeline: string;
+  company: string;
+  sector: string;
+  subcategory: string;
+}
+
+// Lithuanian name components for generating realistic names
+const firstNames = [
+  'Jonas', 'Petras', 'Antanas', 'Juozas', 'Vytautas',
+  'Mindaugas', 'Algirdas', 'Gediminas', 'Kęstutis', 'Rimas',
+  'Ona', 'Marija', 'Janina', 'Irena', 'Aldona',
+  'Daiva', 'Rasa', 'Jūratė', 'Kristina', 'Lina'
+];
+
+const lastNames = [
+  'Kazlauskas', 'Petrauskas', 'Jankauskas', 'Butkus', 'Paulauskas',
+  'Vasiliauskas', 'Žukauskas', 'Urbonas', 'Kavaliauskas', 'Balčiūnas',
+  'Kazlauskienė', 'Petrauskienė', 'Jankauskienė', 'Butkienė', 'Paulauskienė',
+  'Vasiliauskienė', 'Žukauskienė', 'Urbonienė', 'Kavaliauskienė', 'Balčiūnienė'
+];
+
+const committees = [
+  'Aplinkos apsaugos komitetas',
+  'Audito komitetas',
+  'Biudžeto ir finansų komitetas',
+  'Ekonomikos komitetas',
+  'Energetikos ir darnios plėtros komitetas',
+  'Europos reikalų komitetas',
+  'Kultūros komitetas',
+  'Nacionalinio saugumo ir gynybos komitetas',
+  'Socialinių reikalų ir darbo komitetas',
+  'Sveikatos reikalų komitetas',
+  'Švietimo ir mokslo komitetas',
+  'Teisės ir teisėtvarkos komitetas',
+  'Užsienio reikalų komitetas',
+  'Valstybės valdymo ir savivaldybių komitetas',
+  'Žmogaus teisių komitetas'
+];
+
+const sectors = [
+  'Transportas',
+  'Švietimas',
+  'Sveikatos apsauga',
+  'Socialinė apsauga',
+  'Aplinkos apsauga',
+  'Kultūra',
+  'Viešasis saugumas',
+  'Ekonomika',
+  'Žemės ūkis'
+];
+
+const subcategories = {
+  'Transportas': ['Kuras', 'Automobilių nuoma', 'Viešasis transportas', 'Taksi paslaugos'],
+  'Švietimas': ['Mokymo priemonės', 'Konferencijos', 'Seminarai', 'Kvalifikacijos kėlimas'],
+  'Sveikatos apsauga': ['Medicininės paslaugos', 'Vaistai', 'Sveikatos draudimas'],
+  'Socialinė apsauga': ['Socialinė parama', 'Pensijos', 'Pašalpos'],
+  'Aplinkos apsauga': ['Atliekų tvarkymas', 'Žalioji energija', 'Aplinkosauga'],
+  'Kultūra': ['Renginiai', 'Muziejai', 'Teatrai', 'Koncertai'],
+  'Viešasis saugumas': ['Apsaugos paslaugos', 'Saugos sistemos', 'Mokymai'],
+  'Ekonomika': ['Konsultacijos', 'Tyrimai', 'Analizės'],
+  'Žemės ūkis': ['Ūkio technika', 'Sėklos', 'Trąšos']
+};
+
+const companies = [
+  'UAB "Lietuvos energija"',
+  'AB "Lietuvos geležinkeliai"',
+  'UAB "Maxima LT"',
+  'AB "Telia Lietuva"',
+  'UAB "Vilniaus viešasis transportas"',
+  'UAB "Bitė Lietuva"',
+  'AB "Lietuvos paštas"',
+  'UAB "Circle K Lietuva"',
+  'UAB "Rimi Lietuva"',
+  'UAB "Kesko Senukai Lithuania"'
+];
+
+function generateRandomMP(): MP {
+  const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+  const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+  const committee = committees[Math.floor(Math.random() * committees.length)];
+  
+  return {
+    name: `${firstName} ${lastName}`,
+    photoUrl: `https://www.lrs.lt/seimo_nariai/${firstName.toLowerCase()}_${lastName.toLowerCase()}.jpg`,
+    committee
+  };
+}
+
+function generateRandomDate(start: Date, end: Date): string {
+  const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
+  return date.toISOString().split('T')[0];
+}
+
+function generateRandomTransaction(mp: MP): Transaction {
+  const sector = sectors[Math.floor(Math.random() * sectors.length)];
+  const subcategoriesForSector = subcategories[sector as keyof typeof subcategories];
+  const subcategory = subcategoriesForSector[Math.floor(Math.random() * subcategoriesForSector.length)];
+  
+  // Generate amount between 0.50 and 1000.00 EUR
+  const amount = Math.round((Math.random() * 999.50 + 0.50) * 100) / 100;
+  
+  return {
+    amount,
+    description: `${subcategory} - ${sector}`,
+    date: generateRandomDate(new Date('2024-01-01'), new Date('2024-02-25')),
+    mpName: mp.name,
+    goal: 'Parlamentinė veikla',
+    timeline: '2024 m. I ketvirtis',
+    company: companies[Math.floor(Math.random() * companies.length)],
+    sector,
+    subcategory
+  };
+}
+
+async function generateSampleData() {
+  console.log('Generating sample data...');
+  
+  try {
+    // Generate 141 unique MPs
+    const mps: MP[] = Array.from({ length: 141 }, () => generateRandomMP());
+    
+    // Generate 1000 transactions
+    const transactions: Transaction[] = [];
+    for (let i = 0; i < 1000; i++) {
+      const mp = mps[Math.floor(Math.random() * mps.length)];
+      transactions.push(generateRandomTransaction(mp));
+    }
+    
+    // Create data directory
+    const dataDir = join(__dirname, '../data');
+    await fs.mkdir(dataDir, { recursive: true });
+    
+    // Save data
+    await fs.writeFile(
+      join(dataDir, 'scraped-mps.json'),
+      JSON.stringify(mps, null, 2)
+    );
+    
+    await fs.writeFile(
+      join(dataDir, 'scraped-transactions.json'),
+      JSON.stringify(transactions, null, 2)
+    );
+    
+    console.log('Sample data generated successfully');
+    console.log(`Generated ${mps.length} MPs and ${transactions.length} transactions`);
+    
+  } catch (error) {
+    console.error('Failed to generate sample data:', error);
+    process.exit(1);
+  }
+}
+
+generateSampleData();
