@@ -99,7 +99,7 @@ function generateRandomMP(): MP {
   
   return {
     name: `${firstName} ${lastName}`,
-    photoUrl: `https://www.lrs.lt/seimo_nariai/${firstName.toLowerCase()}_${lastName.toLowerCase()}.jpg`,
+    photoUrl: `https://www.lrs.lt/sip/portal.show?p_r=8801&p_k=1&p_a=${firstName.toLowerCase()}_${lastName.toLowerCase()}`,
     committee
   };
 }
@@ -114,8 +114,8 @@ function generateRandomTransaction(mp: MP): Transaction {
   const subcategoriesForSector = subcategories[sector as keyof typeof subcategories];
   const subcategory = subcategoriesForSector[Math.floor(Math.random() * subcategoriesForSector.length)];
   
-  // Generate amount between 0.50 and 1000.00 EUR
-  const amount = Math.round((Math.random() * 999.50 + 0.50) * 100) / 100;
+  // Generate amount between 1000 and 50000 EUR for more significant transactions
+  const amount = Math.round((Math.random() * 49000 + 1000) * 100) / 100;
   
   return {
     amount,
@@ -134,12 +134,12 @@ async function generateSampleData() {
   console.log('Generating sample data...');
   
   try {
-    // Generate 141 unique MPs
-    const mps: MP[] = Array.from({ length: 141 }, () => generateRandomMP());
+    // Generate 30 unique MPs (reduced from 141 for better visualization)
+    const mps: MP[] = Array.from({ length: 30 }, () => generateRandomMP());
     
-    // Generate 1000 transactions
+    // Generate 100 transactions (reduced from 1000)
     const transactions: Transaction[] = [];
-    for (let i = 0; i < 1000; i++) {
+    for (let i = 0; i < 100; i++) {
       const mp = mps[Math.floor(Math.random() * mps.length)];
       transactions.push(generateRandomTransaction(mp));
     }

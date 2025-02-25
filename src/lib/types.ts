@@ -1,7 +1,8 @@
 export interface MP {
   id: number;
   name: string;
-  photoUrl: string;
+  photo_url: string;
+  photoUrl?: string;
   committee: string;
 }
 
@@ -10,12 +11,18 @@ export interface Transaction {
   amount: number;
   description: string;
   date: string;
-  mpId: number;
-  goal: string;
-  timeline: string;
-  company: string;
-  sectorId: number;
-  subcategoryId: number;
+  
+  mpId?: number;
+  sectorId?: number;
+  subcategoryId?: number;
+  
+  mp_name?: string;
+  mpName?: string;
+  goal?: string;
+  timeline?: string;
+  company?: string;
+  sector?: string;
+  subcategory?: string;
 }
 
 export interface Sector {
