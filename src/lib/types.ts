@@ -45,4 +45,7 @@ export interface FilterState {
   endDate?: string | null;
   minAmount?: number | null;
   maxAmount?: number | null;
+  mpIds?: number[];
+  sectorIds?: number[];
+  suspicious?: boolean;
 } 

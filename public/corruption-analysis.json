@@ -1,84 +1,88 @@
 {
   "high_value_transactions": [
     {
-      "id": 4,
-      "amount": 50688,
-      "mpId": 2,
-      "mpName": "[email protected]",
-      "sector": "Švietimas",
-      "company": "MB Mokymo Centras",
-      "date": "2023-10-26",
-      "description": "Funding for Švietimas projects",
-      "goal": "Remti mokslo tyrimus",
-      "timeline": "2024-2025",
-      "subcategory": "Tyrimų finansavimas"
-    },
-    {
-      "id": 22,
-      "amount": 47778,
+      "id": 11,
+      "amount": 50557,
       "mpId": 2,
       "mpName": "[email protected]",
       "sector": "Transportas",
-      "company": "UAB Transporto Infrastruktūra",
-      "date": "2024-01-26",
+      "company": "UAB Geležinkelių Sistemos",
+      "date": "2023-12-26",
       "description": "Funding for Transportas projects",
-      "goal": "Atnaujinti kelių tinklą",
-      "timeline": "2025-2026",
-      "subcategory": "Kelių remontas"
+      "goal": "Remti geležinkelių modernizavimą",
+      "timeline": "2024-2025",
+      "subcategory": "Dviračių takai"
     },
     {
-      "id": 36,
-      "amount": 49379,
+      "id": 37,
+      "amount": 49726,
       "mpId": 2,
       "mpName": "[email protected]",
       "sector": "Sveikatos apsauga",
-      "company": "AB Sanitas",
-      "date": "2024-07-26",
+      "company": "UAB Medtronic Lithuania",
+      "date": "2023-03-26",
+      "description": "Funding for Sveikatos apsauga projects",
+      "goal": "Remti medicinos tyrimus",
+      "timeline": "2023-2026",
+      "subcategory": "Ligoninių infrastruktūra"
+    },
+    {
+      "id": 64,
+      "amount": 50219,
+      "mpId": 2,
+      "mpName": "[email protected]",
+      "sector": "Sveikatos apsauga",
+      "company": "UAB Medicinos Įranga",
+      "date": "2025-02-26",
       "description": "Funding for Sveikatos apsauga projects",
       "goal": "Didinti sveikatos priežiūros prieinamumą",
-      "timeline": "2023-2024",
+      "timeline": "2024-2025",
       "subcategory": "Vaistų kompensavimas"
     },
     {
-      "id": 57,
-      "amount": 48019,
-      "mpId": 2,
-      "mpName": "[email protected]",
-      "sector": "Krašto apsauga",
-      "company": "UAB Kibernetinio Saugumo Sistemos",
-      "date": "2024-09-26",
-      "description": "Funding for Krašto apsauga projects",
-      "goal": "Stiprinti krašto apsaugą",
-      "timeline": "2025-2026",
-      "subcategory": "Tarptautinės misijos"
-    },
-    {
-      "id": 81,
-      "amount": 50424,
+      "id": 67,
+      "amount": 50276,
       "mpId": 2,
       "mpName": "[email protected]",
       "sector": "Švietimas",
       "company": "UAB Mokslo Centras",
-      "date": "2024-10-26",
+      "date": "2023-04-26",
       "description": "Funding for Švietimas projects",
-      "goal": "Remti studentų projektus",
-      "timeline": "2023-2026",
-      "subcategory": "Mokytojų kvalifikacija"
+      "goal": "Modernizuoti mokymo priemones",
+      "timeline": "2024-2025",
+      "subcategory": "Tyrimų finansavimas"
+    },
+    {
+      "id": 77,
+      "amount": 50816,
+      "mpId": 2,
+      "mpName": "[email protected]",
+      "sector": "Krašto apsauga",
+      "company": "UAB Gynybos Sistemos",
+      "date": "2024-10-26",
+      "description": "Funding for Krašto apsauga projects",
+      "goal": "Tobulinti kariuomenės pasirengimą",
+      "timeline": "2025-2026",
+      "subcategory": "Tarptautinės misijos"
     }
   ],
   "frequent_company_interactions": {
     "[email protected]": [
       {
         "company": "AB Apsaugos Sprendimai",
-        "count": 5
+        "count": 7
       },
       {
-        "company": "AB Lietuvos Ginklų Gamykla",
-        "count": 6
+        "company": "AB Kelių Priežiūra",
+        "count": 4
       },
       {
-        "company": "AB Sanitas",
-        "count": 6
+        "company": "MB Mokymo Centras",
+        "count": 4
+      },
+      {
+        "company": "UAB Diagnostikos Laboratorija",
+        "count": 4
       },
       {
         "company": "UAB Edukacija Baltija",
@@ -86,11 +90,7 @@
       },
       {
         "company": "UAB Farmacijos Paslaugos",
-        "count": 9
-      },
-      {
-        "company": "UAB Geležinkelių Sistemos",
-        "count": 6
+        "count": 5
       },
       {
         "company": "UAB Medicinos Įranga",
@@ -98,27 +98,31 @@
       },
       {
         "company": "UAB Medtronic Lithuania",
-        "count": 5
+        "count": 7
       },
       {
         "company": "UAB Mokslo Centras",
-        "count": 4
+        "count": 9
       },
       {
         "company": "UAB Mokyklų Tiekėjai",
-        "count": 6
+        "count": 4
       },
       {
         "company": "UAB Reabilitacijos Centras",
         "count": 5
       },
       {
-        "company": "UAB Saugos Technologijos",
+        "company": "UAB Tiltų Statyba",
         "count": 5
       },
       {
         "company": "VšĮ Senelių Namai",
-        "count": 4
+        "count": 6
+      },
+      {
+        "company": "VšĮ Socialinių Paslaugų Centras",
+        "count": 6
       }
     ]
   },
@@ -126,9 +130,9 @@
   "unusual_spending_patterns": [
     {
       "mp": "[email protected]",
-      "month": "2024-09",
-      "amount": 222009.0,
-      "z_score": 2.209761501359667
+      "month": "2024-05",
+      "amount": 290893.0,
+      "z_score": 2.9476768685686863
     }
   ],
   "cross_committee_relationships": [],

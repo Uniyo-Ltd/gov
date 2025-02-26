@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="90" viewBox="0 0 728 90" fill="none">
+  <rect width="728" height="90" fill="#152B48"/>
+  <rect x="1" y="1" width="726" height="88" stroke="#00C4B4" stroke-width="2" stroke-opacity="0.3"/>
+  <rect x="4" y="4" width="720" height="82" stroke="#E0AE00" stroke-width="1" stroke-opacity="0.2"/>
+  
+  <text x="20" y="36" font-family="Arial" font-size="18" font-weight="bold" fill="#FFFFFF">Sužinok, kaip tavo mokesčiai panaudojami</text>
+  <text x="20" y="60" font-family="Arial" font-size="14" fill="#FFFFFF" opacity="0.8">Skaidrūs duomenys, aiški informacija, naudingi įrankiai</text>
+  
+  <rect x="520" y="25" width="180" height="40" rx="20" fill="#00C4B4"/>
+  <text x="610" y="50" font-family="Arial" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">SUŽINOK DAUGIAU</text>
+  
+  <circle cx="500" cy="45" r="20" fill="#E0AE00" opacity="0.8"/>
+  <path d="M494 45 L500 51 L510 39" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg> 

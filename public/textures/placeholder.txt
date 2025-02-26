@@ -1,0 +1,9 @@
+This directory contains textures used for the immersive 3D visualization experience.
+
+Required textures:
+- grid.png - Grid texture for background
+- noise.png - Noise texture for visual effects
+- euro-bill.jpg - Texture for euro bills in the money vortex
+- euro-coin.jpg - Texture for euro coins in the money vortex
+
+Please download or create these textures and place them in this directory. 

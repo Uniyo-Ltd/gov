@@ -1,362 +1,356 @@
 'use client';
 
-import ChartSummary from '@/components/ChartSummary';
-import CorruptionDetection from '@/components/CorruptionDetection';
-import LoadingSpinner from '@/components/LoadingSpinner';
-import TaxFlowVisualization from '@/components/TaxFlowVisualization';
-import { getMPs, getSectors, initDB } from '@/lib/db';
-import { FilterState, MP, Sector } from '@/lib/types';
+import { CorruptionCase } from '@/components/DailyTea';
+import { format, parseISO } from 'date-fns';
+import { lt } from 'date-fns/locale';
+import { motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
-import { useInView } from 'react-intersection-observer';
+
+// Mock corruption cases data
+const CORRUPTION_CASES: CorruptionCase[] = [
+  {
+    id: '1',
+    mpName: 'Jonas Petraitis',
+    companyName: 'UAB "Statyba ir Ko"',
+    amount: 250000,
+    date: '2025-02-15',
+    description: 'Parlamentaras Jonas Petraitis susietas su neįprastai didele sutartimi kelių remontui. Darbai atlikti nekokybiškai, o mokesčių mokėtojų pinigai išvaistyti.',
+    evidence: [
+      'Kelių remonto sutartis pasirašyta be konkurso',
+      'Statybos bendrovės savininkas - parlamentaro pusbrolis',
+      'Darbai atlikti pažeidžiant techninius reikalavimus',
+      'Anksčiau ta pati įmonė negavo teigiamo audito įvertinimo'
+    ],
+    suspiciousReasons: [
+      'Neskelbiamas viešasis pirkimas',
+      'Giminystės ryšiai tarp politiko ir rangovo',
+      'Neatitikimas tarp sąmatos ir atliktų darbų',
+      'Sutarties pasirašymo data sutampa su biudžeto tvirtinimu'
+    ],
+    likes: 143,
+    comments: [
+      {
+        id: 'c1',
+        author: 'Petras Jonaitis',
+        content: 'Klasikinis atvejis, kaip išplauti pinigus per viešuosius pirkimus. Kada pagaliau bus imtasi priemonių prieš tokius piktnaudžiavimus?',
+        timestamp: '2025-02-16T13:24:00.000Z',
+        likes: 28,
+        isLiked: false
+      },
+      {
+        id: 'c2',
+        author: 'Ona Kazlauskienė',
+        content: 'Mano mieste taip pat buvo panašus atvejis. Visi žino, kad tai vyksta, bet niekas nieko nedaro.',
+        timestamp: '2025-02-16T15:12:00.000Z',
+        likes: 16,
+        isLiked: false
+      }
+    ],
+    shares: 67,
+    images: [
+      '/images/corruption/road-construction.jpg',
+      '/images/corruption/document.jpg'
+    ]
+  },
+  {
+    id: '2',
+    mpName: 'Ona Kazlauskaitė',
+    companyName: 'UAB "Medicinos technologijos"',
+    amount: 780000,
+    date: '2025-02-10',
+    description: 'Parlamentarė Ona Kazlauskaitė balsavo už finansavimo skyrimą medicinos įrangos pirkimui. Vėliau paaiškėjo, kad įranga pirkta iš įmonės, kurios akcijų turi parlamentarės sutuoktinis.',
+    evidence: [
+      'Finansavimas skirtas be detalios analizės',
+      'Parlamentarė nedeklaravo interesų konflikto',
+      'Įranga pirkta 40% aukštesne nei rinkos kaina',
+      'Ligoninių atstovai teigia, kad dalis įrangos nebuvo reikalinga'
+    ],
+    suspiciousReasons: [
+      'Nedeklaruoti ryšiai su bendrove',
+      'Pirkimo procedūros pažeidimai',
+      'Skirtumas tarp rinkos kainos ir mokėtos sumos',
+      'Skubos tvarka priimti sprendimai'
+    ],
+    likes: 218,
+    comments: [
+      {
+        id: 'c3',
+        author: 'Jurga Mažeikienė',
+        content: 'Akivaizdi korupcijos schema. Įdomu, ar prokurorai pradės tyrimą, ar vėl viskas nurims?',
+        timestamp: '2025-02-11T09:43:00.000Z',
+        likes: 42,
+        isLiked: false
+      }
+    ],
+    shares: 103,
+    images: [
+      '/images/corruption/medical-equipment.svg',
+      '/images/corruption/parliament-vote.svg'
+    ]
+  },
+  {
+    id: '3',
+    mpName: 'Vytautas Lukošius',
+    companyName: 'UAB "IT Sprendimai"',
+    amount: 320000,
+    date: '2025-02-24',
+    description: 'IT paslaugų pirkimas be konkurso. Parlamentaras Vytautas Lukošius inicijavo skubų IT sistemų atnaujinimą, kuris buvo patikėtas įmonei, susijusiai su jo rinkimų kampanijos rėmėjais.',
+    evidence: [
+      'Pirkimas įvykdytas skubos tvarka, apeinant įprastas procedūras',
+      'Įmonė įregistruota likus mėnesiui iki konkurso',
+      'Sistemų atnaujinimas kainavo 3 kartus daugiau nei rinkos kaina',
+      'Dalis nupirktų paslaugų taip ir nebuvo įdiegtos'
+    ],
+    suspiciousReasons: [
+      'Skubotas sprendimų priėmimas',
+      'Įmonės ryšiai su politiko rėmėjais',
+      'Nepagrįstai didelė kaina',
+      'Neįvykdyti sutartiniai įsipareigojimai'
+    ],
+    likes: 176,
+    comments: [
+      {
+        id: 'c4',
+        author: 'Tomas Rimkus',
+        content: 'Klasikinis pavyzdys, kaip išplauti pinigus per IT projektus. Niekas negali patikrinti, ar programinis kodas vertas tų pinigų.',
+        timestamp: '2025-02-25T10:15:00.000Z',
+        likes: 34,
+        isLiked: false
+      }
+    ],
+    shares: 89,
+    images: [
+      '/images/corruption/it-services.jpg',
+      '/images/corruption/contract.jpg'
+    ]
+  }
+];
+
+// Statistics data
+const STATISTICS = {
+  totalCases: 142,
+  totalMPs: 37,
+  totalAmount: 23500000,
+  investigations: 12
+};
 
 export default function Home() {
-  // State
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [mps, setMPs] = useState<MP[]>([]);
-  const [sectors, setSectors] = useState<Sector[]>([]);
-  const [filters, setFilters] = useState<FilterState>({
-    mp: null,
-    sector: null,
-    startDate: null,
-    endDate: null,
-    minAmount: null,
-    maxAmount: null,
-  });
-  const [currentMP, setCurrentMP] = useState<MP | null>(null);
-  const [activeView, setActiveView] = useState<'flow' | 'charts' | 'corruption'>('flow');
   
-  // Refs for scroll-based animations with InView hooks
-  const { ref: flowRef, inView: flowInView } = useInView({ threshold: 0.3, triggerOnce: false });
-  const { ref: chartsRef, inView: chartsInView } = useInView({ threshold: 0.3, triggerOnce: false });
-  const { ref: corruptionRef, inView: corruptionInView } = useInView({ threshold: 0.3, triggerOnce: false });
-  
-  // Init database and load data
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        setLoading(true);
-        
-        // Initialize the database
-        await initDB();
-        
-        // Load MPs and sectors for filters
-        const mpData = await getMPs();
-        const sectorData = await getSectors();
-        
-        setMPs(mpData);
-        setSectors(sectorData);
-        setLoading(false);
-      } catch (err) {
-        console.error('Failed to load data:', err);
-        setError('Nepavyko užkrauti duomenų. Bandykite dar kartą vėliau.');
-        setLoading(false);
-      }
-    };
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1000);
     
-    loadData();
+    return () => clearTimeout(timer);
   }, []);
-  
-  // Handle filter changes
-  const handleFilterChange = (name: string, value: any) => {
-    setFilters(prev => ({ ...prev, [name]: value }));
-    
-    // If MP filter changed, update current MP
-    if (name === 'mp' && value) {
-      const selected = mps.find(mp => mp.id === value);
-      setCurrentMP(selected || null);
-    } else if (name === 'mp' && !value) {
-      setCurrentMP(null);
-    }
-  };
-  
-  // Handle MP selection from visualization
-  const handleMPSelect = (mpId: number) => {
-    const selected = mps.find(mp => mp.id === mpId);
-    if (selected) {
-      setCurrentMP(selected);
-      setFilters(prev => ({ ...prev, mp: mpId }));
-      
-      // Scroll to chart section
-      setActiveView('charts');
-      document.getElementById('charts-section')?.scrollIntoView({ behavior: 'smooth' });
+
+  const formatDate = (dateString: string) => {
+    try {
+      return format(parseISO(dateString), 'yyyy MMMM d', { locale: lt });
+    } catch (error) {
+      return dateString;
     }
   };
   
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-lt-gray">
-        <div className="lt-card p-12 bg-white">
-          <LoadingSpinner />
-        </div>
+      <div className="min-h-screen bg-deep-blue flex items-center justify-center">
+        <div className="w-24 h-24 border-4 border-teal border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
-  
-  if (error) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-lt-gray">
-        <div className="lt-card max-w-lg text-center p-8 border-l-4 border-lt-red">
-          <div className="text-lt-red text-4xl mb-4">⚠️</div>
-          <h1 className="text-xl font-bold text-lt-gray-dark mb-2">Įvyko klaida</h1>
-          <p className="text-lt-gray-dark mb-6">{error}</p>
-          <button
-            onClick={() => window.location.reload()}
-            className="lt-button-primary"
-          >
-            Bandyti dar kartą
-          </button>
-        </div>
-      </div>
-    );
-  }
-  
+
   return (
-    <main className="min-h-screen pb-20 bg-lt-gray">
-      {/* Hero header */}
-      <div className="bg-gradient-to-r from-lt-blue to-lt-blue-light text-white py-10 mb-8 shadow-md">
-        <div className="lt-container">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold mb-2 flex items-center">
-                <span className="mr-2">Lietuvos</span>
-                <div className="flex items-center space-x-1">
-                  <span className="text-lt-yellow">Mo</span>
-                  <span className="text-lt-green">ke</span>
-                  <span className="text-lt-red">sčių</span>
-                </div>
-                <span className="ml-2">Vizualizacija</span>
-              </h1>
-              <p className="text-white/90 max-w-2xl">
-                Interaktyvi platforma, leidžianti pilnai sekti valstybės išlaidas nuo mokesčių mokėtojo iki galutinio naudotojo, užtikrinant visišką skaidrumą.
-              </p>
-            </div>
-            
-            <div className="flex space-x-4">
-              <a href="#flow-section" 
-                onClick={() => setActiveView('flow')}
-                className={`lt-button bg-white/10 text-white hover:bg-white/20 ${activeView === 'flow' ? 'border-b-2 border-lt-yellow' : ''}`}>
-                Mokesčių srautas
-              </a>
-              <a href="#charts-section" 
-                onClick={() => setActiveView('charts')}
-                className={`lt-button bg-white/10 text-white hover:bg-white/20 ${activeView === 'charts' ? 'border-b-2 border-lt-green' : ''}`}>
-                Analizė
-              </a>
-              <a href="#corruption-section" 
-                onClick={() => setActiveView('corruption')}
-                className={`lt-button bg-white/10 text-white hover:bg-white/20 ${activeView === 'corruption' ? 'border-b-2 border-lt-red' : ''}`}>
-                Anomalijos
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      {/* Filters section */}
-      <div className="lt-container mb-8">
-        <div className="lt-card p-6">
-          <h2 className="text-xl font-bold mb-4 text-lt-gray-dark flex items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-lt-blue" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clipRule="evenodd" />
-            </svg>
-            Filtrai
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-4">
-            {/* MP select */}
-            <div>
-              <label htmlFor="mp-select" className="lt-label">Parlamentaras</label>
-              <div className="relative">
-                <select
-                  id="mp-select"
-                  className="lt-select w-full"
-                  value={filters.mp || ''}
-                  onChange={(e) => handleFilterChange('mp', e.target.value ? Number(e.target.value) : null)}
-                >
-                  <option value="">Visi parlamentarai</option>
-                  {mps.map((mp) => (
-                    <option key={mp.id} value={mp.id}>{mp.name}</option>
-                  ))}
-                </select>
-                <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
-                  <svg className="w-4 h-4 text-lt-gray-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
-              </div>
-            </div>
-            
-            {/* Sector select */}
-            <div>
-              <label htmlFor="sector-select" className="lt-label">Sektorius</label>
-              <div className="relative">
-                <select
-                  id="sector-select" 
-                  className="lt-select w-full"
-                  value={filters.sector || ''}
-                  onChange={(e) => handleFilterChange('sector', e.target.value ? Number(e.target.value) : null)}
-                >
-                  <option value="">Visi sektoriai</option>
-                  {sectors.map((sector) => (
-                    <option key={sector.id} value={sector.id}>{sector.name}</option>
-                  ))}
-                </select>
-                <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
-                  <svg className="w-4 h-4 text-lt-gray-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path></svg>
-                </div>
-              </div>
-            </div>
-            
-            {/* Amount range */}
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label htmlFor="min-amount" className="lt-label">Min suma (€)</label>
-                <input
-                  id="min-amount"
-                  type="number"
-                  className="lt-input w-full"
-                  value={filters.minAmount || ''}
-                  onChange={(e) => handleFilterChange('minAmount', e.target.value ? Number(e.target.value) : null)}
-                  placeholder="Min €"
-                />
-              </div>
-              <div>
-                <label htmlFor="max-amount" className="lt-label">Max suma (€)</label>
-                <input
-                  id="max-amount"
-                  type="number"
-                  className="lt-input w-full"
-                  value={filters.maxAmount || ''}
-                  onChange={(e) => handleFilterChange('maxAmount', e.target.value ? Number(e.target.value) : null)}
-                  placeholder="Max €"
-                />
-              </div>
-            </div>
-            
-            {/* Date range */}
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label htmlFor="start-date" className="lt-label">Pradžios data</label>
-                <input
-                  id="start-date"
-                  type="date"
-                  className="lt-input w-full"
-                  value={filters.startDate || ''}
-                  onChange={(e) => handleFilterChange('startDate', e.target.value || null)}
-                />
-              </div>
-              <div>
-                <label htmlFor="end-date" className="lt-label">Pabaigos data</label>
-                <input
-                  id="end-date"
-                  type="date"
-                  className="lt-input w-full"
-                  value={filters.endDate || ''}
-                  onChange={(e) => handleFilterChange('endDate', e.target.value || null)}
-                />
-              </div>
-            </div>
-            
-            {/* Reset button */}
-            <div className="md:col-start-3 flex justify-end items-end">
-              <button
-                onClick={() => {
-                  setFilters({
-                    mp: null,
-                    sector: null,
-                    startDate: null,
-                    endDate: null,
-                    minAmount: null,
-                    maxAmount: null,
-                  });
-                  setCurrentMP(null);
-                }}
-                className="lt-button-secondary"
-              >
-                Atstatyti filtrus
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      
-      {/* Tax Flow Visualization Section */}
-      <section
-        id="flow-section"
-        ref={flowRef}
-        className={`lt-container lt-spacing ${flowInView ? 'animate-bounce-subtle' : 'opacity-60'}`}
-      >
-        <div className="lt-card p-6">
-          <div className="h-[600px]">
-            <TaxFlowVisualization 
-              filters={filters}
-              onMPSelect={handleMPSelect}
-              currentMP={currentMP}
-            />
+    <main className="min-h-screen bg-deep-blue text-white">
+      <div className="max-w-7xl mx-auto px-4 py-16">
+        {/* Header */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="text-center mb-16"
+        >
+          <h1 className="text-6xl md:text-7xl font-light text-white mb-6">
+            Dienos <span className="text-teal font-medium">Arbatėlė</span>
+          </h1>
+          <p className="text-white/80 max-w-3xl mx-auto text-xl leading-relaxed">
+            Lietuvos valstybinio sektoriaus korupcijos atvejų apžvalga. Padėkite mums sekti mokesčių mokėtojų pinigus.
+          </p>
+        </motion.div>
+
+        {/* Statistics */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16"
+        >
+          <div className="bg-black/50 p-8 rounded-xl text-center border border-teal/20 shadow-glow-teal">
+            <div className="text-teal text-5xl font-light mb-3">{STATISTICS.totalCases}</div>
+            <div className="text-white/80 text-lg">Įtartinų sandorių</div>
           </div>
           
-          <div className="mt-6 p-4 bg-lt-gray/30 rounded-lt text-lt-gray-dark">
-            <h3 className="font-bold mb-2 flex items-center">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-lt-blue" viewBox="0 0 20 20" fill="currentColor">
-                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
-              </svg>
-              Kaip skaityti vizualizaciją
-            </h3>
-            <p>
-              Šioje vizualizacijoje matote mokesčių srautą nuo mokesčių mokėtojų, per prezidentą Gitanas Nausėdą ir 141 Seimo narį, iki įmonių, gaunančių vyriausybės lėšas. Spauskite ant parlamento nario, kad pamatytumėte detalesnę jo išlaidų analizę.
-            </p>
+          <div className="bg-black/50 p-8 rounded-xl text-center border border-teal/20 shadow-glow-teal">
+            <div className="text-teal text-5xl font-light mb-3">{STATISTICS.totalMPs}</div>
+            <div className="text-white/80 text-lg">Parlamentarų</div>
           </div>
-        </div>
-      </section>
-      
-      {/* Chart Summary Section */}
-      <section
-        id="charts-section"
-        ref={chartsRef}
-        className={`lt-container lt-spacing ${chartsInView ? 'animate-bounce-subtle' : 'opacity-60'}`}
-      >
-        <div className="lt-card p-6">
-          <ChartSummary
-            filters={filters}
-            currentMP={currentMP}
-          />
-        </div>
-      </section>
-      
-      {/* Corruption Detection Section */}
-      <section
-        id="corruption-section"
-        ref={corruptionRef}
-        className={`lt-container lt-spacing ${corruptionInView ? 'animate-bounce-subtle' : 'opacity-60'}`}
-      >
-        <div className="lt-card p-6 border-l-4 border-lt-red">
-          <CorruptionDetection
-            filters={filters}
-            currentMP={currentMP}
-            onMPSelect={handleMPSelect}
-          />
-        </div>
-      </section>
-      
-      {/* Footer */}
-      <footer className="bg-lt-gray-dark text-white py-10 mt-12">
-        <div className="lt-container">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div>
-              <h2 className="text-xl font-bold mb-2">Lietuvos Mokesčių Vizualizacija</h2>
-              <p className="text-white/70">Dirbame už skaidrią Lietuvą</p>
+          
+          <div className="bg-black/50 p-8 rounded-xl text-center border border-teal/20 shadow-glow-teal">
+            <div className="text-bright-red text-5xl font-light mb-3">
+              {new Intl.NumberFormat('lt-LT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(STATISTICS.totalAmount)}
             </div>
-            
-            <div className="mt-4 md:mt-0">
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-6 bg-lt-yellow"></div>
-                <div className="w-8 h-6 bg-lt-green"></div>
-                <div className="w-8 h-6 bg-lt-red"></div>
+            <div className="text-white/80 text-lg">Įtartinų lėšų</div>
+          </div>
+          
+          <div className="bg-black/50 p-8 rounded-xl text-center border border-teal/20 shadow-glow-teal">
+            <div className="text-teal text-5xl font-light mb-3">{STATISTICS.investigations}</div>
+            <div className="text-white/80 text-lg">Pradėtų tyrimų</div>
+          </div>
+        </motion.div>
+
+        {/* Corruption Cases */}
+        <div className="space-y-16">
+          {CORRUPTION_CASES.map((corruptionCase, index) => (
+            <motion.div
+              key={corruptionCase.id}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.3 + index * 0.2 }}
+              className="bg-black/50 rounded-xl overflow-hidden border border-teal/20 shadow-glow-teal"
+            >
+              <div className="bg-gradient-to-r from-deep-blue/80 to-deep-blue/30 p-6 border-b border-teal/20">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-2xl font-light text-white">
+                    <span className="text-teal font-medium">KORUPCIJOS ATVEJIS #{corruptionCase.id}</span> • {formatDate(corruptionCase.date)}
+                  </h3>
+                </div>
               </div>
-              <p className="text-sm text-white/70 mt-2">© 2025 Viešųjų finansų stebėsenos iniciatyva</p>
-            </div>
-          </div>
+              
+              <div className="p-8">
+                <h2 className="text-3xl md:text-4xl font-light text-white mb-8 text-center">{corruptionCase.description}</h2>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                  <div className="space-y-6">
+                    <div>
+                      <h4 className="text-teal text-base tracking-wider mb-3 font-medium">PARLAMENTARAS</h4>
+                      <p className="text-white text-2xl font-light">{corruptionCase.mpName}</p>
+                    </div>
+                    
+                    <div>
+                      <h4 className="text-teal text-base tracking-wider mb-3 font-medium">ĮMONĖ</h4>
+                      <p className="text-white text-2xl font-light">{corruptionCase.companyName}</p>
+                    </div>
+                    
+                    <div>
+                      <h4 className="text-teal text-base tracking-wider mb-3 font-medium">SUMA</h4>
+                      <p className="text-bright-red text-3xl font-medium">
+                        {new Intl.NumberFormat('lt-LT', { style: 'currency', currency: 'EUR' }).format(corruptionCase.amount)}
+                      </p>
+                    </div>
+                  </div>
+                  
+                  {corruptionCase.images && corruptionCase.images.length > 0 && (
+                    <div className="space-y-4">
+                      <div className="aspect-video relative rounded-lg overflow-hidden bg-black/60 shadow-glow-teal">
+                        <div className="absolute inset-0">
+                          <div 
+                            className="absolute inset-0 bg-cover bg-center" 
+                            style={{ backgroundImage: `url(${corruptionCase.images[0]})` }}
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70" />
+                        </div>
+                      </div>
+                      
+                      <p className="text-white/80 text-base italic text-center">
+                        Įrodymai: vizualizacija
+                      </p>
+                    </div>
+                  )}
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mb-10">
+                  <div className="bg-white/5 p-6 rounded-lg border border-teal/10">
+                    <h4 className="text-teal text-lg tracking-wider mb-5 font-medium text-center">ĮRODYMAI</h4>
+                    <ul className="space-y-4">
+                      {corruptionCase.evidence.map((item, index) => (
+                        <li key={index} className="flex items-start">
+                          <div className="text-teal mr-3 mt-1 text-xl">•</div>
+                          <div className="text-white/90 text-base leading-relaxed">{item}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  
+                  <div className="bg-white/5 p-6 rounded-lg border border-bright-red/10">
+                    <h4 className="text-bright-red text-lg tracking-wider mb-5 font-medium text-center">ĮTARTINOS APLINKYBĖS</h4>
+                    <ul className="space-y-4">
+                      {corruptionCase.suspiciousReasons.map((item, index) => (
+                        <li key={index} className="flex items-start">
+                          <div className="text-bright-red mr-3 mt-1 text-xl">•</div>
+                          <div className="text-white/90 text-base leading-relaxed">{item}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+                
+                {/* Comments */}
+                <div className="bg-white/5 p-6 rounded-lg border border-teal/10 mb-6">
+                  <h4 className="text-teal text-lg tracking-wider mb-5 font-medium text-center">KOMENTARAI</h4>
+                  <div className="space-y-6">
+                    {corruptionCase.comments.map((comment) => (
+                      <div key={comment.id} className="border-b border-teal/10 pb-6 last:border-0 last:pb-0">
+                        <div className="flex justify-between items-start mb-3">
+                          <div className="font-medium text-teal text-lg">{comment.author}</div>
+                          <div className="text-white/60 text-base">{format(parseISO(comment.timestamp), 'yyyy-MM-dd HH:mm')}</div>
+                        </div>
+                        <div className="text-white text-base leading-relaxed">{comment.content}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Social stats */}
+                <div className="flex justify-between items-center bg-white/5 p-4 rounded-lg">
+                  <div className="flex items-center space-x-6">
+                    <div className="flex items-center space-x-2 text-white/80">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                      </svg>
+                      <span>{corruptionCase.likes}</span>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2 text-white/80">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                      </svg>
+                      <span>{corruptionCase.comments.length}</span>
+                    </div>
+                    
+                    <div className="flex items-center space-x-2 text-white/80">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                      </svg>
+                      <span>{corruptionCase.shares}</span>
+                    </div>
+                  </div>
+                  
+                  <div className="text-white/70 text-sm">
+                    Pranešimų apie korupciją telefonas: <span className="text-teal font-medium">+370 5 266 3333</span>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
-      </footer>
+        
+        {/* Footer */}
+        <div className="mt-16 text-center text-white/60 text-sm">
+          <p>© 2025 Dienos Arbatėlė. Visos teisės saugomos.</p>
+          <p className="mt-2">Pranešimų apie korupciją telefonas: <span className="text-teal">+370 5 266 3333</span></p>
+        </div>
+      </div>
     </main>
   );
 }

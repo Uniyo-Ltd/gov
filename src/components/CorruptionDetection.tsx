@@ -1,7 +1,7 @@
 'use client';
 
 import { getTransactions } from '@/lib/db';
-import type { FilterState, MP, Transaction } from '@/lib/types';
+import type { FilterState, MP, Transaction, Sector } from '@/lib/types';
 import { useEffect, useState } from 'react';
 import LoadingSpinner from './LoadingSpinner';
 
@@ -18,12 +18,14 @@ interface CorruptionAnalysis {
 }
 
 interface CorruptionDetectionProps {
+  mps: MP[];
+  sectors: Sector[];
   filters: FilterState;
   currentMP: MP | null;
   onMPSelect?: (mpId: number) => void;
 }
 
-export default function CorruptionDetection({ filters, currentMP, onMPSelect }: CorruptionDetectionProps) {
+export default function CorruptionDetection({ mps, sectors, filters, currentMP, onMPSelect }: CorruptionDetectionProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);

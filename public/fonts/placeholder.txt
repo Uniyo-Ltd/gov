@@ -1,0 +1,8 @@
+This directory contains fonts used for text elements in the 3D visualization experience.
+
+Required fonts:
+- Roboto-Regular.ttf - Regular font for most text
+- Roboto-Bold.ttf - Bold font for headings and important text
+- JetBrains-Mono.ttf - Monospace font for code-like elements
+
+Please download these fonts from Google Fonts or other sources and place them in this directory. 

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#1a1a2e"/>
+  
+  <!-- Hospital building -->
+  <rect x="150" y="150" width="400" height="300" fill="#2a2a4a" stroke="#4a4a6a" stroke-width="2"/>
+  
+  <!-- Hospital windows -->
+  <rect x="180" y="180" width="60" height="60" fill="#3a3a5a" stroke="#4a4a6a" stroke-width="1"/>
+  <rect x="260" y="180" width="60" height="60" fill="#3a3a5a" stroke="#4a4a6a" stroke-width="1"/>
+  <rect x="340" y="180" width="60" height="60" fill="#3a3a5a" stroke="#4a4a6a" stroke-width="1"/>
+  <rect x="420" y="180" width="60" height="60" fill="#3a3a5a" stroke="#4a4a6a" stroke-width="1"/>
+  
+  <rect x="180" y="260" width="60" height="60" fill="#3a3a5a" stroke="#4a4a6a" stroke-width="1"/>
+  <rect x="260" y="260" width="60" height="60" fill="#3a3a5a" stroke="#4a4a6a" stroke-width="1"/>
+  <rect x="340" y="260" width="60" height="60" fill="#3a3a5a" stroke="#4a4a6a" stroke-width="1"/>
+  <rect x="420" y="260" width="60" height="60" fill="#3a3a5a" stroke="#4a4a6a" stroke-width="1"/>
+  
+  <!-- Hospital entrance -->
+  <rect x="300" y="350" width="100" height="100" fill="#4a4a6a" stroke="#5a5a7a" stroke-width="2"/>
+  
+  <!-- Hospital sign -->
+  <rect x="285" y="120" width="130" height="40" fill="#0088cc" stroke="#00aaff" stroke-width="2" rx="5" ry="5"/>
+  <text x="350" y="145" font-family="Arial" font-size="16" fill="white" text-anchor="middle">LIGONINĖ</text>
+  
+  <!-- Medical equipment (highlighted in suspicious color) -->
+  <g transform="translate(600, 250)">
+    <!-- MRI machine representation -->
+    <rect x="-50" y="-35" width="100" height="70" fill="#ff4444" stroke="#ff0000" stroke-width="2" rx="10" ry="10"/>
+    <circle cx="0" cy="0" r="25" fill="#dddddd" stroke="#aaaaaa" stroke-width="2"/>
+    <rect x="-35" y="-3" width="70" height="6" fill="#aaaaaa"/>
+    
+    <!-- Money symbols around the equipment (indicating corruption) -->
+    <text x="-30" y="-40" font-family="Arial" font-size="20" fill="#ffdd00">€</text>
+    <text x="30" y="-40" font-family="Arial" font-size="20" fill="#ffdd00">€</text>
+    <text x="-30" y="60" font-family="Arial" font-size="20" fill="#ffdd00">€</text>
+    <text x="30" y="60" font-family="Arial" font-size="20" fill="#ffdd00">€</text>
+  </g>
+  
+  <!-- Politician figure -->
+  <g transform="translate(150, 400)">
+    <!-- Body -->
+    <circle cx="0" cy="-15" r="20" fill="#666699"/>
+    <rect x="-15" y="5" width="30" height="40" fill="#666699"/>
+    <!-- Tie -->
+    <path d="M0,5 L5,15 L0,45 L-5,15 Z" fill="#ff0000"/>
+    <!-- Briefcase -->
+    <rect x="15" y="25" width="25" height="20" fill="#333355" rx="2" ry="2"/>
+  </g>
+  
+  <!-- Connection between politician and equipment -->
+  <path d="M160,400 Q380,300 550,250" stroke="#ffdd00" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+  
+  <!-- Suspiciously high price tag -->
+  <g transform="translate(600, 180)">
+    <rect x="-60" y="-20" width="120" height="30" fill="#ff6666" rx="5" ry="5"/>
+    <text x="0" y="0" font-family="Arial" font-size="14" fill="white" text-anchor="middle" dominant-baseline="middle">€1,200,000</text>
+    <text x="0" y="-30" font-family="Arial" font-size="12" fill="#ffdd00" text-anchor="middle">+300% market price</text>
+  </g>
+  
+  <!-- Company connection -->
+  <g transform="translate(700, 350)">
+    <circle cx="0" cy="0" r="40" fill="#335577" stroke="#4477aa" stroke-width="2"/>
+    <text x="0" y="5" font-family="Arial" font-size="14" fill="white" text-anchor="middle" dominant-baseline="middle">UAB</text>
+    <text x="0" y="25" font-family="Arial" font-size="10" fill="#aaccff" text-anchor="middle" dominant-baseline="middle">"MedTech Solutions"</text>
+  </g>
+  
+  <!-- Connection between equipment and company -->
+  <path d="M600,250 Q650,300 700,350" stroke="#4477aa" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+  
+  <!-- Title -->
+  <text x="400" y="550" font-family="Arial" font-size="24" fill="white" text-anchor="middle" dominant-baseline="middle">MEDICINOS ĮRANGOS PIRKIMO KORUPCIJOS SCHEMA</text>
+</svg> 

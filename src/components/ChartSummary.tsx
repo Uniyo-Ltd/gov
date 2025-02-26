@@ -1,14 +1,15 @@
 'use client';
 
 import { getTransactions } from '@/lib/db';
-import type { FilterState, MP, Transaction } from '@/lib/types';
+import type { FilterState, MP, Sector, Transaction } from '@/lib/types';
 import { useEffect, useState } from 'react';
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import LoadingSpinner from './LoadingSpinner';
 
 interface ChartSummaryProps {
+  mps: MP[];
+  sectors: Sector[];
   filters: FilterState;
-  currentMP: MP | null;
 }
 
 interface ChartData {

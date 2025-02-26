@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#1a1a2e"/>
+  
+  <!-- Parliament hall outline -->
+  <path d="M200,150 
+           C200,150 300,100 400,100 
+           C500,100 600,150 600,150 
+           C600,150 650,200 650,300 
+           C650,400 600,450 600,450 
+           C600,450 500,500 400,500 
+           C300,500 200,450 200,450 
+           C200,450 150,400 150,300 
+           C150,200 200,150 200,150 Z" 
+           fill="#252545" stroke="#353565" stroke-width="2"/>
+  
+  <!-- Parliament seats (rows of circles) -->
+  <!-- First row (back) -->
+  <circle cx="250" cy="180" r="10" fill="#3a3a5a"/>
+  <circle cx="280" cy="175" r="10" fill="#3a3a5a"/>
+  <circle cx="310" cy="170" r="10" fill="#3a3a5a"/>
+  <circle cx="340" cy="168" r="10" fill="#3a3a5a"/>
+  <circle cx="370" cy="166" r="10" fill="#3a3a5a"/>
+  <circle cx="400" cy="165" r="10" fill="#3a3a5a"/>
+  <circle cx="430" cy="166" r="10" fill="#3a3a5a"/>
+  <circle cx="460" cy="168" r="10" fill="#3a3a5a"/>
+  <circle cx="490" cy="170" r="10" fill="#3a3a5a"/>
+  <circle cx="520" cy="175" r="10" fill="#3a3a5a"/>
+  <circle cx="550" cy="180" r="10" fill="#3a3a5a"/>
+  
+  <!-- Second row -->
+  <circle cx="240" cy="210" r="10" fill="#3a3a5a"/>
+  <circle cx="270" cy="205" r="10" fill="#3a3a5a"/>
+  <circle cx="300" cy="200" r="10" fill="#3a3a5a"/>
+  <circle cx="330" cy="198" r="10" fill="#3a3a5a"/>
+  <circle cx="360" cy="196" r="10" fill="#3a3a5a"/>
+  <circle cx="390" cy="195" r="10" fill="#3a3a5a"/>
+  <circle cx="420" cy="196" r="10" fill="#3a3a5a"/>
+  <circle cx="450" cy="198" r="10" fill="#3a3a5a"/>
+  <circle cx="480" cy="200" r="10" fill="#3a3a5a"/>
+  <circle cx="510" cy="205" r="10" fill="#3a3a5a"/>
+  <circle cx="540" cy="210" r="10" fill="#3a3a5a"/>
+  
+  <!-- Third row -->
+  <circle cx="235" cy="240" r="10" fill="#3a3a5a"/>
+  <circle cx="265" cy="235" r="10" fill="#3a3a5a"/>
+  <circle cx="295" cy="230" r="10" fill="#3a3a5a"/>
+  <circle cx="325" cy="228" r="10" fill="#3a3a5a"/>
+  <circle cx="355" cy="226" r="10" fill="#3a3a5a"/>
+  <circle cx="385" cy="225" r="10" fill="#3a3a5a"/>
+  <circle cx="415" cy="226" r="10" fill="#3a3a5a"/>
+  <circle cx="445" cy="228" r="10" fill="#3a3a5a"/>
+  <circle cx="475" cy="230" r="10" fill="#3a3a5a"/>
+  <circle cx="505" cy="235" r="10" fill="#3a3a5a"/>
+  <circle cx="535" cy="240" r="10" fill="#3a3a5a"/>
+  
+  <!-- Fourth row -->
+  <circle cx="230" cy="270" r="10" fill="#3a3a5a"/>
+  <circle cx="260" cy="265" r="10" fill="#3a3a5a"/>
+  <circle cx="290" cy="260" r="10" fill="#3a3a5a"/>
+  <circle cx="320" cy="258" r="10" fill="#3a3a5a"/>
+  <circle cx="350" cy="256" r="10" fill="#3a3a5a"/>
+  <circle cx="380" cy="255" r="10" fill="#3a3a5a"/>
+  <circle cx="410" cy="256" r="10" fill="#3a3a5a"/>
+  <circle cx="440" cy="258" r="10" fill="#3a3a5a"/>
+  <circle cx="470" cy="260" r="10" fill="#3a3a5a"/>
+  <circle cx="500" cy="265" r="10" fill="#3a3a5a"/>
+  <circle cx="530" cy="270" r="10" fill="#3a3a5a"/>
+  
+  <!-- Fifth row -->
+  <circle cx="235" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="265" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="295" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="325" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="355" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="385" cy="300" r="10" fill="#ff4444" stroke="#ff0000" stroke-width="2"/> <!-- Corrupt MP -->
+  <circle cx="415" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="445" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="475" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="505" cy="300" r="10" fill="#3a3a5a"/>
+  <circle cx="535" cy="300" r="10" fill="#3a3a5a"/>
+  
+  <!-- Sixth row -->
+  <circle cx="245" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="275" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="305" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="335" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="365" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="395" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="425" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="455" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="485" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="515" cy="330" r="10" fill="#3a3a5a"/>
+  <circle cx="545" cy="330" r="10" fill="#3a3a5a"/>
+  
+  <!-- Seventh row (front) -->
+  <circle cx="260" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="290" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="320" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="350" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="380" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="410" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="440" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="470" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="500" cy="360" r="10" fill="#3a3a5a"/>
+  <circle cx="530" cy="360" r="10" fill="#3a3a5a"/>
+  
+  <!-- Podium at the center bottom -->
+  <rect x="350" y="420" width="100" height="40" fill="#4a4a7a" rx="5" ry="5"/>
+  <rect x="370" y="410" width="60" height="10" fill="#4a4a7a"/>
+  
+  <!-- Voting board/screen -->
+  <rect x="320" y="200" width="160" height="80" fill="#1a1a3e" stroke="#3a3a5a" stroke-width="2"/>
+  <text x="400" y="230" font-family="Arial" font-size="16" fill="#33cc33" text-anchor="middle">UŽ: 78</text>
+  <text x="400" y="255" font-family="Arial" font-size="16" fill="#ff4444" text-anchor="middle">PRIEŠ: 42</text>
+  <text x="400" y="280" font-family="Arial" font-size="16" fill="#cccccc" text-anchor="middle">SUSILAIKĖ: 5</text>
+  
+  <!-- Connection from corrupt MP to outside entity (financial interest) -->
+  <path d="M385,300 C450,350 500,400 650,400" stroke="#ffdd00" stroke-width="2" stroke-dasharray="5,5" fill="none"/>
+  
+  <!-- Outside company/entity with financial interest -->
+  <circle cx="650" cy="400" r="30" fill="#335577" stroke="#4477aa" stroke-width="2"/>
+  <text x="650" y="405" font-family="Arial" font-size="14" fill="white" text-anchor="middle">UAB</text>
+  
+  <!-- Euro signs indicating money flow -->
+  <text x="450" y="360" font-family="Arial" font-size="20" fill="#ffdd00">€</text>
+  <text x="500" y="380" font-family="Arial" font-size="20" fill="#ffdd00">€</text>
+  <text x="550" y="390" font-family="Arial" font-size="20" fill="#ffdd00">€</text>
+  <text x="600" y="395" font-family="Arial" font-size="20" fill="#ffdd00">€</text>
+  
+  <!-- Title -->
+  <text x="400" y="550" font-family="Arial" font-size="24" fill="white" text-anchor="middle">PARLAMENTINIS BALSAVIMAS DĖL FINANSAVIMO</text>
+</svg> 
