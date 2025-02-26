@@ -1,26 +1,37 @@
-# Lithuanian Tax Spending Transparency
+# Lithuanian Tax Transparency Portal
 
-A web application that visualizes Lithuanian tax spending with full transparency, holding all 141 Seimas members accountable. Built with Next.js, TypeScript, and SQLite (via sql.js).
+A visually stunning, interactive web application to explore Lithuanian government spending with full transparency, down to a €0.50 pencil. This project aims to make government spending transparent and accessible to all Lithuanian citizens.
 
-## Features
+## 🌟 Features
 
-- Hierarchical visualization of tax spending (sectors → subcategories → transactions)
-- Interactive charts:
-  - Bar charts showing spending by sector
-  - Scatter plots with MP photos showing spending patterns
-- MP accountability tracking with photos and details (all 141 Seimas members)
-- Real-time filtering by sector, MP, and date
-- Animated transitions using Framer Motion
-- Client-side SQLite database using sql.js
-- Transactions down to €0.50 (e.g., single pencil)
+- **Interactive Hierarchical Visualization**: A tree-based visualization showing flow from taxpayers through the President Gitanas Nausėda and 141 MPs to companies.
+- **Money Flow Animation**: Animated visualization of how tax money flows through the system.
+- **Comprehensive Data Analysis**: Charts and graphs showing spending by sector, timeline analysis, and MP/company rankings.
+- **Advanced Corruption Detection**: Algorithmic identification of suspicious spending patterns:
+  - High-value transactions
+  - Frequent interactions between MPs and specific companies
+  - Unusual spending patterns based on statistical analysis
+  - Suspicious relationships across committees
+- **Detailed Filtering**: Filter data by MP, sector, date range, and amount.
+- **Responsive Design**: Works on all devices from mobile to desktop.
+- **Educational Context**: Learn about how taxes work and how spending is distributed.
 
-## Prerequisites
+## 🖥️ Tech Stack
 
-- Node.js 18.x or later
-- npm 9.x or later
-- Git
+- **Next.js with TypeScript**: For a modern, type-safe frontend
+- **SQLite via sql.js**: Client-side database for offline capabilities
+- **Recharts / Chart.js**: For beautiful data visualizations
+- **Framer Motion**: For smooth animations and transitions
+- **Tailwind CSS**: For responsive, glass-morphism UI design
 
-## Installation
+## 🚀 Deployment
+
+### Prerequisites
+
+- Node.js (v16 or higher)
+- npm or yarn
+
+### Local Development
 
 1. Clone the repository:
    ```bash
@@ -31,93 +42,125 @@ A web application that visualizes Lithuanian tax spending with full transparency
 2. Install dependencies:
    ```bash
    npm install
+   # or
+   yarn
    ```
 
-3. Generate sample data:
+3. Start the development server:
    ```bash
-   # This will:
-   # 1. Download sql.js WebAssembly files
-   # 2. Generate 141 sample MPs
-   # 3. Create the SQLite database
+   npm run dev
+   # or
+   yarn dev
+   ```
+
+4. Open your browser and navigate to [http://localhost:3000](http://localhost:3000)
+
+### Building for Production
+
+1. Create a production build:
+   ```bash
    npm run build
+   # or
+   yarn build
    ```
 
-## Development
+2. The static site will be generated in the `out` directory.
 
-Run the development server:
-```bash
-npm run dev
-```
+### Deploying to GitHub Pages
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+1. Add the GitHub Pages configuration to `next.config.js`:
+   ```javascript
+   /** @type {import('next').NextConfig} */
+   const nextConfig = {
+     output: 'export',
+     basePath: process.env.NODE_ENV === 'production' ? '/gov' : '',
+     images: { unoptimized: true },
+     // Replace '/gov' with your repository name
+   };
 
-## Data Sources
+   module.exports = nextConfig;
+   ```
 
-The application can use data from:
-- LietuvosFinansai.lt for budget data
-- www.lrs.lt for MP details
+2. Add deployment scripts to `package.json`:
+   ```json
+   "scripts": {
+     "dev": "next dev",
+     "build": "next build",
+     "start": "next start",
+     "deploy": "npm run build && touch out/.nojekyll && gh-pages -d out"
+   }
+   ```
 
-To use real data instead of sample data:
-```bash
-npm run scrape-data
-```
-
-The scraped data will be saved as JSON files in the `data` directory and automatically converted to SQLite format.
-
-## Building for Production
-
-Build the static site:
-```bash
-npm run build
-```
-
-The output will be in the `out` directory.
-
-## Deployment to GitHub Pages
-
-1. Create a new repository on GitHub named `gov`
-
-2. Initialize Git and push to GitHub:
+3. Install the gh-pages package:
    ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/yourusername/gov.git
-   git push -u origin main
+   npm install --save-dev gh-pages
+   # or
+   yarn add --dev gh-pages
    ```
 
-3. Deploy to GitHub Pages:
+4. Deploy to GitHub Pages:
    ```bash
    npm run deploy
+   # or
+   yarn deploy
    ```
 
-The site will be available at `https://yourusername.github.io/gov`
+## 📊 Data Sources
 
-## Project Structure
+The application uses data from various Lithuanian government sources:
 
-```
-gov/
-├── src/
-│   ├── app/                    # Next.js app directory
-│   │   ├── page.tsx           # Main page
-│   │   └── sectors/[sector]/  # Individual sector pages
-│   ├── components/            # React components
-│   │   ├── Filters.tsx       # Filtering interface
-│   │   ├── SectorChart.tsx   # Sector visualization
-│   │   └── TransactionList.tsx # Transaction display
-│   └── lib/                   # Utilities
-│       ├── db.ts             # Database operations
-│       └── types.ts          # TypeScript types
-├── scripts/
-│   ├── download-sql-wasm.ts  # Download sql.js files
-│   ├── generate-sample-mps.ts # Generate MP data
-│   ├── generate-db.ts        # Create SQLite database
-│   └── scrape-data.ts        # Web scraping script
-└── public/                   # Static files
-    └── transactions.db       # SQLite database
-```
+- [LietuvosFinansai.lt](https://lietuvosfinansai.lt) - Budget data
+- [www.lrs.lt](https://www.lrs.lt) - MP details (names, photos, committees)
+- [data.gov.lt](https://data.gov.lt) - Open government data
+- [finmin.lrv.lt](https://finmin.lrv.lt) - Ministry of Finance data
+- [valstybeskontrole.lt](https://valstybeskontrole.lt) - National Audit Office
+- [stat.gov.lt](https://stat.gov.lt) - Statistics Lithuania
+- [vpt.lrv.lt](https://vpt.lrv.lt) - Public Procurement Office
 
-## License
+If real data is unavailable, the application uses mock data to demonstrate functionality.
 
-MIT
+## 📁 Project Structure
+
+- `src/app/*` - Next.js app routes and layout
+- `src/components/*` - React components for visualization and UI
+- `src/lib/*` - Utility functions and database logic
+- `public/*` - Static assets (including SQLite database file)
+- `scripts/*` - Data processing scripts (Python, Node.js)
+
+## 🔍 Corruption Detection Methodology
+
+The application uses several methods to detect potential corruption:
+
+1. **High-Value Transactions**: Identifies transactions in the top 5% by amount
+2. **Frequent Company Interactions**: Flags MPs with multiple transactions to the same company
+3. **Unusual Spending Patterns**: Uses statistical methods (z-score) to identify outliers
+4. **Committee Connections**: Identifies companies receiving funds from multiple MPs in the same committee
+
+## 👩‍💻 Development
+
+### Adding New Features
+
+1. Create a new component in `src/components/`
+2. Import and use it in the relevant page
+3. Update the database queries if needed
+
+### Data Processing
+
+Raw data is processed using Python scripts:
+
+- `scripts/scrape-mps.py` - Scrapes MP data from www.lrs.lt
+- `scripts/scrape-budget.py` - Scrapes budget data from LietuvosFinansai.lt
+- `scripts/detect-corruption.py` - Uses scikit-learn to detect corruption patterns
+- `scripts/generate-db.ts` - Converts processed data to SQLite format
+
+## 📝 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+---
+
+Made with ❤️ for transparency in Lithuania

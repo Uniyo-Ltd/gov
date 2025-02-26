@@ -1,75 +1,362 @@
 'use client';
 
 import { getMPs, getTransactions, initDB } from '@/lib/db';
-import type { MP, Transaction } from '@/lib/types';
-import * as d3 from 'd3';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import type { FilterState, MP, Transaction } from '@/lib/types';
+import cytoscape from 'cytoscape';
+import { motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import GraphControls from './GraphControls';
+import MoneyParticles from './MoneyParticles';
 
-// Format currency helper
-const formatCurrency = (amount: number) => {
-  return new Intl.NumberFormat('lt-LT', { 
-    style: 'currency', 
-    currency: 'EUR',
-    maximumFractionDigits: 0
-  }).format(amount);
+// Node colors for different types with enhanced gradients
+const nodeColors = {
+  president: 'radial-gradient(circle, #9b4dff 0%, #8a2be2 100%)', // enhanced purple
+  mp: 'radial-gradient(circle, #ff65f5 0%, #ff10f0 100%)',       // enhanced pink
+  company: 'radial-gradient(circle, #5fff8f 0%, #0fff50 100%)',  // enhanced green
+  taxpayer: 'radial-gradient(circle, #00f0ff 0%, #0099ff 100%)', // blue gradient
 };
 
-// Node types for the graph
-type NodeType = 'taxpayer' | 'mp' | 'company' | 'president';
+// Edge colors with animation properties
+const edgeColors = {
+  default: '#00f0ff',
+  highlighted: '#ffff00',
+  suspicious: '#ff10f0',
+};
 
-interface GraphNode extends d3.SimulationNodeDatum {
-  id: string;
-  name: string;
-  type: NodeType;
-  radius: number;
-  amount?: number;
-  photo_url?: string;
-  committee?: string;
-  color?: string;
-  suspiciousCount?: number;
-  x?: number;
-  y?: number;
-  z?: number; // Added for 3D effect
-  depth?: number; // Layer depth for 3D tree
+interface D3TaxFlowGraphProps {
+  filters: FilterState;
+  onMPSelect: (mp: MP | null) => void;
 }
 
-interface GraphLink extends d3.SimulationLinkDatum<GraphNode> {
-  source: string | GraphNode;
-  target: string | GraphNode;
-  value: number;
-  suspicious?: boolean;
-}
-
-interface GraphData {
-  nodes: GraphNode[];
-  links: GraphLink[];
-}
-
-export default function D3TaxFlowGraph() {
+export default function D3TaxFlowGraph({ filters, onMPSelect }: D3TaxFlowGraphProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [mps, setMPs] = useState<MP[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
-  const [graphData, setGraphData] = useState<GraphData>({ nodes: [], links: [] });
-  const [selectedNode, setSelectedNode] = useState<GraphNode | null>(null);
-  const [showSuspicious, setShowSuspicious] = useState(false);
-  const [rotationAngle, setRotationAngle] = useState(0);
-  const [autoRotate, setAutoRotate] = useState(true);
-  const svgRef = useRef<SVGSVGElement>(null);
+  const [selectedNode, setSelectedNode] = useState<any>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const simulationRef = useRef<d3.Simulation<GraphNode, GraphLink> | null>(null);
-  const animationRef = useRef<number | null>(null);
+  const cyRef = useRef<any>(null);
+  const [autoRotate, setAutoRotate] = useState(true);
+  const [highlightSuspicious, setHighlightSuspicious] = useState(false);
+  const [currentLayout, setCurrentLayout] = useState('breadthfirst');
+  const rotationIntervalRef = useRef<NodeJS.Timeout | null>(null);
+  const [activeTransactions, setActiveTransactions] = useState<Array<{
+    source: { x: number; y: number };
+    target: { x: number; y: number };
+    amount: number;
+  }>>([]);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [showNodeDetails, setShowNodeDetails] = useState(false);
+  const [transactionStats, setTransactionStats] = useState({ total: 0, average: 0 });
 
-  // Enhanced color palette with gradients for 3D effect
-  const nodeColors = {
-    taxpayer: { fill: '#00f0ff', stroke: '#00c0cc' }, // neon-blue
-    president: { fill: '#8a2be2', stroke: '#6a22b2' }, // neon-purple
-    mp: { fill: '#ff10f0', stroke: '#cc0dcc' },       // neon-pink
-    company: { fill: '#0fff50', stroke: '#0ccc40' }   // neon-green
+  // Format currency for display
+  const formatCurrency = (amount: number): string => {
+    return new Intl.NumberFormat('lt-LT', { style: 'currency', currency: 'EUR' }).format(amount);
   };
 
-  // Load data from database
+  const handleFilterChange = (filters: any) => {
+    if (!cyRef.current) return;
+
+    const { dateRange, sector } = filters;
+    
+    // Reset all elements
+    cyRef.current.elements().removeClass('filtered');
+    
+    // Apply date filter with animation
+    if (dateRange.start || dateRange.end) {
+      cyRef.current.edges().forEach((edge: any) => {
+        const data = edge.data();
+        const date = new Date(data.date);
+        const start = dateRange.start ? new Date(dateRange.start) : null;
+        const end = dateRange.end ? new Date(dateRange.end) : null;
+        
+        if ((start && date < start) || (end && date > end)) {
+          edge.addClass('filtered');
+          edge.connectedNodes().addClass('filtered');
+        }
+      });
+    }
+    
+    // Apply sector filter with animation
+    if (sector) {
+      cyRef.current.nodes().forEach((node: any) => {
+        const data = node.data();
+        if (data.sector && data.sector !== sector) {
+          node.addClass('filtered');
+          node.connectedEdges().addClass('filtered');
+        }
+      });
+    }
+
+    // Animate the layout to adjust
+    cyRef.current.layout({
+      name: currentLayout,
+      animate: true,
+      animationDuration: 800,
+      padding: 30,
+      spacingFactor: 1.5,
+      directed: true
+    }).run();
+  };
+
+  const handleLayoutChange = (layout: string) => {
+    if (!cyRef.current) return;
+    
+    setCurrentLayout(layout);
+    cyRef.current.layout({
+      name: layout,
+      animate: true,
+      animationDuration: 1000,
+      padding: 30,
+      spacingFactor: 1.5,
+      directed: true
+    }).run();
+  };
+
+  const handleAutoRotateChange = (enabled: boolean) => {
+    setAutoRotate(enabled);
+    
+    if (enabled && !rotationIntervalRef.current) {
+      rotationIntervalRef.current = setInterval(() => {
+        if (cyRef.current) {
+          cyRef.current.nodes().forEach((node: any) => {
+            const pos = node.position();
+            const angle = Math.PI / 360; // Slower rotation
+            const cos = Math.cos(angle);
+            const sin = Math.sin(angle);
+            node.animate({
+              position: {
+                x: pos.x * cos - pos.y * sin,
+                y: pos.x * sin + pos.y * cos
+              }
+            }, {
+              duration: 50,
+              queue: false
+            });
+          });
+        }
+      }, 50);
+    } else if (!enabled && rotationIntervalRef.current) {
+      clearInterval(rotationIntervalRef.current);
+      rotationIntervalRef.current = null;
+    }
+  };
+
+  const handleHighlightSuspiciousChange = (enabled: boolean) => {
+    setHighlightSuspicious(enabled);
+    
+    if (!cyRef.current) return;
+    
+    if (enabled) {
+      cyRef.current.nodes().forEach((node: any) => {
+        const data = node.data();
+        if (data.suspiciousCount && data.suspiciousCount > 0) {
+          node.addClass('suspicious');
+          node.connectedEdges().addClass('suspicious');
+        }
+      });
+    } else {
+      cyRef.current.elements().removeClass('suspicious');
+    }
+  };
+
+  const handleNodeTap = (evt: any) => {
+    const node = evt.target;
+    const data = node.data();
+    setSelectedNode(data);
+    setShowNodeDetails(true);
+    
+    // If it's an MP, call the onMPSelect callback
+    if (data.type === 'mp') {
+      const mp = mps.find(m => `mp-${m.id}` === data.id);
+      if (mp) {
+        onMPSelect(mp);
+      }
+    } else {
+      onMPSelect(null);
+    }
+    
+    // Highlight connected edges with animation
+    cyRef.current.elements().removeClass('highlighted');
+    const neighborhood = node.neighborhood();
+    neighborhood.addClass('highlighted');
+    
+    // Calculate transaction statistics for this node
+    const connectedEdges = node.connectedEdges();
+    let totalAmount = 0;
+    let count = 0;
+    
+    connectedEdges.forEach((edge: any) => {
+      const edgeData = edge.data();
+      if (edgeData.value) {
+        totalAmount += edgeData.value;
+        count++;
+      }
+    });
+    
+    setTransactionStats({
+      total: totalAmount,
+      average: count > 0 ? totalAmount / count : 0
+    });
+    
+    // Get connected edges for money flow animation
+    const transactions = connectedEdges.map((edge: any) => {
+      const edgeData = edge.data();
+      const sourceNode = edge.source();
+      const targetNode = edge.target();
+      return {
+        id: edgeData.id,
+        sourceX: sourceNode.position().x,
+        sourceY: sourceNode.position().y,
+        targetX: targetNode.position().x,
+        targetY: targetNode.position().y,
+        amount: edgeData.value
+      };
+    });
+    setActiveTransactions(transactions);
+    
+    // Zoom to the selected node with animation
+    cyRef.current.animate({
+      zoom: 1.5,
+      center: {
+        eles: node
+      }
+    }, {
+      duration: 800
+    });
+  };
+
+  const handleZoom = (direction: 'in' | 'out' | 'reset') => {
+    if (!cyRef.current) return;
+    
+    const currentZoom = cyRef.current.zoom();
+    let newZoom = currentZoom;
+    
+    if (direction === 'in') {
+      newZoom = currentZoom * 1.2;
+    } else if (direction === 'out') {
+      newZoom = currentZoom / 1.2;
+    } else {
+      newZoom = 1;
+    }
+    
+    cyRef.current.animate({
+      zoom: newZoom,
+      center: direction === 'reset' ? undefined : cyRef.current.center()
+    }, {
+      duration: 300
+    });
+    
+    setZoomLevel(newZoom);
+  };
+
   useEffect(() => {
+    if (!containerRef.current) return;
+
+    cyRef.current = cytoscape({
+      container: containerRef.current,
+      elements: {
+        nodes: [
+          // Taxpayer node at the top
+          {
+            data: { id: 'taxpayer', label: 'Mokesčių mokėtojai', type: 'taxpayer' },
+            position: { x: 400, y: 50 }
+          },
+          // President node in the middle
+          {
+            data: { id: 'president', label: 'Prezidentas', type: 'president' },
+            position: { x: 400, y: 200 }
+          },
+          // MP nodes in a row below
+          ...[1, 2, 3].map((id) => ({
+            data: { id: `mp${id}`, label: `Seimo narys ${id}`, type: 'mp' },
+            position: { x: 200 + id * 150, y: 350 }
+          })),
+          // Company nodes at the bottom
+          ...[1, 2, 3, 4, 5].map((id) => ({
+            data: { id: `company${id}`, label: `Įmonė ${id}`, type: 'company' },
+            position: { x: 100 + id * 150, y: 500 }
+          }))
+        ],
+        edges: [
+          // Edges from taxpayer to president
+          { data: { source: 'taxpayer', target: 'president', id: 'e1' } },
+          // Edges from president to MPs
+          ...[1, 2, 3].map((id) => ({
+            data: { source: 'president', target: `mp${id}`, id: `e2${id}` }
+          })),
+          // Edges from MPs to companies
+          ...[1, 2, 3].flatMap((mpId) => 
+            [1, 2, 3, 4, 5].map((companyId) => ({
+              data: { source: `mp${mpId}`, target: `company${companyId}`, id: `e3${mpId}${companyId}` }
+            }))
+          )
+        ]
+      },
+      style: [
+        {
+          selector: 'node',
+          style: {
+            'label': 'data(label)',
+            'text-valign': 'center',
+            'text-halign': 'center',
+            'font-size': '12px',
+            'color': '#fff',
+            'text-outline-width': 2,
+            'text-outline-color': '#000',
+            'width': 40,
+            'height': 40,
+            'border-width': 2,
+            'border-color': '#fff'
+          }
+        },
+        {
+          selector: 'node[type="taxpayer"]',
+          style: {
+            'background-color': '#00f0ff',
+            'shape': 'round-rectangle'
+          }
+        },
+        {
+          selector: 'node[type="president"]',
+          style: {
+            'background-color': '#8a2be2',
+            'shape': 'diamond'
+          }
+        },
+        {
+          selector: 'node[type="mp"]',
+          style: {
+            'background-color': '#ff10f0',
+            'shape': 'ellipse'
+          }
+        },
+        {
+          selector: 'node[type="company"]',
+          style: {
+            'background-color': '#0fff50',
+            'shape': 'round-rectangle'
+          }
+        },
+        {
+          selector: 'edge',
+          style: {
+            'width': 2,
+            'line-color': '#fff',
+            'target-arrow-color': '#fff',
+            'target-arrow-shape': 'triangle',
+            'curve-style': 'bezier'
+          }
+        }
+      ],
+      layout: {
+        name: 'preset'
+      },
+      userZoomingEnabled: true,
+      userPanningEnabled: true,
+      boxSelectionEnabled: false
+    });
+
     const loadData = async () => {
       setLoading(true);
       try {
@@ -78,8 +365,201 @@ export default function D3TaxFlowGraph() {
           getMPs(),
           getTransactions()
         ]);
+        
         setMPs(mpsData);
         setTransactions(transactionsData);
+        
+        // Create president node
+        const elements = [{
+          data: {
+            id: 'president',
+            name: 'Gitanas Nausėda',
+            type: 'president',
+            color: nodeColors.president,
+            shadowColor: '#8a2be2',
+            size: 80,
+            photo: 'https://www.lrp.lt/data/public/uploads/2019/07/gitanas-nauseda-1350x1800.jpg'
+          }
+        }];
+
+        // Create taxpayer node (new addition)
+        elements.push({
+          data: {
+            id: 'taxpayer',
+            name: 'Lietuvos mokesčių mokėtojai',
+            type: 'taxpayer',
+            color: nodeColors.taxpayer,
+            shadowColor: '#00f0ff',
+            size: 70
+          }
+        });
+        
+        // Connect taxpayer to president
+        elements.push({
+          data: {
+            id: 'tax-pres',
+            source: 'taxpayer',
+            target: 'president',
+            value: 10000 // Large connection weight
+          }
+        });
+
+        // Create MP nodes and connect to president
+        mpsData.forEach(mp => {
+          elements.push({
+            data: {
+              id: `mp-${mp.id}`,
+              name: mp.name,
+              type: 'mp',
+              color: nodeColors.mp,
+              shadowColor: '#ff10f0',
+              size: 60,
+              photo: mp.photo_url || '/mp-placeholder.png',
+              committee: mp.committee
+            }
+          });
+          
+          // Connect MP to president
+          elements.push({
+            data: {
+              id: `pres-mp-${mp.id}`,
+              source: 'president',
+              target: `mp-${mp.id}`,
+              value: 5000 // Base connection weight
+            }
+          });
+        });
+
+        // Create company nodes and transactions
+        const companies = new Set();
+        const suspiciousTransactions = new Map();
+        
+        transactionsData.forEach(tx => {
+          const companyId = `company-${tx.company.replace(/\s+/g, '-')}`;
+          
+          if (!companies.has(companyId)) {
+            companies.add(companyId);
+            elements.push({
+              data: {
+                id: companyId,
+                name: tx.company,
+                type: 'company',
+                color: nodeColors.company,
+                shadowColor: '#0fff50',
+                size: 40,
+                sector: tx.sector
+              }
+            });
+          }
+
+          // Connect MP to company
+          elements.push({
+            data: {
+              id: `tx-${tx.id}`,
+              source: `mp-${tx.mp_id}`,
+              target: companyId,
+              value: tx.amount,
+              date: tx.date,
+              description: tx.description,
+              goal: tx.goal,
+              timeline: tx.timeline,
+              sector: tx.sector,
+              subcategory: tx.subcategory
+            }
+          });
+          
+          // Track potentially suspicious transactions (high value)
+          if (tx.amount > 8000) {
+            const mpId = `mp-${tx.mp_id}`;
+            suspiciousTransactions.set(mpId, (suspiciousTransactions.get(mpId) || 0) + 1);
+            suspiciousTransactions.set(companyId, (suspiciousTransactions.get(companyId) || 0) + 1);
+          }
+        });
+        
+        // Add suspicious count to nodes
+        elements.forEach(ele => {
+          if (ele.data && suspiciousTransactions.has(ele.data.id)) {
+            ele.data.suspiciousCount = suspiciousTransactions.get(ele.data.id);
+          }
+        });
+
+        cyRef.current.add(elements);
+        cyRef.current.layout({
+          name: 'breadthfirst',
+          directed: true,
+          padding: 30,
+          spacingFactor: 1.5,
+          animate: true,
+          animationDuration: 1000
+        }).run();
+
+        // Add interactivity
+        cyRef.current.on('tap', 'node', handleNodeTap);
+        
+        // Add tap on background to deselect
+        cyRef.current.on('tap', function(event: any) {
+          if (event.target === cyRef.current) {
+            setSelectedNode(null);
+            setShowNodeDetails(false);
+            cyRef.current.elements().removeClass('highlighted');
+            setActiveTransactions([]);
+            onMPSelect(null);
+          }
+        });
+
+        // Add hover effects
+        cyRef.current.on('mouseover', 'node', (evt: any) => {
+          const node = evt.target;
+          node.animate({
+            style: {
+              'border-width': '5px',
+              'border-color': '#00f0ff',
+              'border-opacity': 1,
+              'shadow-blur': '20px',
+              'shadow-opacity': 0.8,
+              'overlay-opacity': 0.2
+            }
+          }, {
+            duration: 300
+          });
+        });
+
+        cyRef.current.on('mouseout', 'node', (evt: any) => {
+          const node = evt.target;
+          if (!node.selected()) {
+            node.animate({
+              style: {
+                'border-width': '3px',
+                'border-color': '#ffffff',
+                'border-opacity': 0.7,
+                'shadow-blur': '10px',
+                'shadow-opacity': 0.5,
+                'overlay-opacity': 0
+              }
+            }, {
+              duration: 300
+            });
+          }
+        });
+
+        // Add money flow animations
+        setInterval(() => {
+          cyRef.current.edges().forEach((edge: any) => {
+            edge.animate({
+              style: {
+                'line-dash-offset': -50
+              },
+              duration: 2000,
+              queue: false,
+              complete: () => {
+                edge.style({
+                  'line-dash-offset': 0
+                });
+              }
+            });
+          });
+        }, 3000);
+
       } catch (error) {
         console.error('Failed to load data:', error);
         setError('Failed to load data. Please try again later.');
@@ -89,520 +569,215 @@ export default function D3TaxFlowGraph() {
     };
 
     loadData();
+    
+    return () => {
+      if (cyRef.current) {
+        cyRef.current.destroy();
+      }
+    };
+  }, [onMPSelect]);
+
+  // Cleanup rotation interval
+  useEffect(() => {
+    return () => {
+      if (rotationIntervalRef.current) {
+        clearInterval(rotationIntervalRef.current);
+      }
+    };
   }, []);
-
-  // Auto-rotation animation
-  useEffect(() => {
-    const animate = () => {
-      if (autoRotate) {
-        setRotationAngle(prev => (prev + 0.2) % 360);
-      }
-      animationRef.current = requestAnimationFrame(animate);
-    };
-    
-    animationRef.current = requestAnimationFrame(animate);
-    
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-    };
-  }, [autoRotate]);
-
-  // Process data for visualization
-  useEffect(() => {
-    if (!mps.length || !transactions.length) return;
-
-    // Process transactions to find suspicious patterns
-    const mpTotals = new Map<string, number>();
-    const mpCompanyTransactions = new Map<string, Map<string, number>>();
-    const suspiciousPatterns = new Set<string>();
-    
-    transactions.forEach(t => {
-      if (!t.mp_name || !t.company) return;
-      
-      const mpTotal = mpTotals.get(t.mp_name) || 0;
-      mpTotals.set(t.mp_name, mpTotal + t.amount);
-      
-      const mpCompanies = mpCompanyTransactions.get(t.mp_name) || new Map<string, number>();
-      const companyTotal = mpCompanies.get(t.company) || 0;
-      mpCompanies.set(t.company, companyTotal + t.amount);
-      mpCompanyTransactions.set(t.mp_name, mpCompanies);
-      
-      // Enhanced suspicious pattern detection
-      if (t.amount > 50000) {
-        suspiciousPatterns.add(`${t.mp_name}-large-${t.company}`);
-      }
-      
-      if ((mpCompanies.get(t.company) || 0) > 5) {
-        suspiciousPatterns.add(`${t.mp_name}-frequent-${t.company}`);
-      }
-      
-      // Detect patterns of MPs with connections to the same companies
-      const mpDate = new Date(t.date);
-      transactions.forEach(t2 => {
-        if (t2.mp_name && t2.mp_name !== t.mp_name && t2.company === t.company) {
-          const t2Date = new Date(t2.date);
-          // If transactions to same company are within 7 days
-          if (Math.abs(mpDate.getTime() - t2Date.getTime()) < 7 * 24 * 60 * 60 * 1000) {
-            suspiciousPatterns.add(`${t.mp_name}-connection-${t2.mp_name}-${t.company}`);
-          }
-        }
-      });
-    });
-
-    // Create graph nodes with 3D depth
-    const nodes: GraphNode[] = [];
-    const links: GraphLink[] = [];
-    const companies = new Set<string>();
-    
-    // Add taxpayer node (depth 0)
-    nodes.push({
-      id: 'taxpayer',
-      name: 'Lithuanian Taxpayers',
-      type: 'taxpayer',
-      radius: 35,
-      color: nodeColors.taxpayer.fill,
-      depth: 0
-    });
-    
-    // Add president node (depth 0)
-    nodes.push({
-      id: 'president',
-      name: 'Gitanas Nausėda',
-      type: 'president',
-      radius: 40,
-      color: nodeColors.president.fill,
-      depth: 0
-    });
-    
-    // Add link from taxpayers to president
-    links.push({
-      source: 'taxpayer',
-      target: 'president',
-      value: 100
-    });
-    
-    // Add MP nodes (depth 1)
-    mps.forEach(mp => {
-      const totalAmount = mpTotals.get(mp.name) || 0;
-      if (totalAmount > 0) {
-        const suspiciousCount = Array.from(suspiciousPatterns)
-          .filter(pattern => mp.name && pattern.startsWith(mp.name)).length;
-        
-        nodes.push({
-          id: `mp-${mp.id}`,
-          name: mp.name,
-          type: 'mp',
-          radius: 15 + (totalAmount / 10000), // Size based on total amount
-          amount: totalAmount,
-          photo_url: mp.photo_url,
-          committee: mp.committee,
-          color: suspiciousCount > 0 ? '#ff10f0' : '#8a2be2', // Suspicious MPs are pink
-          suspiciousCount,
-          depth: 1
-        });
-        
-        // Add link from president to MP
-        links.push({
-          source: 'president',
-          target: `mp-${mp.id}`,
-          value: totalAmount / 10000
-        });
-        
-        // Process companies for this MP
-        const mpCompanies = mpCompanyTransactions.get(mp.name) || new Map();
-        mpCompanies.forEach((amount, company) => {
-          companies.add(company);
-          
-          // Check if this transaction is suspicious
-          const isSuspicious = suspiciousPatterns.has(`${mp.name}-frequent-${company}`) || 
-                              suspiciousPatterns.has(`${mp.name}-large-${company}`);
-          
-          // Add link from MP to company
-          links.push({
-            source: `mp-${mp.id}`,
-            target: `company-${company}`,
-            value: amount / 5000,
-            suspicious: isSuspicious
-          });
-        });
-      }
-    });
-    
-    // Add company nodes (depth 2)
-    companies.forEach(company => {
-      nodes.push({
-        id: `company-${company}`,
-        name: company,
-        type: 'company',
-        radius: 12,
-        color: nodeColors.company.fill,
-        depth: 2
-      });
-    });
-    
-    setGraphData({ nodes, links });
-  }, [mps, transactions]);
-
-  // Initialize and update D3 visualization
-  useEffect(() => {
-    if (!svgRef.current || !graphData.nodes.length) return;
-
-    // Clear previous visualization
-    d3.select(svgRef.current).selectAll("*").remove();
-
-    const svg = d3.select(svgRef.current);
-    const width = svgRef.current.clientWidth;
-    const height = svgRef.current.clientHeight;
-    
-    // Create a force simulation with 3D-like positioning
-    const simulation = d3.forceSimulation<GraphNode>(graphData.nodes as GraphNode[])
-      .force("link", d3.forceLink<GraphNode, GraphLink>(graphData.links)
-        .id(d => d.id)
-        .distance(d => 100 + d.value * 2)
-        .strength(0.1))
-      .force("charge", d3.forceManyBody().strength(-300))
-      .force("center", d3.forceCenter(width / 2, height / 2))
-      .force("collide", d3.forceCollide<GraphNode>().radius(d => (d.radius || 10) * 1.2))
-      .force("y", d3.forceY().strength(d => {
-        // Position nodes by depth for tree-like structure
-        const depthStrength = 0.1;
-        const depth = (d as GraphNode).depth || 0;
-        return depthStrength * (depth - 1.5); // Center around depth 1.5
-      }));
-
-    // Create a container for the 3D scene with perspective transform
-    const container = svg.append("g")
-      .attr("class", "scene")
-      .attr("transform", `translate(${width/2},${height/2}) rotate(${rotationAngle}) translate(${-width/2},${-height/2})`);
-    
-    // Create links with gradient and animation
-    const link = container.append("g")
-      .attr("class", "links")
-      .selectAll("path")
-      .data(graphData.links)
-      .enter()
-      .append("path")
-      .attr("stroke", d => (d.suspicious && showSuspicious) ? '#ff10f0' : '#ffffff')
-      .attr("stroke-opacity", 0.3)
-      .attr("stroke-width", d => Math.sqrt(d.value) / 2)
-      .attr("fill", "none")
-      .attr("class", "link-path");
-    
-    // Add flow animation to links
-    container.selectAll(".link-path")
-      .append("animate")
-      .attr("attributeName", "stroke-dashoffset")
-      .attr("values", "0;-20")
-      .attr("dur", "1s")
-      .attr("repeatCount", "indefinite");
-
-    // Create nodes with 3D effect
-    const node = container.append("g")
-      .attr("class", "nodes")
-      .selectAll("g")
-      .data(graphData.nodes)
-      .enter()
-      .append("g")
-      .call(d3.drag<SVGGElement, GraphNode>()
-        .on("start", dragstarted)
-        .on("drag", dragged)
-        .on("end", dragended));
-
-    // Add 3D-like circles to nodes with shadow and gradient
-    node.append("circle")
-      .attr("r", d => d.radius)
-      .attr("fill", d => {
-        const color = d.color || nodeColors[d.type].fill;
-        const id = `gradient-${d.id}`;
-        
-        // Create radial gradient for 3D effect
-        const gradient = svg.append("defs")
-          .append("radialGradient")
-          .attr("id", id)
-          .attr("cx", "30%")
-          .attr("cy", "30%")
-          .attr("r", "70%");
-          
-        gradient.append("stop")
-          .attr("offset", "0%")
-          .attr("stop-color", d3.rgb(color).brighter(1).toString());
-          
-        gradient.append("stop")
-          .attr("offset", "100%")
-          .attr("stop-color", d3.rgb(color).darker(0.5).toString());
-          
-        return `url(#${id})`;
-      })
-      .attr("stroke", d => d.color ? d3.rgb(d.color).darker(0.5).toString() : nodeColors[d.type].stroke)
-      .attr("stroke-width", 1.5)
-      .attr("fill-opacity", 0.9)
-      // Add drop shadow filter
-      .style("filter", "drop-shadow(0px 3px 3px rgba(0,0,0,0.3))");
-
-    // Add MP photos if available with circular clip path
-    node.filter(d => d.type === 'mp' && Boolean(d.photo_url))
-      .append("clipPath")
-      .attr("id", d => `clip-${d.id}`)
-      .append("circle")
-      .attr("r", d => d.radius * 0.8);
-
-    node.filter(d => d.type === 'mp' && Boolean(d.photo_url))
-      .append("image")
-      .attr("xlink:href", d => d.photo_url || '')
-      .attr("x", d => -d.radius * 0.8)
-      .attr("y", d => -d.radius * 0.8)
-      .attr("width", d => d.radius * 1.6)
-      .attr("height", d => d.radius * 1.6)
-      .attr("clip-path", d => `url(#clip-${d.id})`)
-      .style("filter", "drop-shadow(0px 2px 2px rgba(0,0,0,0.3))");
-
-    // Add glow effect to suspicious nodes
-    node.filter(d => d.type === 'mp' && Boolean(d.suspiciousCount && d.suspiciousCount > 0))
-      .append("circle")
-      .attr("r", d => d.radius * 1.2)
-      .attr("fill", "none")
-      .attr("stroke", "#ff10f0")
-      .attr("stroke-width", 2)
-      .attr("stroke-opacity", 0.5)
-      .attr("class", "pulse-circle");
-      
-    // Add pulse animation to suspicious nodes
-    svg.append("style").text(`
-      @keyframes pulse {
-        0% { stroke-opacity: 0.5; stroke-width: 2; }
-        50% { stroke-opacity: 0.8; stroke-width: 3; }
-        100% { stroke-opacity: 0.5; stroke-width: 2; }
-      }
-      .pulse-circle {
-        animation: pulse 2s infinite ease-in-out;
-      }
-    `);
-
-    // Add labels to nodes with 3D-like shadow
-    node.append("text")
-      .text(d => d.name)
-      .attr("dy", d => d.radius + 15)
-      .attr("text-anchor", "middle")
-      .attr("fill", "#ffffff")
-      .attr("font-size", "10px")
-      .attr("font-family", "sans-serif")
-      .attr("pointer-events", "none")
-      .style("text-shadow", "0px 2px 3px rgba(0,0,0,0.5)");
-
-    // Add click event to nodes
-    node.on("click", (event, d) => {
-      setSelectedNode(selectedNode?.id === d.id ? null : d);
-    });
-
-    // Update positions on simulation tick with 3D perspective
-    simulation.on("tick", () => {
-      // Calculate curved paths for links to create 3D effect
-      link.attr("d", (d) => {
-        const sourceNode = d.source as GraphNode;
-        const targetNode = d.target as GraphNode;
-        const sourceX = sourceNode.x || 0;
-        const sourceY = sourceNode.y || 0;
-        const targetX = targetNode.x || 0;
-        const targetY = targetNode.y || 0;
-        
-        // Calculate control point for curved path
-        const dx = targetX - sourceX;
-        const dy = targetY - sourceY;
-        const dr = Math.sqrt(dx * dx + dy * dy);
-        
-        // Create curved path with different curvature based on depth
-        const sourceDepth = sourceNode.depth || 0;
-        const targetDepth = targetNode.depth || 0;
-        const depthDiff = Math.abs(targetDepth - sourceDepth);
-        
-        if (depthDiff <= 1) {
-          // Direct connection for adjacent layers
-          return `M${sourceX},${sourceY}L${targetX},${targetY}`;
-        } else {
-          // Curved connection for non-adjacent layers
-          return `M${sourceX},${sourceY}A${dr * 1.5},${dr * 1.5} 0 0,1 ${targetX},${targetY}`;
-        }
-      });
-
-      // Position nodes with 3D perspective effect
-      node.attr("transform", d => {
-        const depth = d.depth || 0;
-        const scale = 1 - (depth * 0.05); // Scale down nodes that are "further away"
-        return `translate(${d.x || 0},${d.y || 0}) scale(${scale})`;
-      });
-    });
-
-    // Drag functions
-    function dragstarted(event: d3.D3DragEvent<SVGGElement, GraphNode, GraphNode>) {
-      if (!event.active) simulation.alphaTarget(0.3).restart();
-      event.subject.fx = event.subject.x;
-      event.subject.fy = event.subject.y;
-    }
-
-    function dragged(event: d3.D3DragEvent<SVGGElement, GraphNode, GraphNode>) {
-      event.subject.fx = event.x;
-      event.subject.fy = event.y;
-    }
-
-    function dragended(event: d3.D3DragEvent<SVGGElement, GraphNode, GraphNode>) {
-      if (!event.active) simulation.alphaTarget(0);
-      event.subject.fx = null;
-      event.subject.fy = null;
-    }
-
-    // Store simulation reference for cleanup
-    simulationRef.current = simulation;
-
-    // Cleanup function
-    return () => {
-      if (simulationRef.current) {
-        simulationRef.current.stop();
-      }
-    };
-  }, [graphData, showSuspicious, rotationAngle]);
-
-  // Render selected node details
-  const renderNodeDetails = useCallback(() => {
-    if (!selectedNode) return null;
-    
-    return (
-      <div className="absolute bottom-4 left-4 right-4 bg-glass-dark/80 backdrop-blur-md rounded-lg p-4 border border-glass-light/20 text-white">
-        <div className="flex items-start gap-4">
-          {selectedNode.type === 'mp' && selectedNode.photo_url && (
-            <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-neon-blue shadow-neon-blue">
-              <img 
-                src={selectedNode.photo_url} 
-                alt={selectedNode.name}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.style.display = 'none';
-                }}
-              />
-            </div>
-          )}
-          
-          <div className="flex-1">
-            <h3 className="text-lg font-medium text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">
-              {selectedNode.name}
-            </h3>
-            
-            <div className="text-sm text-white/70 mt-1">
-              {selectedNode.type === 'mp' && (
-                <>
-                  <div>{selectedNode.committee}</div>
-                  <div className="mt-2 flex items-center gap-2">
-                    <span className="text-neon-green font-medium">
-                      {formatCurrency(selectedNode.amount || 0)}
-                    </span>
-                    <span>total spending</span>
-                  </div>
-                  {selectedNode.suspiciousCount && selectedNode.suspiciousCount > 0 && (
-                    <div className="mt-1 text-neon-pink">
-                      {selectedNode.suspiciousCount} suspicious transaction patterns detected
-                    </div>
-                  )}
-                </>
-              )}
-              
-              {selectedNode.type === 'company' && (
-                <div className="mt-1">
-                  Recipient of government funds
-                </div>
-              )}
-              
-              {selectedNode.type === 'taxpayer' && (
-                <div className="mt-1">
-                  Source of government funding
-                </div>
-              )}
-              
-              {selectedNode.type === 'president' && (
-                <div className="mt-1">
-                  Distributes funds to Seimas members
-                </div>
-              )}
-            </div>
-          </div>
-          
-          <button 
-            onClick={() => setSelectedNode(null)}
-            className="text-white/60 hover:text-white"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M18 6L6 18M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    );
-  }, [selectedNode]);
 
   if (loading) {
     return (
-      <div className="flex flex-col justify-center items-center h-64">
-        <div className="w-12 h-12 border-4 border-t-neon-blue border-r-neon-purple border-b-neon-pink border-l-neon-green rounded-full animate-spin"></div>
-        <div className="mt-3 text-sm text-white/70">Loading visualization...</div>
+      <div className="flex flex-col items-center justify-center h-full">
+        <motion.div
+          className="w-20 h-20 border-4 border-t-neon-blue border-r-neon-purple border-b-neon-pink border-l-neon-green rounded-full"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+        />
+        <motion.p 
+          className="mt-4 text-white text-lg"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          Kraunami duomenys...
+        </motion.p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="text-neon-pink text-center p-4">
-        <div className="text-xl mb-2">Error</div>
-        <div className="text-sm">{error}</div>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="flex flex-col items-center justify-center h-full"
+      >
+        <div className="bg-red-500/20 backdrop-blur-md rounded-xl border border-red-500/40 p-6 max-w-md">
+          <h3 className="text-xl font-bold text-red-400 mb-2">Klaida</h3>
+          <p className="text-white">{error}</p>
+          <button 
+            onClick={() => window.location.reload()}
+            className="mt-4 px-4 py-2 bg-red-500/30 hover:bg-red-500/50 rounded-lg text-white transition-colors"
+          >
+            Bandyti dar kartą
+          </button>
       </div>
+      </motion.div>
     );
   }
 
   return (
-    <div className="relative h-full" ref={containerRef}>
-      <div className="absolute top-0 left-0 right-0 z-10 p-4 flex justify-between items-center">
-        <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink">
-          Lithuanian Tax Flow Visualization
-        </h1>
-        
-        <div className="flex gap-2">
-          <button
-            onClick={() => setShowSuspicious(!showSuspicious)}
-            className={`px-3 py-1.5 text-xs rounded-full transition-all duration-300 flex items-center gap-1.5
-                     ${showSuspicious 
-                       ? 'bg-neon-pink/20 text-neon-pink ring-1 ring-neon-pink/50' 
-                       : 'bg-glass-light/10 text-white/70 hover:bg-glass-light/20'}`}
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="8" x2="12" y2="12" />
-              <line x1="12" y1="16" x2="12.01" y2="16" />
-            </svg>
-            Highlight Suspicious
-          </button>
+    <div className="relative w-full h-full overflow-hidden">
+      {/* Background grid pattern */}
+      <div className="absolute inset-0 bg-grid-lines bg-grid-pattern opacity-20 pointer-events-none" />
+      
+      {/* Main graph container */}
+      <div ref={containerRef} className="w-full h-full" />
+      
+      {/* Money flow particles */}
+      {activeTransactions.map((transaction, index) => (
+        <MoneyParticles
+          key={index}
+          sourceX={transaction.source.x}
+          sourceY={transaction.source.y}
+          targetX={transaction.target.x}
+          targetY={transaction.target.y}
+          amount={transaction.amount}
+        />
+      ))}
+      
+      {/* Zoom controls */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3 }}
+        className="absolute bottom-6 left-6 bg-glass-dark/80 backdrop-blur-md p-3 rounded-xl border border-glass-light/20 flex space-x-2 hover:shadow-neon-blue transition-all duration-300"
+      >
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => handleZoom('in')}
+          className="w-10 h-10 flex items-center justify-center rounded-lg bg-glass-dark hover:bg-neon-blue/20 text-white transition-colors"
+        >
+          <span className="text-xl">+</span>
+        </motion.button>
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => handleZoom('reset')}
+          className="w-10 h-10 flex items-center justify-center rounded-lg bg-glass-dark hover:bg-neon-blue/20 text-white transition-colors"
+        >
+          <span className="text-sm">100%</span>
+        </motion.button>
+        <motion.button
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
+          onClick={() => handleZoom('out')}
+          className="w-10 h-10 flex items-center justify-center rounded-lg bg-glass-dark hover:bg-neon-blue/20 text-white transition-colors"
+        >
+          <span className="text-xl">-</span>
+        </motion.button>
+      </motion.div>
+      
+      {/* Graph controls */}
+      <GraphControls
+        onFilterChange={handleFilterChange}
+        onLayoutChange={handleLayoutChange}
+        onAutoRotateChange={handleAutoRotateChange}
+        onHighlightSuspiciousChange={handleHighlightSuspiciousChange}
+      />
+      
+      {/* Selected node details panel */}
+      {selectedNode && showNodeDetails && (
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: 20 }}
+          className="absolute top-6 left-6 bg-glass-dark/90 backdrop-blur-md p-6 rounded-xl border border-glass-light/20 max-w-sm hover:shadow-neon-blue transition-all duration-300"
+        >
+          <div className="flex items-start justify-between mb-4">
+            <div className="flex items-center">
+              {selectedNode.photo && (
+                <div className="w-12 h-12 rounded-full overflow-hidden mr-3 border-2 border-white/30">
+                  <img src={selectedNode.photo} alt={selectedNode.name} className="w-full h-full object-cover" />
+                </div>
+              )}
+              <div>
+                <h3 className="text-xl font-bold mb-1 text-transparent bg-clip-text bg-gradient-to-r from-neon-blue to-neon-purple">
+                  {selectedNode.name}
+                </h3>
+                <div className="flex items-center">
+                  <span className={`inline-block w-3 h-3 rounded-full mr-2 ${
+                    selectedNode.type === 'president' ? 'bg-purple-500' : 
+                    selectedNode.type === 'mp' ? 'bg-pink-500' : 
+                    selectedNode.type === 'taxpayer' ? 'bg-blue-500' : 'bg-green-500'
+                  }`}></span>
+                  <p className="text-sm text-gray-300 capitalize">{selectedNode.type}</p>
+                </div>
+              </div>
+            </div>
+            <motion.button
+              whileHover={{ scale: 1.1, rotate: 90 }}
+              whileTap={{ scale: 0.9 }}
+              onClick={() => {
+                setShowNodeDetails(false);
+                setTimeout(() => setSelectedNode(null), 300);
+              }}
+              className="text-gray-400 hover:text-white transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10"
+            >
+              ✕
+            </motion.button>
+          </div>
           
-          <button
-            onClick={() => setAutoRotate(!autoRotate)}
-            className={`px-3 py-1.5 text-xs rounded-full transition-all duration-300 flex items-center gap-1.5
-                     ${autoRotate 
-                       ? 'bg-neon-blue/20 text-neon-blue ring-1 ring-neon-blue/50' 
-                       : 'bg-glass-light/10 text-white/70 hover:bg-glass-light/20'}`}
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
-            </svg>
-            {autoRotate ? 'Stop Rotation' : 'Start Rotation'}
-          </button>
-        </div>
+          <div className="space-y-4">
+            {selectedNode.committee && (
+              <div>
+                <h4 className="text-xs uppercase tracking-wider text-gray-400 mb-1">Komitetas</h4>
+                <p className="text-sm text-white">{selectedNode.committee}</p>
+              </div>
+            )}
+            
+            {transactionStats.total > 0 && (
+              <div>
+                <h4 className="text-xs uppercase tracking-wider text-gray-400 mb-1">Finansinė informacija</h4>
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="bg-white/5 rounded-lg p-3">
+                    <p className="text-xs text-gray-400">Bendra suma</p>
+                    <p className="text-lg font-bold text-neon-blue">{formatCurrency(transactionStats.total)}</p>
+                  </div>
+                  <div className="bg-white/5 rounded-lg p-3">
+                    <p className="text-xs text-gray-400">Vidutinė suma</p>
+                    <p className="text-lg font-bold text-neon-green">{formatCurrency(transactionStats.average)}</p>
+                  </div>
+                </div>
+              </div>
+            )}
+            
+            {selectedNode.suspiciousCount > 0 && (
+              <div className="bg-neon-pink/10 border border-neon-pink/30 rounded-lg p-3">
+                <h4 className="text-xs uppercase tracking-wider text-neon-pink mb-1">Įtartini sandoriai</h4>
+                <p className="text-2xl font-bold text-neon-pink">{selectedNode.suspiciousCount}</p>
+                <p className="text-xs text-gray-300 mt-1">Aptikti neįprasti ar didelės vertės sandoriai</p>
+              </div>
+            )}
+            
+            {selectedNode.type === 'mp' && (
+              <motion.button
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => {
+                  const mp = mps.find(m => `mp-${m.id}` === selectedNode.id);
+                  if (mp) onMPSelect(mp);
+                }}
+                className="w-full py-2 px-4 bg-neon-blue/20 hover:bg-neon-blue/30 rounded-lg text-white text-sm transition-colors mt-2"
+              >
+                Peržiūrėti visus sandorius
+              </motion.button>
+            )}
       </div>
-      
-      <svg ref={svgRef} width="100%" height="100%" />
-      
-      {renderNodeDetails()}
-      
-      <div className="absolute bottom-4 right-4 text-xs text-white/50">
-        Click on nodes to explore connections • Drag to reposition
-      </div>
+        </motion.div>
+      )}
     </div>
   );
 } 

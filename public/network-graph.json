@@ -1,0 +1,610 @@
+{
+  "nodes": [
+    {
+      "id": "[email protected]",
+      "type": "mp"
+    },
+    {
+      "id": "UAB Globos Namai",
+      "type": "company"
+    },
+    {
+      "id": "AB Sanitas",
+      "type": "company"
+    },
+    {
+      "id": "UAB Medicinos Įranga",
+      "type": "company"
+    },
+    {
+      "id": "MB Mokymo Centras",
+      "type": "company"
+    },
+    {
+      "id": "UAB Kibernetinio Saugumo Sistemos",
+      "type": "company"
+    },
+    {
+      "id": "VšĮ Socialinių Paslaugų Centras",
+      "type": "company"
+    },
+    {
+      "id": "MB Pagalbos Ranka",
+      "type": "company"
+    },
+    {
+      "id": "UAB Farmacijos Paslaugos",
+      "type": "company"
+    },
+    {
+      "id": "UAB Diagnostikos Laboratorija",
+      "type": "company"
+    },
+    {
+      "id": "AB Apsaugos Sprendimai",
+      "type": "company"
+    },
+    {
+      "id": "UAB Edukacija Baltija",
+      "type": "company"
+    },
+    {
+      "id": "UAB Tiltų Statyba",
+      "type": "company"
+    },
+    {
+      "id": "UAB Gynybos Sistemos",
+      "type": "company"
+    },
+    {
+      "id": "UAB Medtronic Lithuania",
+      "type": "company"
+    },
+    {
+      "id": "UAB Mokyklų Tiekėjai",
+      "type": "company"
+    },
+    {
+      "id": "UAB Transporto Infrastruktūra",
+      "type": "company"
+    },
+    {
+      "id": "AB Kelių Priežiūra",
+      "type": "company"
+    },
+    {
+      "id": "VšĮ Senelių Namai",
+      "type": "company"
+    },
+    {
+      "id": "UAB Reabilitacijos Centras",
+      "type": "company"
+    },
+    {
+      "id": "UAB Saugos Technologijos",
+      "type": "company"
+    },
+    {
+      "id": "VšĮ Technologijų Akademija",
+      "type": "company"
+    },
+    {
+      "id": "UAB Geležinkelių Sistemos",
+      "type": "company"
+    },
+    {
+      "id": "UAB Lietuvos Keliai",
+      "type": "company"
+    },
+    {
+      "id": "AB Lietuvos Ginklų Gamykla",
+      "type": "company"
+    },
+    {
+      "id": "UAB Mokslo Centras",
+      "type": "company"
+    }
+  ],
+  "links": [
+    {
+      "source": "[email protected]",
+      "target": "UAB Globos Namai",
+      "value": 33320.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Sanitas",
+      "value": 41226.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medicinos Įranga",
+      "value": 7506.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "MB Mokymo Centras",
+      "value": 50688.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "MB Mokymo Centras",
+      "value": 6075.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Kibernetinio Saugumo Sistemos",
+      "value": 11064.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Socialinių Paslaugų Centras",
+      "value": 36980.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "MB Pagalbos Ranka",
+      "value": 36211.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 2039.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Diagnostikos Laboratorija",
+      "value": 29846.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Apsaugos Sprendimai",
+      "value": 1731.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Diagnostikos Laboratorija",
+      "value": 26723.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "MB Mokymo Centras",
+      "value": 44396.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Edukacija Baltija",
+      "value": 22441.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Edukacija Baltija",
+      "value": 16996.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Tiltų Statyba",
+      "value": 3321.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Gynybos Sistemos",
+      "value": 40013.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 25309.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medtronic Lithuania",
+      "value": 20879.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 11558.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokyklų Tiekėjai",
+      "value": 8118.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Transporto Infrastruktūra",
+      "value": 47778.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Transporto Infrastruktūra",
+      "value": 16810.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Kelių Priežiūra",
+      "value": 19492.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "MB Pagalbos Ranka",
+      "value": 18262.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Senelių Namai",
+      "value": 4020.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medicinos Įranga",
+      "value": 23028.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Edukacija Baltija",
+      "value": 1773.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Kelių Priežiūra",
+      "value": 41179.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Reabilitacijos Centras",
+      "value": 11676.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Saugos Technologijos",
+      "value": 6021.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 47380.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medicinos Įranga",
+      "value": 31938.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "MB Pagalbos Ranka",
+      "value": 14042.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Technologijų Akademija",
+      "value": 47215.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Sanitas",
+      "value": 49379.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Geležinkelių Sistemos",
+      "value": 10791.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Reabilitacijos Centras",
+      "value": 19486.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokyklų Tiekėjai",
+      "value": 24370.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Lietuvos Keliai",
+      "value": 4962.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Globos Namai",
+      "value": 1758.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokyklų Tiekėjai",
+      "value": 42640.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Geležinkelių Sistemos",
+      "value": 31037.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Geležinkelių Sistemos",
+      "value": 33321.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Saugos Technologijos",
+      "value": 4578.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Saugos Technologijos",
+      "value": 23490.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 22754.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Lietuvos Keliai",
+      "value": 12796.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Kibernetinio Saugumo Sistemos",
+      "value": 37361.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokyklų Tiekėjai",
+      "value": 22126.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medtronic Lithuania",
+      "value": 13309.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Lietuvos Ginklų Gamykla",
+      "value": 31064.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Geležinkelių Sistemos",
+      "value": 15009.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokslo Centras",
+      "value": 2812.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medtronic Lithuania",
+      "value": 42755.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Lietuvos Ginklų Gamykla",
+      "value": 17336.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Kibernetinio Saugumo Sistemos",
+      "value": 48019.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Geležinkelių Sistemos",
+      "value": 45287.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 20877.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Sanitas",
+      "value": 8190.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Senelių Namai",
+      "value": 14378.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Technologijų Akademija",
+      "value": 33962.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Lietuvos Ginklų Gamykla",
+      "value": 45945.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Apsaugos Sprendimai",
+      "value": 3359.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 4941.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Senelių Namai",
+      "value": 24462.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Tiltų Statyba",
+      "value": 14703.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Edukacija Baltija",
+      "value": 9056.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Apsaugos Sprendimai",
+      "value": 45812.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Sanitas",
+      "value": 29384.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Lietuvos Ginklų Gamykla",
+      "value": 35429.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Lietuvos Keliai",
+      "value": 24506.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokyklų Tiekėjai",
+      "value": 43073.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Apsaugos Sprendimai",
+      "value": 42285.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Technologijų Akademija",
+      "value": 39561.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Socialinių Paslaugų Centras",
+      "value": 13502.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Sanitas",
+      "value": 46622.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Reabilitacijos Centras",
+      "value": 40128.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medtronic Lithuania",
+      "value": 3516.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medicinos Įranga",
+      "value": 13523.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokslo Centras",
+      "value": 50424.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Saugos Technologijos",
+      "value": 16352.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Saugos Technologijos",
+      "value": 33148.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokslo Centras",
+      "value": 11865.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokslo Centras",
+      "value": 41524.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Mokyklų Tiekėjai",
+      "value": 9847.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Reabilitacijos Centras",
+      "value": 31714.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Lietuvos Ginklų Gamykla",
+      "value": 23623.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Medtronic Lithuania",
+      "value": 47728.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Geležinkelių Sistemos",
+      "value": 47407.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Lietuvos Ginklų Gamykla",
+      "value": 19255.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Kelių Priežiūra",
+      "value": 40852.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 6763.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Reabilitacijos Centras",
+      "value": 4415.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Apsaugos Sprendimai",
+      "value": 20820.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "VšĮ Senelių Namai",
+      "value": 34070.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Transporto Infrastruktūra",
+      "value": 33398.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Diagnostikos Laboratorija",
+      "value": 11875.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "AB Sanitas",
+      "value": 18935.0
+    },
+    {
+      "source": "[email protected]",
+      "target": "UAB Farmacijos Paslaugos",
+      "value": 18003.0
+    }
+  ]
+}

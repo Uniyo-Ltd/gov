@@ -39,8 +39,10 @@ export interface Subcategory {
 }
 
 export interface FilterState {
-  sector?: number;
-  mp?: number;
-  startDate?: string;
-  endDate?: string;
+  mp?: number | null;
+  sector?: number | null;
+  startDate?: string | null;
+  endDate?: string | null;
+  minAmount?: number | null;
+  maxAmount?: number | null;
 } 

@@ -1,7 +1,10 @@
+import { exec } from 'child_process';
 import { promises as fs } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
+import { promisify } from 'util';
 
+const execAsync = promisify(exec);
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 interface MP {
@@ -131,9 +134,29 @@ function generateRandomTransaction(mp: MP): Transaction {
 }
 
 async function generateSampleData() {
-  console.log('Generating sample data...');
+  console.log('Trying to scrape real data from Lithuanian government websites...');
   
   try {
+    // Create data directory
+    const dataDir = join(__dirname, '../data');
+    await fs.mkdir(dataDir, { recursive: true });
+    
+    // Try running the real data scrapers
+    try {
+      console.log('Attempting to run MP scraper...');
+      await execAsync('node scripts/scrape-mps.js');
+      
+      console.log('Attempting to run budget scraper...');
+      await execAsync('node scripts/scrape-budget.js');
+      
+      console.log('Successfully scraped real data!');
+      return;
+    } catch (scrapingError) {
+      console.error('Error during real data scraping:', scrapingError);
+      console.log('Falling back to generating mock data...');
+    }
+    
+    // Fallback to mock data generation if scraping fails
     // Generate 30 unique MPs (reduced from 141 for better visualization)
     const mps: MP[] = Array.from({ length: 30 }, () => generateRandomMP());
     
@@ -143,10 +166,6 @@ async function generateSampleData() {
       const mp = mps[Math.floor(Math.random() * mps.length)];
       transactions.push(generateRandomTransaction(mp));
     }
-    
-    // Create data directory
-    const dataDir = join(__dirname, '../data');
-    await fs.mkdir(dataDir, { recursive: true });
     
     // Save data
     await fs.writeFile(

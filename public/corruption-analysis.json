@@ -1,0 +1,138 @@
+{
+  "high_value_transactions": [
+    {
+      "id": 4,
+      "amount": 50688,
+      "mpId": 2,
+      "mpName": "[email protected]",
+      "sector": "Švietimas",
+      "company": "MB Mokymo Centras",
+      "date": "2023-10-26",
+      "description": "Funding for Švietimas projects",
+      "goal": "Remti mokslo tyrimus",
+      "timeline": "2024-2025",
+      "subcategory": "Tyrimų finansavimas"
+    },
+    {
+      "id": 22,
+      "amount": 47778,
+      "mpId": 2,
+      "mpName": "[email protected]",
+      "sector": "Transportas",
+      "company": "UAB Transporto Infrastruktūra",
+      "date": "2024-01-26",
+      "description": "Funding for Transportas projects",
+      "goal": "Atnaujinti kelių tinklą",
+      "timeline": "2025-2026",
+      "subcategory": "Kelių remontas"
+    },
+    {
+      "id": 36,
+      "amount": 49379,
+      "mpId": 2,
+      "mpName": "[email protected]",
+      "sector": "Sveikatos apsauga",
+      "company": "AB Sanitas",
+      "date": "2024-07-26",
+      "description": "Funding for Sveikatos apsauga projects",
+      "goal": "Didinti sveikatos priežiūros prieinamumą",
+      "timeline": "2023-2024",
+      "subcategory": "Vaistų kompensavimas"
+    },
+    {
+      "id": 57,
+      "amount": 48019,
+      "mpId": 2,
+      "mpName": "[email protected]",
+      "sector": "Krašto apsauga",
+      "company": "UAB Kibernetinio Saugumo Sistemos",
+      "date": "2024-09-26",
+      "description": "Funding for Krašto apsauga projects",
+      "goal": "Stiprinti krašto apsaugą",
+      "timeline": "2025-2026",
+      "subcategory": "Tarptautinės misijos"
+    },
+    {
+      "id": 81,
+      "amount": 50424,
+      "mpId": 2,
+      "mpName": "[email protected]",
+      "sector": "Švietimas",
+      "company": "UAB Mokslo Centras",
+      "date": "2024-10-26",
+      "description": "Funding for Švietimas projects",
+      "goal": "Remti studentų projektus",
+      "timeline": "2023-2026",
+      "subcategory": "Mokytojų kvalifikacija"
+    }
+  ],
+  "frequent_company_interactions": {
+    "[email protected]": [
+      {
+        "company": "AB Apsaugos Sprendimai",
+        "count": 5
+      },
+      {
+        "company": "AB Lietuvos Ginklų Gamykla",
+        "count": 6
+      },
+      {
+        "company": "AB Sanitas",
+        "count": 6
+      },
+      {
+        "company": "UAB Edukacija Baltija",
+        "count": 4
+      },
+      {
+        "company": "UAB Farmacijos Paslaugos",
+        "count": 9
+      },
+      {
+        "company": "UAB Geležinkelių Sistemos",
+        "count": 6
+      },
+      {
+        "company": "UAB Medicinos Įranga",
+        "count": 4
+      },
+      {
+        "company": "UAB Medtronic Lithuania",
+        "count": 5
+      },
+      {
+        "company": "UAB Mokslo Centras",
+        "count": 4
+      },
+      {
+        "company": "UAB Mokyklų Tiekėjai",
+        "count": 6
+      },
+      {
+        "company": "UAB Reabilitacijos Centras",
+        "count": 5
+      },
+      {
+        "company": "UAB Saugos Technologijos",
+        "count": 5
+      },
+      {
+        "company": "VšĮ Senelių Namai",
+        "count": 4
+      }
+    ]
+  },
+  "mp_company_networks": [],
+  "unusual_spending_patterns": [
+    {
+      "mp": "[email protected]",
+      "month": "2024-09",
+      "amount": 222009.0,
+      "z_score": 2.209761501359667
+    }
+  ],
+  "cross_committee_relationships": [],
+  "suspicious_mp_ids": [
+    "[email protected]"
+  ]
+}

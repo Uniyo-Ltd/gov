@@ -40,13 +40,17 @@ async function generateDatabase() {
     
     // Create tables
     db.serialize(() => {
+      // Drop existing tables if they exist
+      db.run(`DROP TABLE IF EXISTS transactions`);
+      db.run(`DROP TABLE IF EXISTS mps`);
+      
       // MPs table
       db.run(`
         CREATE TABLE mps (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           name TEXT NOT NULL,
-          photo_url TEXT NOT NULL,
-          committee TEXT NOT NULL
+          photo_url TEXT,
+          committee TEXT
         )
       `);
       
@@ -55,23 +59,27 @@ async function generateDatabase() {
         CREATE TABLE transactions (
           id INTEGER PRIMARY KEY AUTOINCREMENT,
           amount REAL NOT NULL,
-          description TEXT NOT NULL,
+          description TEXT,
           date TEXT NOT NULL,
           mp_id INTEGER NOT NULL,
-          goal TEXT NOT NULL,
-          timeline TEXT NOT NULL,
+          goal TEXT,
+          timeline TEXT,
           company TEXT NOT NULL,
           sector TEXT NOT NULL,
-          subcategory TEXT NOT NULL,
+          subcategory TEXT,
           FOREIGN KEY (mp_id) REFERENCES mps (id)
         )
       `);
       
       // Insert MPs
       const insertMP = db.prepare('INSERT INTO mps (name, photo_url, committee) VALUES (?, ?, ?)');
-      mps.forEach(mp => {
-        insertMP.run([mp.name, mp.photoUrl, mp.committee]);
-      });
+      for (const mp of mps) {
+        insertMP.run([
+          mp.name, 
+          mp.photoUrl || null, 
+          mp.committee || null
+        ]);
+      }
       insertMP.finalize();
       
       // Insert Transactions
@@ -84,19 +92,19 @@ async function generateDatabase() {
         WHERE mps.name = ?
       `);
       
-      transactions.forEach(t => {
+      for (const t of transactions) {
         insertTransaction.run([
           t.amount,
-          t.description,
+          t.description || '',
           t.date,
-          t.goal,
-          t.timeline,
+          t.goal || '',
+          t.timeline || '',
           t.company,
           t.sector,
-          t.subcategory,
+          t.subcategory || '',
           t.mpName
         ]);
-      });
+      }
       insertTransaction.finalize();
     });
     

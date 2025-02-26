@@ -1,0 +1,147 @@
+<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040613" />
+      <stop offset="50%" stop-color="#060818" />
+      <stop offset="100%" stop-color="#040613" />
+    </linearGradient>
+    <linearGradient id="title" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f0ff" />
+      <stop offset="50%" stop-color="#ff10f0" />
+      <stop offset="100%" stop-color="#0fff50" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bg)" />
+  <rect width="100%" height="100%" fill="url(#bg)" opacity="0.4" />
+  
+  <!-- Grid pattern -->
+  <path d="M0 0 L1200 0 L1200 630 L0 630 Z" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="20,20" />
+  <path d="M0 0 L1200 630" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="20,20" />
+  <path d="M1200 0 L0 630" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="20,20" />
+  
+  <!-- Title -->
+  <text x="600" y="100" font-family="Arial, sans-serif" font-size="48" font-weight="bold" text-anchor="middle" fill="url(#title)" filter="url(#glow)">
+    Lietuvos mokesčių skaidrumas
+  </text>
+  <text x="600" y="160" font-family="Arial, sans-serif" font-size="28" text-anchor="middle" fill="#FFFFFF" opacity="0.8">
+    Vyriausybės išlaidų stebėsena
+  </text>
+  
+  <!-- Visualization elements -->
+  <!-- Center node - President -->
+  <circle cx="600" cy="300" r="40" fill="rgba(138, 43, 226, 0.8)" stroke="#FFFFFF" stroke-width="2" />
+  <text x="600" y="305" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#FFFFFF">Prezidentas</text>
+  
+  <!-- MP Nodes -->
+  <g>
+    <!-- Create 8 MPs in a circle around the president -->
+    
+        <circle cx="750" cy="300" r="25" fill="rgba(255, 16, 240, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="750" y="300" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">MP 1</text>
+        <line x1="600" y1="300" x2="750" y2="300" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+      
+        <circle cx="706.0660171779821" cy="406.06601717798213" r="25" fill="rgba(255, 16, 240, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="706.0660171779821" y="406.06601717798213" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">MP 2</text>
+        <line x1="600" y1="300" x2="706.0660171779821" y2="406.06601717798213" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+      
+        <circle cx="600" cy="450" r="25" fill="rgba(255, 16, 240, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="600" y="450" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">MP 3</text>
+        <line x1="600" y1="300" x2="600" y2="450" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+      
+        <circle cx="493.93398282201787" cy="406.06601717798213" r="25" fill="rgba(255, 16, 240, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="493.93398282201787" y="406.06601717798213" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">MP 4</text>
+        <line x1="600" y1="300" x2="493.93398282201787" y2="406.06601717798213" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+      
+        <circle cx="450" cy="300" r="25" fill="rgba(255, 16, 240, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="450" y="300" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">MP 5</text>
+        <line x1="600" y1="300" x2="450" y2="300" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+      
+        <circle cx="493.93398282201787" cy="193.93398282201787" r="25" fill="rgba(255, 16, 240, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="493.93398282201787" y="193.93398282201787" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">MP 6</text>
+        <line x1="600" y1="300" x2="493.93398282201787" y2="193.93398282201787" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+      
+        <circle cx="600" cy="150" r="25" fill="rgba(255, 16, 240, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="600" y="150" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">MP 7</text>
+        <line x1="600" y1="300" x2="600" y2="150" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+      
+        <circle cx="706.0660171779821" cy="193.93398282201787" r="25" fill="rgba(255, 16, 240, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="706.0660171779821" y="193.93398282201787" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFFFFF">MP 8</text>
+        <line x1="600" y1="300" x2="706.0660171779821" y2="193.93398282201787" stroke="rgba(255, 255, 255, 0.3)" stroke-width="2" />
+      
+  </g>
+  
+  <!-- Company Nodes -->
+  <g>
+    <!-- Create 16 companies in an outer circle -->
+    
+        <rect x="835" y="285" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="850" y="300" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 1</text>
+      
+        <rect x="815.9698831278217" y="380.67085809127246" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="830.9698831278217" y="395.67085809127246" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 2</text>
+      
+        <rect x="761.776695296637" y="461.77669529663683" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="776.776695296637" y="476.77669529663683" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 3</text>
+      
+        <rect x="680.6708580912725" y="515.9698831278217" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="695.6708580912725" y="530.9698831278217" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 4</text>
+      
+        <rect x="585" y="535" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="600" y="550" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 5</text>
+      
+        <rect x="489.3291419087276" y="515.9698831278217" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="504.3291419087276" y="530.9698831278217" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 6</text>
+      
+        <rect x="408.22330470336317" y="461.7766952966369" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="423.22330470336317" y="476.7766952966369" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 7</text>
+      
+        <rect x="354.0301168721783" y="380.67085809127246" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="369.0301168721783" y="395.67085809127246" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 8</text>
+      
+        <rect x="335" y="285.00000000000006" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="350" y="300.00000000000006" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 9</text>
+      
+        <rect x="354.03011687217827" y="189.3291419087276" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="369.03011687217827" y="204.3291419087276" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 10</text>
+      
+        <rect x="408.22330470336306" y="108.22330470336314" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="423.22330470336306" y="123.22330470336314" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 11</text>
+      
+        <rect x="489.3291419087274" y="54.03011687217838" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="504.3291419087274" y="69.03011687217838" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 12</text>
+      
+        <rect x="585" y="35" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="600" y="50" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 13</text>
+      
+        <rect x="680.6708580912725" y="54.030116872178354" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="695.6708580912725" y="69.03011687217835" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 14</text>
+      
+        <rect x="761.7766952966368" y="108.22330470336308" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="776.7766952966368" y="123.22330470336308" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 15</text>
+      
+        <rect x="815.9698831278216" y="189.32914190872742" width="30" height="30" fill="rgba(15, 255, 80, 0.8)" stroke="#FFFFFF" stroke-width="1" />
+        <text x="830.9698831278216" y="204.32914190872742" font-family="Arial, sans-serif" font-size="8" text-anchor="middle" fill="#FFFFFF">Co 16</text>
+      
+  </g>
+  
+  <!-- Stats Panel -->
+  <rect x="50" y="480" width="300" height="100" rx="10" fill="rgba(0, 0, 0, 0.3)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
+  <text x="70" y="510" font-family="Arial, sans-serif" font-size="16" fill="#00f0ff">Statistika</text>
+  <text x="70" y="540" font-family="Arial, sans-serif" font-size="14" fill="#FFFFFF">Bendra suma: €1,245,789</text>
+  <text x="70" y="560" font-family="Arial, sans-serif" font-size="14" fill="#FFFFFF">Transakcijų skaičius: 452</text>
+  
+  <!-- Filter Panel -->
+  <rect x="850" y="480" width="300" height="100" rx="10" fill="rgba(0, 0, 0, 0.3)" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
+  <text x="870" y="510" font-family="Arial, sans-serif" font-size="16" fill="#ff10f0">Filtrai</text>
+  <text x="870" y="540" font-family="Arial, sans-serif" font-size="14" fill="#FFFFFF">Sektorius: Visi</text>
+  <text x="870" y="560" font-family="Arial, sans-serif" font-size="14" fill="#FFFFFF">Laikotarpis: 2023-2024</text>
+</svg>
