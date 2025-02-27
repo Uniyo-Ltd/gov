@@ -79,6 +79,24 @@
       0% { transform: rotate(0deg); }
       100% { transform: rotate(360deg); }
     }
+
+    .error-message {
+      color: red;
+      text-align: center;
+      max-width: 80%;
+      margin: 20px auto;
+    }
+
+    .refresh-button {
+      background-color: #006a44;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 20px;
+      font-size: 16px;
+    }
   </style>
 </head>
 <body>
@@ -91,18 +109,36 @@
     window.addEventListener('load', function() {
       var loading = document.querySelector('#loading');
       
-      _flutter.loader.load({
+      // Initialize Flutter configuration before loading
+      window._flutter = window._flutter || {};
+      window._flutter.buildConfig = window._flutter.buildConfig || {};
+      window._flutter.buildConfig.serviceWorkerVersion = "{{flutter_service_worker_version}}";
+      
+      var timeoutId = setTimeout(function() {
+        loading.innerHTML = '<div class="error-message">The application is taking longer than expected to load. Please try refreshing the page.</div><button class="refresh-button" onclick="location.reload()">Refresh Page</button>';
+      }, 15000); // 15 seconds timeout
+      
+      // Load the Flutter engine
+      _flutter = window._flutter || {};
+      var loader = _flutter.loader = _flutter.loader || {};
+      
+      loader.loadEntrypoint({
         serviceWorker: {
-          serviceWorkerVersion: '{{flutter_service_worker_version}}',
+          serviceWorkerVersion: window._flutter.buildConfig.serviceWorkerVersion,
+        },
+        onEntrypointLoaded: function(engineInitializer) {
+          clearTimeout(timeoutId);
+          engineInitializer.initializeEngine().then(function(appRunner) {
+            loading.style.display = 'none';
+            return appRunner.runApp();
+          }).catch(function(error) {
+            console.error('Error initializing Flutter engine:', error);
+            loading.innerHTML = '<div class="error-message">Error initializing Flutter engine. Please try refreshing the page.</div><button class="refresh-button" onclick="location.reload()">Refresh Page</button>';
+          });
         }
-      }).then(function(engineInitializer) {
-        return engineInitializer.initializeEngine();
-      }).then(function(appRunner) {
-        loading.style.display = 'none';
-        return appRunner.runApp();
       }).catch(function(error) {
-        console.error('Error loading application:', error);
-        loading.innerHTML = '<div style="color: red;">Error loading application. Please refresh the page.</div>';
+        console.error('Error loading Flutter application:', error);
+        loading.innerHTML = '<div class="error-message">Error loading application: ' + error + '</div><button class="refresh-button" onclick="location.reload()">Refresh Page</button>';
       });
     });
   </script>
