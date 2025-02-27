@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'providers/data_provider.dart';
 import 'providers/settings_provider.dart';
 import 'screens/home_screen.dart';
+import 'screens/budget_allocation_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +64,9 @@ void main() async {
             ),
             themeMode: settingsProvider.themeMode,
             home: const HomeScreen(),
+            routes: {
+              BudgetAllocationScreen.routeName: (ctx) => const BudgetAllocationScreen(),
+            },
           );
         },
       ),

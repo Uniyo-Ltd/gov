@@ -95,25 +95,10 @@ class DailyCorruptionCase extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  corruptionCase.imageUrl.isEmpty
-                    ? Container(
-                        color: Colors.grey[300],
-                        child: const Center(
-                          child: Icon(Icons.image, size: 50, color: Colors.grey),
-                        ),
-                      )
-                    : Image.network(
-                        corruptionCase.imageUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            color: Colors.grey[300],
-                            child: const Center(
-                              child: Icon(Icons.error, size: 50),
-                            ),
-                          );
-                        },
-                      ),
+                  // Case image or placeholder
+                  _buildCaseImage(context),
+                  
+                  // Gradient overlay
                   Container(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
@@ -126,6 +111,8 @@ class DailyCorruptionCase extends StatelessWidget {
                       ),
                     ),
                   ),
+                  
+                  // Title and MP name overlay
                   Positioned(
                     bottom: 16,
                     left: 16,
@@ -284,5 +271,39 @@ class DailyCorruptionCase extends StatelessWidget {
     } else {
       return Colors.green;
     }
+  }
+  
+  // Helper method for case image
+  Widget _buildCaseImage(BuildContext context) {
+    final theme = Theme.of(context);
+    
+    // Check if we have a valid asset path
+    if (corruptionCase.imageUrl.isNotEmpty && corruptionCase.imageUrl.startsWith('assets/')) {
+      return Image.asset(
+        corruptionCase.imageUrl,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return _buildPlaceholderImage(context);
+        },
+      );
+    }
+    
+    // Fallback to placeholder
+    return _buildPlaceholderImage(context);
+  }
+  
+  // Helper method for placeholder image
+  Widget _buildPlaceholderImage(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      color: theme.colorScheme.surfaceVariant,
+      child: Center(
+        child: Icon(
+          Icons.gavel,
+          size: 60,
+          color: theme.colorScheme.onSurfaceVariant.withOpacity(0.7),
+        ),
+      ),
+    );
   }
 } 

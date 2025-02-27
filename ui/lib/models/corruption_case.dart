@@ -44,15 +44,15 @@ class CorruptionCase {
 
   factory CorruptionCase.fromMap(Map<String, dynamic> map) {
     return CorruptionCase(
-      id: map['id'] as int,
-      mpId: map['mpId'] as int,
-      title: map['title'] as String,
-      description: map['description'] as String,
-      amount: map['amount'] as double,
-      date: map['date'] as String,
+      id: map['id'] as int? ?? DateTime.now().millisecondsSinceEpoch,
+      mpId: map['mpId'] as int? ?? 1,
+      title: map['title'] as String? ?? 'Untitled Case',
+      description: map['description'] as String? ?? '',
+      amount: (map['amount'] is int) ? (map['amount'] as int).toDouble() : (map['amount'] as double? ?? 0.0),
+      date: map['date'] as String? ?? DateTime.now().toIso8601String(),
       imageUrl: map['imageUrl'] as String? ?? '',
-      evidence: map['evidence'] as String,
-      corruptionScore: map['corruptionScore'] as double,
+      evidence: map['evidence'] as String? ?? '',
+      corruptionScore: map['corruptionScore'] as double? ?? 0.5,
       comments: map['comments'] != null
           ? List<Comment>.from(
               (map['comments'] as List).map((x) => Comment.fromMap(x as Map<String, dynamic>)))
@@ -98,11 +98,11 @@ class Comment {
 
   factory Comment.fromMap(Map<String, dynamic> map) {
     return Comment(
-      id: map['id'] as int,
-      caseId: map['caseId'] as int,
-      author: map['author'] as String,
-      content: map['content'] as String,
-      date: map['date'] as String,
+      id: map['id'] as int? ?? DateTime.now().millisecondsSinceEpoch,
+      caseId: map['caseId'] as int? ?? 0,
+      author: map['author'] as String? ?? map['userName'] as String? ?? 'Anonymous',
+      content: map['content'] as String? ?? map['text'] as String? ?? '',
+      date: map['date'] as String? ?? DateTime.now().toIso8601String(),
     );
   }
 
@@ -138,12 +138,12 @@ class FundAllocation {
 
   factory FundAllocation.fromMap(Map<String, dynamic> map) {
     return FundAllocation(
-      id: map['id'] as int,
-      caseId: map['caseId'] as int,
-      author: map['author'] as String,
-      suggestion: map['suggestion'] as String,
-      upvotes: map['upvotes'] as int,
-      downvotes: map['downvotes'] as int,
+      id: map['id'] as int? ?? DateTime.now().millisecondsSinceEpoch,
+      caseId: map['caseId'] as int? ?? 0,
+      author: map['author'] as String? ?? map['userName'] as String? ?? 'Anonymous',
+      suggestion: map['suggestion'] as String? ?? '',
+      upvotes: map['upvotes'] as int? ?? 0,
+      downvotes: map['downvotes'] as int? ?? 0,
     );
   }
 

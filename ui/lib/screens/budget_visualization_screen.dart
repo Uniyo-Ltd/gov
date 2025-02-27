@@ -6,6 +6,7 @@ import '../models/mp.dart';
 import '../providers/data_provider.dart';
 import '../widgets/mp_profile_card.dart';
 import '../widgets/ad_banner.dart';
+import '../screens/mp_detail_screen.dart';
 
 class BudgetVisualizationScreen extends StatelessWidget {
   const BudgetVisualizationScreen({Key? key}) : super(key: key);
@@ -89,13 +90,27 @@ class BudgetVisualizationScreen extends StatelessWidget {
                   // Generate random budget allocation for demo purposes
                   final budgetAllocation = (1000000 + index * 500000).toDouble();
                   
-                  return MPProfileCard(
-                    mp: mp,
-                    budgetAllocation: budgetAllocation,
-                    onTap: () {
-                      // Navigate to MP detail screen
-                    },
-                  ).animate().fadeIn(delay: (50 * index).ms, duration: 300.ms);
+                  return Animate(
+                    effects: [
+                      FadeEffect(
+                        duration: const Duration(milliseconds: 300),
+                        delay: Duration(milliseconds: 50 * index),
+                      ),
+                    ],
+                    child: MPProfileCard(
+                      mp: mp,
+                      budgetAllocation: budgetAllocation,
+                      onTap: () {
+                        // Navigate to MP detail screen
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => MPDetailScreen(mpId: mp.id),
+                          ),
+                        );
+                      },
+                    ),
+                  );
                 },
               ),
             ),
@@ -125,11 +140,26 @@ class BudgetVisualizationScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Lithuania Budget Overview',
-              style: theme.textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Lithuania Budget Overview',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                // Add a small info icon with tooltip for the data source
+                Tooltip(
+                  message: 'Data from Ministry of Finance of the Republic of Lithuania',
+                  child: Icon(
+                    Icons.info_outline,
+                    size: 20,
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             
@@ -162,15 +192,6 @@ class BudgetVisualizationScreen extends StatelessWidget {
               amount: 6900000000,
               icon: Icons.trending_down,
               color: Colors.orange,
-            ),
-            
-            const SizedBox(height: 16),
-            
-            Text(
-              'Source: Ministry of Finance of the Republic of Lithuania',
-              style: theme.textTheme.bodySmall?.copyWith(
-                fontStyle: FontStyle.italic,
-              ),
             ),
           ],
         ),
@@ -232,22 +253,26 @@ class BudgetVisualizationScreen extends StatelessWidget {
       {
         'name': 'Gitanas Nausėda',
         'title': 'President',
-        'imageUrl': '', // Will use placeholder
+        'icon': Icons.emoji_events,
+        'imagePath': 'assets/images/officials/president.jpg',
       },
       {
         'name': 'Gintautas Paluckas',
         'title': 'Prime Minister',
-        'imageUrl': '', // Will use placeholder
+        'icon': Icons.stars,
+        'imagePath': '',
       },
       {
         'name': 'Gintarė Skaistė',
         'title': 'Minister of Finance',
-        'imageUrl': '', // Will use placeholder
+        'icon': Icons.account_balance_wallet,
+        'imagePath': '',
       },
       {
         'name': 'Saulius Skvernelis',
         'title': 'Speaker of the Seimas',
-        'imageUrl': '', // Will use placeholder
+        'icon': Icons.record_voice_over,
+        'imagePath': '',
       },
     ];
     
@@ -259,6 +284,7 @@ class BudgetVisualizationScreen extends StatelessWidget {
         itemCount: officials.length,
         itemBuilder: (context, index) {
           final official = officials[index];
+          final imagePath = official['imagePath'] as String;
           
           return Container(
             width: 160,
@@ -268,20 +294,19 @@ class BudgetVisualizationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Official Image or Placeholder
+                  // Official Image or Placeholder with custom icon
                   SizedBox(
                     height: 100,
                     width: double.infinity,
-                    child: Container(
-                      color: theme.colorScheme.secondaryContainer,
-                      child: Center(
-                        child: Icon(
-                          Icons.person,
-                          size: 50,
-                          color: theme.colorScheme.onSecondaryContainer.withOpacity(0.7),
-                        ),
-                      ),
-                    ),
+                    child: imagePath.isNotEmpty
+                        ? Image.asset(
+                            imagePath,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return _buildOfficialPlaceholder(context, official['icon'] as IconData);
+                            },
+                          )
+                        : _buildOfficialPlaceholder(context, official['icon'] as IconData),
                   ),
                   
                   // Official Details
@@ -291,7 +316,7 @@ class BudgetVisualizationScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          official['name']!,
+                          official['name'] as String,
                           style: theme.textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.bold,
                           ),
@@ -299,7 +324,7 @@ class BudgetVisualizationScreen extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         Text(
-                          official['title']!,
+                          official['title'] as String,
                           style: theme.textTheme.bodySmall,
                         ),
                       ],
@@ -310,6 +335,20 @@ class BudgetVisualizationScreen extends StatelessWidget {
             ),
           ).animate().fadeIn(delay: (100 * index).ms, duration: 300.ms);
         },
+      ),
+    );
+  }
+  
+  Widget _buildOfficialPlaceholder(BuildContext context, IconData icon) {
+    final theme = Theme.of(context);
+    return Container(
+      color: theme.colorScheme.secondaryContainer,
+      child: Center(
+        child: Icon(
+          icon,
+          size: 50,
+          color: theme.colorScheme.onSecondaryContainer.withOpacity(0.7),
+        ),
       ),
     );
   }

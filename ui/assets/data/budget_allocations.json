@@ -1,0 +1,258 @@
+[
+  {
+    "companyName": "AB \"Ignitis grupė\"",
+    "sector": "Energy",
+    "sectoralAllocation": 790.5,
+    "companyGoal": "Energy production, green transition",
+    "deadline": "2030",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "VĮ Ignalinos atominė elektrinė",
+    "sector": "Energy",
+    "sectoralAllocation": 790.5,
+    "companyGoal": "Nuclear decommissioning",
+    "deadline": "2038",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"KN Energies\"",
+    "sector": "Energy",
+    "sectoralAllocation": 790.5,
+    "companyGoal": "Energy storage, renewable integration",
+    "deadline": "2030",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"EPSO-G\"",
+    "sector": "Energy",
+    "sectoralAllocation": 790.5,
+    "companyGoal": "Energy transmission, grid stability",
+    "deadline": "2030",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Lietuvos geležinkeliai\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Railway transport, infrastructure upgrades",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Lietuvos paštas\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Postal services, digital expansion",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Klaipėdos valstybinio jūrų uosto direkcija\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Port management, capacity increase",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Oro navigacija\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Air navigation, safety enhancements",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Via Lietuva\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Road infrastructure, maintenance",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Smiltynės perkėla\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Ferry services, capacity increase",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Viamatika\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "IT services, digital infrastructure",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Vidaus vandens keliai direkcija\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Inland waterways, navigation improvements",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Kelių priežiūra\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Road maintenance, safety improvements",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Lietuvos oro uostai\"",
+    "sector": "Transport and communications",
+    "sectoralAllocation": 1168,
+    "companyGoal": "Airports, passenger capacity",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Regitra\"",
+    "sector": "Public security",
+    "sectoralAllocation": 838.5,
+    "companyGoal": "Vehicle registration, digital services",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "VĮ Registrų centras",
+    "sector": "Public security",
+    "sectoralAllocation": 838.5,
+    "companyGoal": "Registry services, digital records",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Lietuvos radijo ir televizijos centras\"",
+    "sector": "Culture and public information",
+    "sectoralAllocation": 471.9,
+    "companyGoal": "Broadcasting, digital content expansion",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "UAB \"LITEXPO\"",
+    "sector": "Culture and public information",
+    "sectoralAllocation": 471.9,
+    "companyGoal": "Exhibition, cultural events",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "UAB \"Pieno tyrimai\"",
+    "sector": "Agriculture",
+    "sectoralAllocation": 1255,
+    "companyGoal": "Dairy testing, quality standards",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "VĮ Valstybinių miškų urėdija",
+    "sector": "Agriculture",
+    "sectoralAllocation": 1255,
+    "companyGoal": "Forestry, sustainable management",
+    "deadline": "2030",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Lietuvos veislininkystė\"",
+    "sector": "Agriculture",
+    "sectoralAllocation": 1255,
+    "companyGoal": "Breeding, genetic resource preservation",
+    "deadline": "2030",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "UAB \"Lietuvos žirgynas\"",
+    "sector": "Agriculture",
+    "sectoralAllocation": 1255,
+    "companyGoal": "Equestrian, sports development",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "VĮ Žemės ūkio duomenų centras",
+    "sector": "Agriculture",
+    "sectoralAllocation": 1255,
+    "companyGoal": "Agricultural data, digital farming",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "UAB \"Genetiniai istekliai\"",
+    "sector": "Agriculture",
+    "sectoralAllocation": 1255,
+    "companyGoal": "Genetic resources, biodiversity",
+    "deadline": "2030",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Jonavos grūdai\"",
+    "sector": "Agriculture",
+    "sectoralAllocation": 1255,
+    "companyGoal": "Agriculture, grain storage",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "VĮ Turto bankas",
+    "sector": "Public finances",
+    "sectoralAllocation": 1804,
+    "companyGoal": "Asset management, state property optimization",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "UAB \"Investicijų ir verslo garantijos\"",
+    "sector": "Public finances",
+    "sectoralAllocation": 1804,
+    "companyGoal": "Investment guarantees, business support",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "UAB \"Būsto paskolų draudimas\"",
+    "sector": "Public finances",
+    "sectoralAllocation": 1804,
+    "companyGoal": "Insurance, housing support",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "UAB \"Lietuvos monetų kalykla\"",
+    "sector": "Public finances",
+    "sectoralAllocation": 1804,
+    "companyGoal": "Minting, currency production",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Detonas\"",
+    "sector": "Defence",
+    "sectoralAllocation": 2617,
+    "companyGoal": "Explosives, security operations",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "AB \"Giraitė\"",
+    "sector": "Defence",
+    "sectoralAllocation": 2617,
+    "companyGoal": "Arms manufacturing, defence production",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  },
+  {
+    "companyName": "UAB \"Toksika\"",
+    "sector": "Environment",
+    "sectoralAllocation": 0,
+    "companyGoal": "Waste management, environmental compliance",
+    "deadline": "2025",
+    "officialReference": "2025 State Budget of Lithuania"
+  }
+] 

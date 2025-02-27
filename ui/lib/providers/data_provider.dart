@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'dart:math';
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -9,12 +9,15 @@ import 'package:sqflite/sqflite.dart';
 import '../models/mp.dart';
 import '../models/transaction.dart' as app_models;
 import '../models/corruption_case.dart';
+import '../models/budget_allocation.dart';
+import '../models/mp_performance.dart';
 
 class DataProvider extends ChangeNotifier {
   Database? _db;
   List<MP> _mps = [];
   List<app_models.Transaction> _transactions = [];
   List<CorruptionCase> _corruptionCases = [];
+  List<BudgetAllocation> _budgetAllocations = [];
   CorruptionCase? _dailyCorruptionCase;
   bool _isLoading = true;
   String _error = '';
@@ -33,6 +36,7 @@ class DataProvider extends ChangeNotifier {
   List<MP> get mps => _mps;
   List<app_models.Transaction> get transactions => _transactions;
   List<CorruptionCase> get corruptionCases => _corruptionCases;
+  List<BudgetAllocation> get budgetAllocations => _budgetAllocations;
   CorruptionCase? get dailyCorruptionCase => _dailyCorruptionCase;
   
   List<app_models.Transaction> getTransactionsForMP(int mpId) {
@@ -47,6 +51,15 @@ class DataProvider extends ChangeNotifier {
   List<CorruptionCase> getCasesByMP(int mpId) => 
       _corruptionCases.where((c) => c.mpId == mpId).toList();
       
+  // Get MP by ID
+  MP? getMPById(int mpId) {
+    try {
+      return _mps.firstWhere((mp) => mp.id == mpId);
+    } catch (e) {
+      return null;
+    }
+  }
+  
   // Initialization
   Future<void> initialize() async {
     try {
@@ -95,27 +108,59 @@ class DataProvider extends ChangeNotifier {
   // Load data from assets only
   Future<void> _loadAssetsData() async {
     try {
-      // Load MPs from assets
-      final mpsString = await rootBundle.loadString('assets/data/mps.json');
-      final mpsData = json.decode(mpsString) as List;
-      
-      // Convert remote URLs to placeholder values to avoid CORS issues
-      final convertedMpsData = mpsData.map((data) {
-        // Make a copy of the data
-        final Map<String, dynamic> updatedData = Map<String, dynamic>.from(data);
+      // First try to load real MP data from scraped-mps.json
+      try {
+        final scrapedMpsString = await rootBundle.loadString('assets/data/scraped-mps.json');
+        final List<dynamic> scrapedMpsData = json.decode(scrapedMpsString);
         
-        // Replace remote URLs with empty strings - we'll use placeholder icons
-        if (updatedData.containsKey('profileImageUrl') || updatedData.containsKey('imageUrl')) {
-          updatedData['profileImageUrl'] = '';
-          if (updatedData.containsKey('imageUrl')) {
-            updatedData['imageUrl'] = '';
+        // Convert scraped MP data to our MP model format
+        // Map the remote image_link URLs to local asset paths
+        _mps = List.generate(scrapedMpsData.length, (index) {
+          final mpData = scrapedMpsData[index];
+          final String fullName = mpData['full_name'];
+          final sanitizedName = _sanitizeFileName(fullName);
+          final mpId = index + 1;
+          
+          return MP(
+            id: mpId, // Generate sequential IDs
+            name: _formatMpName(fullName), // Format the name properly
+            party: 'Seimas', // Default party since not in scraped data
+            imageUrl: 'assets/images/real_mps/$sanitizedName.jpg', // Use local asset path
+            performance: _generatePerformanceMetrics(mpId),
+          );
+        });
+        
+        debugPrint('Loaded ${_mps.length} MPs from scraped-mps.json');
+      } catch (e) {
+        debugPrint('Error loading scraped-mps.json: $e');
+        // Fallback to loading from mps.json
+        final mpsString = await rootBundle.loadString('assets/data/mps.json');
+        final mpsData = json.decode(mpsString) as List;
+        
+        // Convert remote URLs to local asset paths
+        final convertedMpsData = mpsData.map((data) {
+          // Make a copy of the data
+          final Map<String, dynamic> updatedData = Map<String, dynamic>.from(data);
+          
+          // Replace remote URLs with local asset paths based on MP ID
+          if (updatedData.containsKey('profileImageUrl') || updatedData.containsKey('imageUrl')) {
+            final mpId = updatedData['id'] as int;
+            // Use mp[id].png if available, otherwise use placeholder
+            final mpImagePath = 'assets/images/mps/mp${mpId % 6 + 1}.png';
+            updatedData['profileImageUrl'] = mpImagePath;
+            if (updatedData.containsKey('imageUrl')) {
+              updatedData['imageUrl'] = mpImagePath;
+            }
+            
+            // Add performance metrics
+            updatedData['performance'] = _generatePerformanceMetrics(mpId).toJson();
           }
-        }
+          
+          return updatedData;
+        }).toList();
         
-        return updatedData;
-      }).toList();
-      
-      _mps = convertedMpsData.map((data) => MP.fromJson(data)).toList();
+        _mps = convertedMpsData.map((data) => MP.fromJson(data)).toList();
+      }
       
       // Load transactions from assets
       final transactionsString = await rootBundle.loadString('assets/data/transactions.json');
@@ -127,23 +172,99 @@ class DataProvider extends ChangeNotifier {
         final corruptionCasesString = await rootBundle.loadString('assets/data/corruption_cases.json');
         final corruptionCasesData = json.decode(corruptionCasesString) as List;
         
-        // Convert remote URLs to placeholders
+        // Convert remote URLs to local asset paths
         final convertedCasesData = corruptionCasesData.map((data) {
           // Make a copy of the data
           final Map<String, dynamic> updatedData = Map<String, dynamic>.from(data);
           
-          // Replace imageUrl with empty string - we'll use placeholder icons
+          // Replace imageUrl with local asset path
           if (updatedData.containsKey('imageUrl')) {
-            updatedData['imageUrl'] = '';
+            final caseId = updatedData['id'] as int?;
+            if (caseId != null) {
+              // Use a random corruption case image from the available ones
+              updatedData['imageUrl'] = 'assets/images/corruption_cases/case${caseId % 6 + 1}.png';
+            } else {
+              // Fallback for missing IDs
+              updatedData['imageUrl'] = 'assets/images/corruption_cases/case1.png';
+            }
+          }
+          
+          // Map comment fields from the JSON structure to the model structure
+          if (updatedData.containsKey('comments') && updatedData['comments'] is List) {
+            final List<dynamic> commentsData = updatedData['comments'] as List;
+            final List<Map<String, dynamic>> mappedComments = commentsData.map((comment) {
+              if (comment is Map<String, dynamic>) {
+                // Create a new map with the correct field names
+                final Map<String, dynamic> mappedComment = Map<String, dynamic>.from(comment);
+                
+                // Map userName to author if it exists
+                if (mappedComment.containsKey('userName') && !mappedComment.containsKey('author')) {
+                  mappedComment['author'] = mappedComment['userName'];
+                }
+                
+                // Map text to content if it exists
+                if (mappedComment.containsKey('text') && !mappedComment.containsKey('content')) {
+                  mappedComment['content'] = mappedComment['text'];
+                }
+                
+                // Ensure caseId is present
+                if (!mappedComment.containsKey('caseId')) {
+                  mappedComment['caseId'] = updatedData['id'];
+                }
+                
+                return mappedComment;
+              }
+              return <String, dynamic>{};
+            }).toList();
+            
+            updatedData['comments'] = mappedComments;
+          }
+          
+          // Map fund allocation fields similarly
+          if (updatedData.containsKey('fundAllocations') && updatedData['fundAllocations'] is List) {
+            final List<dynamic> allocationsData = updatedData['fundAllocations'] as List;
+            final List<Map<String, dynamic>> mappedAllocations = allocationsData.map((allocation) {
+              if (allocation is Map<String, dynamic>) {
+                final Map<String, dynamic> mappedAllocation = Map<String, dynamic>.from(allocation);
+                
+                // Map userName to author if it exists
+                if (mappedAllocation.containsKey('userName') && !mappedAllocation.containsKey('author')) {
+                  mappedAllocation['author'] = mappedAllocation['userName'];
+                }
+                
+                // Ensure caseId is present
+                if (!mappedAllocation.containsKey('caseId')) {
+                  mappedAllocation['caseId'] = updatedData['id'];
+                }
+                
+                return mappedAllocation;
+              }
+              return <String, dynamic>{};
+            }).toList();
+            
+            updatedData['fundAllocations'] = mappedAllocations;
           }
           
           return updatedData;
         }).toList();
         
         _corruptionCases = convertedCasesData.map((data) => CorruptionCase.fromMap(data)).toList();
+        debugPrint('Loaded ${_corruptionCases.length} corruption cases');
       } catch (e) {
         debugPrint('Error loading corruption cases from assets: $e');
         // Will be generated later
+      }
+      
+      // Load budget allocations if available
+      try {
+        final budgetAllocationsString = await rootBundle.loadString('assets/data/budget_allocations.json');
+        final budgetAllocationsData = json.decode(budgetAllocationsString) as List;
+        _budgetAllocations = budgetAllocationsData.map((data) => BudgetAllocation.fromJson(data)).toList();
+        debugPrint('Loaded ${_budgetAllocations.length} budget allocations');
+      } catch (e) {
+        debugPrint('Error loading budget allocations from assets: $e');
+        // Budget allocations will be empty if the file doesn't exist
+        _budgetAllocations = [];
       }
     } catch (e) {
       debugPrint('Error loading assets: $e');
@@ -152,10 +273,58 @@ class DataProvider extends ChangeNotifier {
     }
   }
   
+  // Helper to sanitize filenames for local assets
+  String _sanitizeFileName(String name) {
+    // Remove any characters that might cause issues in filenames
+    return name
+        .replaceAll(' ', '_')
+        .replaceAll('-', '_')
+        .replaceAll('.', '')
+        .replaceAll(',', '')
+        .replaceAll('ė', 'e')
+        .replaceAll('ą', 'a')
+        .replaceAll('č', 'c')
+        .replaceAll('ę', 'e')
+        .replaceAll('ė', 'e')
+        .replaceAll('į', 'i')
+        .replaceAll('š', 's')
+        .replaceAll('ų', 'u')
+        .replaceAll('ū', 'u')
+        .replaceAll('ž', 'z')
+        .toLowerCase();
+  }
+  
+  // Helper to format MP names properly
+  String _formatMpName(String fullName) {
+    // Convert camelCase to normal space-separated name
+    String formattedName = '';
+    for (int i = 0; i < fullName.length; i++) {
+      if (i > 0 && fullName[i].toUpperCase() == fullName[i] &&
+          fullName[i-1].toUpperCase() != fullName[i-1]) {
+        formattedName += ' ';
+      }
+      formattedName += fullName[i];
+    }
+    
+    // Split by spaces and capitalize first letter of each word
+    final words = formattedName.split(' ');
+    return words.map((word) {
+      if (word.isEmpty) return '';
+      return word[0].toUpperCase() + word.substring(1);
+    }).join(' ');
+  }
+  
   // Create dummy data if asset loading fails
   void _createDummyData() {
-    // Use empty strings for image URLs - we'll use placeholder icons instead
-    final sampleImageUrls = ['', '', '', '', '', ''];
+    // Use local asset paths for images
+    final sampleImageUrls = [
+      'assets/images/mps/mp1.png',
+      'assets/images/mps/mp2.png',
+      'assets/images/mps/mp3.png',
+      'assets/images/mps/mp4.png',
+      'assets/images/mps/mp5.png',
+      'assets/images/mps/mp6.png',
+    ];
     
     // Sample real party names
     final parties = [
@@ -166,16 +335,20 @@ class DataProvider extends ChangeNotifier {
       'Lietuvos socialdemokratų partija',
     ];
     
-    // Create a few MPs
-    _mps = List.generate(5, (index) => MP(
-      id: index + 1,
-      name: 'Sample MP ${index + 1}',
-      party: parties[index % parties.length],
-      imageUrl: sampleImageUrls[index % sampleImageUrls.length],
-    ));
+    // Create a few MPs with performance metrics
+    _mps = List.generate(5, (index) {
+      final mpId = index + 1;
+      return MP(
+        id: mpId,
+        name: 'Sample MP ${index + 1}',
+        party: parties[index % parties.length],
+        imageUrl: sampleImageUrls[index % sampleImageUrls.length],
+        performance: _generatePerformanceMetrics(mpId),
+      );
+    });
     
     // Create some transactions
-    final random = Random();
+    final random = math.Random();
     _transactions = List.generate(20, (index) => app_models.Transaction(
       id: index + 1,
       mpId: _mps[random.nextInt(_mps.length)].id,
@@ -201,7 +374,7 @@ class DataProvider extends ChangeNotifier {
     }
     
     // Generate corruption cases
-    final random = Random();
+    final random = math.Random();
     final cases = <CorruptionCase>[];
     
     for (final entry in mpTransactions.entries) {
@@ -432,7 +605,7 @@ class DataProvider extends ChangeNotifier {
     }
     
     // Generate corruption cases for MPs with suspicious transaction patterns
-    final random = Random();
+    final random = math.Random();
     for (final entry in mpTransactions.entries) {
       final mpId = entry.key;
       final transactions = entry.value;
@@ -576,11 +749,23 @@ class DataProvider extends ChangeNotifier {
     _corruptionCases = cases;
   }
   
+  // Set a daily corruption case
   void _setDailyCorruptionCase() {
-    if (_corruptionCases.isNotEmpty) {
-      // For demo purposes, use the case with the highest corruption score as the daily case
-      _corruptionCases.sort((a, b) => b.corruptionScore.compareTo(a.corruptionScore));
-      _dailyCorruptionCase = _corruptionCases.first;
+    try {
+      if (_corruptionCases.isEmpty) {
+        _dailyCorruptionCase = null;
+        return;
+      }
+      
+      // Sort by corruption score in descending order and take the first
+      final sortedCases = List<CorruptionCase>.from(_corruptionCases)
+        ..sort((a, b) => b.corruptionScore.compareTo(a.corruptionScore));
+      
+      // Set today's case
+      _dailyCorruptionCase = sortedCases.first;
+    } catch (e) {
+      debugPrint('Error setting daily corruption case: $e');
+      _dailyCorruptionCase = null;
     }
   }
   
@@ -780,5 +965,91 @@ class DataProvider extends ChangeNotifier {
       debugPrint(_error);
       throw Exception(_error);
     }
+  }
+  
+  // Budget allocation methods
+  List<BudgetAllocation> getBudgetAllocationsBySector(String sector) {
+    return _budgetAllocations.where((allocation) => allocation.sector == sector).toList();
+  }
+  
+  double getTotalAllocationForSector(String sector) {
+    final allocations = getBudgetAllocationsBySector(sector);
+    if (allocations.isEmpty) return 0;
+    
+    // All allocations in the same sector have the same sectoralAllocation value
+    return allocations.first.sectoralAllocation;
+  }
+  
+  List<String> getUniqueSectors() {
+    final sectors = _budgetAllocations.map((allocation) => allocation.sector).toSet().toList();
+    sectors.sort();
+    return sectors;
+  }
+  
+  List<String> getUniqueParties() {
+    final parties = _mps.map((mp) => mp.party).toSet().toList();
+    parties.sort();
+    return parties;
+  }
+  
+  // Generate performance metrics for an MP based on their ID
+  MPPerformance _generatePerformanceMetrics(int mpId) {
+    // Use the MP ID to seed a consistent random value
+    final random = math.Random(mpId);
+    
+    // Generate transparency rating (0-100)
+    final transparency = 20.0 + random.nextDouble() * 80;
+    
+    // Generate invested amount (in thousands €)
+    final invested = 100.0 + random.nextDouble() * 900;
+    
+    // Generate earned amount based on invested (allowing for some variability)
+    final earnFactor = 0.4 + random.nextDouble() * 1.4; // Factor between 0.4 and 1.8
+    final earned = invested * earnFactor;
+    
+    // Generate returned amount based on earned (allowing for some corruption)
+    final returnFactor = 0.3 + random.nextDouble() * 0.7; // Factor between 0.3 and 1.0
+    final returned = earned * returnFactor;
+    
+    // Calculate profit (can be negative)
+    final profit = returned - invested;
+
+    // Generate quality of life improvement rating (0-100)
+    // For realism, this is somewhat correlated with profit and transparency
+    // but with some randomness to represent other factors
+    final baseQualityRating = (profit > 0 ? 40.0 : 20.0) + 
+                            (transparency / 5.0) + 
+                            (random.nextDouble() * 40.0);
+    final qualityOfLifeImprovement = math.min(100.0, math.max(10.0, baseQualityRating));
+    
+    // Calculate average rating across all categories
+    // Give different weights to different metrics
+    final averageRating = (
+      (profit > 0 ? 20 : 0) +    // Bonus for positive profit
+      (transparency * 0.3) +      // 30% weight for transparency
+      (qualityOfLifeImprovement * 0.4) + // 40% weight for quality of life
+      ((returned / invested) * 100 * 0.3)  // 30% weight for return ratio
+    );
+    
+    return MPPerformance(
+      transparency: transparency,
+      invested: invested,
+      earned: earned,
+      returned: returned,
+      profit: profit,
+      qualityOfLifeImprovement: qualityOfLifeImprovement,
+      averageRating: math.min(100.0, averageRating),
+    );
+  }
+  
+  // Get a list of MPs sorted by performance rating (highest first)
+  List<MP> getMPsByPerformance() {
+    final rankedMPs = List<MP>.from(_mps);
+    rankedMPs.sort((a, b) {
+      final aRating = a.performance?.averageRating ?? 0;
+      final bRating = b.performance?.averageRating ?? 0;
+      return bRating.compareTo(aRating);
+    });
+    return rankedMPs;
   }
 } 

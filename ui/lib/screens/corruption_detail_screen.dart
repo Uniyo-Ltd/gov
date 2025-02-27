@@ -24,26 +24,62 @@ class CorruptionDetailScreen extends StatelessWidget {
     
     return Scaffold(
       appBar: AppBar(
-        title: Text(corruptionCase.title),
+        title: Text('Corruption Case', style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
+        actions: [
+          // Add a share button
+          IconButton(
+            icon: const Icon(Icons.share),
+            onPressed: () {
+              // Share functionality would go here
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Share feature coming soon')),
+              );
+            },
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Case Hero Image
-            if (corruptionCase.imageUrl.isNotEmpty)
-              Image.network(
-                corruptionCase.imageUrl,
-                height: 200,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) {
-                  return _buildPlaceholderImage(context);
-                },
-              )
-            else
-              _buildPlaceholderImage(context),
+            _buildCaseImage(context),
+            
+            // Title with case ID overlay
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              color: Theme.of(context).colorScheme.primaryContainer,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      corruptionCase.title, 
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primary,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(
+                      'Case #${corruptionCase.id}',
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.onPrimary,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
             
             // Case Details
             Padding(
@@ -51,19 +87,10 @@ class CorruptionDetailScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Title and amount
+                  // Amount and date
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
-                        child: Text(
-                          corruptionCase.title,
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 12,
@@ -82,27 +109,71 @@ class CorruptionDetailScreen extends StatelessWidget {
                           ),
                         ),
                       ),
+                      Row(
+                        children: [
+                          const Icon(Icons.calendar_today, size: 16),
+                          const SizedBox(width: 4),
+                          Text(
+                            DateFormat.yMMMd().format(DateTime.parse(corruptionCase.date)),
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
                     ],
                   ).animate().fadeIn(delay: 100.ms),
                   
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 16),
                   
-                  // MP info and date
-                  Row(
-                    children: [
-                      const Icon(Icons.person, size: 16),
-                      const SizedBox(width: 4),
-                      Text(
-                        mp.name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                        ),
+                  // MP info card
+                  Card(
+                    margin: EdgeInsets.zero,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          // MP image
+                          CircleAvatar(
+                            radius: 24,
+                            backgroundImage: mp.imageUrl.startsWith('assets/')
+                                ? AssetImage(mp.imageUrl) as ImageProvider
+                                : null,
+                            child: mp.imageUrl.startsWith('assets/')
+                                ? null
+                                : const Icon(Icons.person),
+                          ),
+                          const SizedBox(width: 12),
+                          // MP info
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  mp.name,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                                Text(
+                                  mp.party,
+                                  style: TextStyle(
+                                    color: Theme.of(context).colorScheme.secondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          // View MP profile button
+                          OutlinedButton.icon(
+                            onPressed: () {
+                              // Navigate to MP profile - add this later
+                            },
+                            icon: const Icon(Icons.person_search, size: 16),
+                            label: const Text('Profile'),
+                          ),
+                        ],
                       ),
-                      const Spacer(),
-                      const Icon(Icons.calendar_today, size: 16),
-                      const SizedBox(width: 4),
-                      Text(corruptionCase.date),
-                    ],
+                    ),
                   ).animate().fadeIn(delay: 200.ms),
                   
                   const SizedBox(height: 16),
@@ -269,17 +340,41 @@ class CorruptionDetailScreen extends StatelessWidget {
     }
   }
 
-  // Helper method to build a placeholder image
+  // Helper method for case image
+  Widget _buildCaseImage(BuildContext context) {
+    final theme = Theme.of(context);
+    
+    // Check if we have a valid asset path
+    if (corruptionCase.imageUrl.isNotEmpty && corruptionCase.imageUrl.startsWith('assets/')) {
+      return SizedBox(
+        height: 200,
+        width: double.infinity,
+        child: Image.asset(
+          corruptionCase.imageUrl,
+          fit: BoxFit.cover,
+          errorBuilder: (context, error, stackTrace) {
+            return _buildPlaceholderImage(context);
+          },
+        ),
+      );
+    }
+    
+    // Fallback to placeholder
+    return _buildPlaceholderImage(context);
+  }
+
+  // Add helper method for placeholder image
   Widget _buildPlaceholderImage(BuildContext context) {
+    final theme = Theme.of(context);
     return Container(
       height: 200,
       width: double.infinity,
-      color: Theme.of(context).colorScheme.primary.withOpacity(0.3),
+      color: theme.colorScheme.surfaceVariant,
       child: Center(
         child: Icon(
-          Icons.image_not_supported,
-          size: 48,
-          color: Theme.of(context).colorScheme.primary,
+          Icons.gavel,
+          size: 80,
+          color: theme.colorScheme.onSurfaceVariant.withOpacity(0.5),
         ),
       ),
     );

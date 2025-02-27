@@ -16,199 +16,267 @@ class FundAllocationSection extends StatefulWidget {
   State<FundAllocationSection> createState() => _FundAllocationSectionState();
 }
 
-class _FundAllocationSectionState extends State<FundAllocationSection> {
+class _FundAllocationSectionState extends State<FundAllocationSection> with SingleTickerProviderStateMixin {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _suggestionController = TextEditingController();
   bool _isExpanded = false;
+  late AnimationController _animationController;
+  final _formKey = GlobalKey<FormState>();
+  
+  @override
+  void initState() {
+    super.initState();
+    _animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    );
+  }
   
   @override
   void dispose() {
     _nameController.dispose();
     _suggestionController.dispose();
+    _animationController.dispose();
     super.dispose();
   }
-  
-  Future<void> _submitSuggestion(DataProvider dataProvider) async {
-    if (_nameController.text.isEmpty || _suggestionController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter your name and suggestion')),
-      );
-      return;
-    }
-    
-    try {
-      await dataProvider.addFundAllocation(
-        widget.corruptionCase.id,
-        _nameController.text,
-        _suggestionController.text,
-      );
-      
-      // Clear the input fields
-      _nameController.clear();
-      _suggestionController.clear();
-      
-      // Show success message
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Suggestion added successfully')),
-        );
+
+  void _toggleExpand() {
+    setState(() {
+      _isExpanded = !_isExpanded;
+      if (_isExpanded) {
+        _animationController.forward();
+      } else {
+        _animationController.reverse();
       }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error adding suggestion: $e')),
-        );
-      }
-    }
+    });
   }
 
-  Future<void> _handleVote(int allocationId, bool isUpvote) async {
-    final dataProvider = Provider.of<DataProvider>(context, listen: false);
-    
-    try {
-      await dataProvider.voteFundAllocation(
-        allocationId,
-        isUpvote,
-      );
+  void _submitSuggestion() async {
+    if (_formKey.currentState?.validate() ?? false) {
+      // Use Provider to submit the suggestion
+      final dataProvider = Provider.of<DataProvider>(context, listen: false);
       
-      // Show success message
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Vote ${isUpvote ? 'up' : 'down'} recorded'),
-            duration: const Duration(seconds: 1),
-          ),
+      try {
+        // Call the correct method with the right parameter types
+        await dataProvider.addFundAllocation(
+          widget.corruptionCase.id,  // int caseId
+          _nameController.text,      // String author
+          _suggestionController.text // String suggestion
         );
-      }
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Error recording vote: $e')),
-        );
+        
+        // Clear the form
+        _nameController.clear();
+        _suggestionController.clear();
+        
+        // Show confirmation
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Your suggestion has been submitted. Thank you!'),
+              backgroundColor: Colors.green,
+            ),
+          );
+        }
+        
+        // Collapse the form
+        setState(() {
+          _isExpanded = false;
+          _animationController.reverse();
+        });
+      } catch (e) {
+        // Show error if submission fails
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Error submitting suggestion: $e'),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final dataProvider = Provider.of<DataProvider>(context);
-    final allocations = widget.corruptionCase.fundAllocations;
-    final topAllocations = widget.corruptionCase.getTopFundAllocations();
+    final theme = Theme.of(context);
     
     return Card(
+      margin: const EdgeInsets.all(16),
+      elevation: 2,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Section Header
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Icon(
-                      Icons.lightbulb,
-                      color: Theme.of(context).colorScheme.tertiary,
-                    ),
-                    const SizedBox(width: 8),
-                    const Text(
-                      'Better Fund Allocation Ideas',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
+                Icon(
+                  Icons.lightbulb_outline,
+                  color: theme.colorScheme.primary,
                 ),
+                const SizedBox(width: 8),
                 Text(
-                  '${allocations.length} suggestions',
-                  style: TextStyle(
-                    color: Theme.of(context).colorScheme.tertiary,
-                  ),
+                  'Fund Reallocation Suggestions',
+                  style: theme.textTheme.titleLarge,
+                ),
+                const Spacer(),
+                TextButton.icon(
+                  icon: Icon(_isExpanded ? Icons.expand_less : Icons.expand_more),
+                  label: Text(_isExpanded ? 'Hide Form' : 'Suggest'),
+                  onPressed: _toggleExpand,
                 ),
               ],
             ),
             
-            const SizedBox(height: 16),
-            
-            // Explanation
+            const SizedBox(height: 8),
             Text(
-              'Suggest better ways this money could have been used to benefit Lithuania. Vote on suggestions you agree with.',
-              style: TextStyle(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                fontStyle: FontStyle.italic,
-              ),
+              'How would you reallocate the funds involved in this case?',
+              style: theme.textTheme.bodyMedium,
             ),
             
-            const SizedBox(height: 16),
-            
-            // Suggestions list
-            if (allocations.isEmpty)
-              const Text('No suggestions yet. Be the first to suggest a better allocation!')
-            else
-              Column(
-                children: [
-                  ...(_isExpanded ? allocations : topAllocations)
-                    .map((allocation) => _buildAllocationItem(allocation, dataProvider))
-                    .toList(),
-                  
-                  if (allocations.length > 3)
-                    TextButton(
-                      onPressed: () {
-                        setState(() {
-                          _isExpanded = !_isExpanded;
-                        });
-                      },
-                      child: Text(_isExpanded ? 'Show less' : 'Show all ${allocations.length} suggestions'),
-                    ),
-                ],
-              ),
-            
-            const SizedBox(height: 16),
-            
-            // Add suggestion form
-            ExpansionTile(
-              title: const Text(
-                'Suggest a better allocation',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(16),
+            // Expandable Form
+            SizeTransition(
+              sizeFactor: _animationController,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Form(
+                  key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TextField(
+                      TextFormField(
                         controller: _nameController,
                         decoration: const InputDecoration(
                           labelText: 'Your Name',
                           border: OutlineInputBorder(),
                         ),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter your name';
+                          }
+                          return null;
+                        },
                       ),
-                      const SizedBox(height: 8),
-                      TextField(
+                      const SizedBox(height: 16),
+                      TextFormField(
                         controller: _suggestionController,
                         decoration: const InputDecoration(
                           labelText: 'Your Suggestion',
-                          hintText: 'How could this money be better spent?',
                           border: OutlineInputBorder(),
+                          hintText: 'How would you allocate these funds better?',
                         ),
                         maxLines: 3,
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Please enter your suggestion';
+                          }
+                          if (value.length < 10) {
+                            return 'Please provide a more detailed suggestion';
+                          }
+                          return null;
+                        },
                       ),
-                      const SizedBox(height: 8),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: ElevatedButton(
-                          onPressed: () => _submitSuggestion(dataProvider),
-                          child: const Text('Submit Suggestion'),
-                        ),
+                      const SizedBox(height: 16),
+                      ElevatedButton(
+                        onPressed: _submitSuggestion,
+                        child: const Text('Submit Suggestion'),
                       ),
                     ],
                   ),
                 ),
+              ),
+            ),
+            
+            // Existing Suggestions
+            const Divider(),
+            Text(
+              'Top Suggestions',
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            
+            // Use a dedicated ListView builder with its own controller
+            SizedBox(
+              height: 300,
+              child: widget.corruptionCase.fundAllocations.isEmpty
+                ? Center(
+                    child: Text(
+                      'No suggestions yet. Be the first to make a suggestion!',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontStyle: FontStyle.italic,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  )
+                : ListView.builder(
+                  // Each ListView should have its own controller
+                  // Do NOT share controllers across multiple scrollable widgets
+                  itemCount: widget.corruptionCase.fundAllocations.length,
+                  shrinkWrap: true,
+                  physics: const ClampingScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    final allocation = widget.corruptionCase.fundAllocations[index];
+                    return _buildAllocationItem(allocation, theme);
+                  },
+                ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+  
+  Widget _buildAllocationItem(FundAllocation allocation, ThemeData theme) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.person,
+                  size: 16,
+                  color: theme.colorScheme.secondary,
+                ),
+                const SizedBox(width: 8),
+                Text(
+                  allocation.author,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  'Net votes: ${allocation.upvotes - allocation.downvotes}',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(allocation.suggestion),
+            const SizedBox(height: 8),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.thumb_up_outlined),
+                  onPressed: () => _voteOnAllocation(allocation.id, true),
+                  tooltip: 'Upvote',
+                  visualDensity: VisualDensity.compact,
+                ),
+                Text('${allocation.upvotes}'),
+                const SizedBox(width: 16),
+                IconButton(
+                  icon: const Icon(Icons.thumb_down_outlined),
+                  onPressed: () => _voteOnAllocation(allocation.id, false),
+                  tooltip: 'Downvote',
+                  visualDensity: VisualDensity.compact,
+                ),
+                Text('${allocation.downvotes}'),
               ],
             ),
           ],
@@ -216,69 +284,20 @@ class _FundAllocationSectionState extends State<FundAllocationSection> {
       ),
     );
   }
-
-  Widget _buildAllocationItem(FundAllocation allocation, DataProvider dataProvider) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                allocation.author,
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.thumb_up),
-                    iconSize: 18,
-                    onPressed: () => _handleVote(allocation.id, true),
-                  ),
-                  Text('${allocation.upvotes}'),
-                  const SizedBox(width: 8),
-                  IconButton(
-                    icon: const Icon(Icons.thumb_down),
-                    iconSize: 18,
-                    onPressed: () => _handleVote(allocation.id, false),
-                  ),
-                  Text('${allocation.downvotes}'),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(allocation.suggestion),
-          const SizedBox(height: 4),
-          // Net votes and bar visualization
-          LinearProgressIndicator(
-            value: _calculateProgressValue(allocation),
-            backgroundColor: Colors.red.withOpacity(0.2),
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.green),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            'Net votes: ${allocation.netVotes}',
-            style: TextStyle(
-              fontSize: 12,
-              fontStyle: FontStyle.italic,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const Divider(),
-        ],
-      ),
-    );
-  }
   
-  double _calculateProgressValue(FundAllocation allocation) {
-    final total = allocation.upvotes + allocation.downvotes;
-    if (total == 0) return 0.5; // Neutral if no votes
-    
-    return allocation.upvotes / total;
+  void _voteOnAllocation(int allocationId, bool isUpvote) async {
+    try {
+      final dataProvider = Provider.of<DataProvider>(context, listen: false);
+      await dataProvider.voteFundAllocation(allocationId, isUpvote);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error recording vote: $e'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
   }
 } 
