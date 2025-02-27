@@ -35,3 +35,5 @@ flutter:
   assets:
     - assets/data/
     - assets/images/
+    - assets/images/mps/
+    - assets/images/corruption_cases/

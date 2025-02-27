@@ -16,7 +16,7 @@ class MP {
       id: json['id'] as int,
       name: json['name'] as String? ?? 'Unknown',
       party: json['party'] as String? ?? 'Independent',
-      imageUrl: json['imageUrl'] as String? ?? '',
+      imageUrl: json['profileImageUrl'] as String? ?? json['imageUrl'] as String? ?? '',
     );
   }
 

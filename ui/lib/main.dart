@@ -4,9 +4,9 @@ import 'package:provider/provider.dart';
 import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:flutter/foundation.dart';
-import 'app/app.dart';
 import 'providers/data_provider.dart';
-import 'providers/theme_provider.dart';
+import 'providers/settings_provider.dart';
+import 'screens/home_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -40,10 +40,32 @@ void main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider.value(value: dataProvider),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
       ],
-      child: const LithuaniaTaxTransparencyApp(),
+      child: Consumer<SettingsProvider>(
+        builder: (context, settingsProvider, child) {
+          return MaterialApp(
+            title: 'Lithuania Tax Transparency',
+            theme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: Colors.blue,
+                brightness: Brightness.light,
+              ),
+              useMaterial3: true,
+            ),
+            darkTheme: ThemeData(
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: Colors.blue,
+                brightness: Brightness.dark,
+              ),
+              useMaterial3: true,
+            ),
+            themeMode: settingsProvider.themeMode,
+            home: const HomeScreen(),
+          );
+        },
+      ),
     ),
   );
 }

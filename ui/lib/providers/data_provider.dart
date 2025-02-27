@@ -98,12 +98,53 @@ class DataProvider extends ChangeNotifier {
       // Load MPs from assets
       final mpsString = await rootBundle.loadString('assets/data/mps.json');
       final mpsData = json.decode(mpsString) as List;
-      _mps = mpsData.map((data) => MP.fromJson(data)).toList();
+      
+      // Convert remote URLs to placeholder values to avoid CORS issues
+      final convertedMpsData = mpsData.map((data) {
+        // Make a copy of the data
+        final Map<String, dynamic> updatedData = Map<String, dynamic>.from(data);
+        
+        // Replace remote URLs with empty strings - we'll use placeholder icons
+        if (updatedData.containsKey('profileImageUrl') || updatedData.containsKey('imageUrl')) {
+          updatedData['profileImageUrl'] = '';
+          if (updatedData.containsKey('imageUrl')) {
+            updatedData['imageUrl'] = '';
+          }
+        }
+        
+        return updatedData;
+      }).toList();
+      
+      _mps = convertedMpsData.map((data) => MP.fromJson(data)).toList();
       
       // Load transactions from assets
       final transactionsString = await rootBundle.loadString('assets/data/transactions.json');
       final transactionsData = json.decode(transactionsString) as List;
       _transactions = transactionsData.map((data) => app_models.Transaction.fromJson(data)).toList();
+      
+      // If corruption cases are available, load them too, replacing image URLs
+      try {
+        final corruptionCasesString = await rootBundle.loadString('assets/data/corruption_cases.json');
+        final corruptionCasesData = json.decode(corruptionCasesString) as List;
+        
+        // Convert remote URLs to placeholders
+        final convertedCasesData = corruptionCasesData.map((data) {
+          // Make a copy of the data
+          final Map<String, dynamic> updatedData = Map<String, dynamic>.from(data);
+          
+          // Replace imageUrl with empty string - we'll use placeholder icons
+          if (updatedData.containsKey('imageUrl')) {
+            updatedData['imageUrl'] = '';
+          }
+          
+          return updatedData;
+        }).toList();
+        
+        _corruptionCases = convertedCasesData.map((data) => CorruptionCase.fromMap(data)).toList();
+      } catch (e) {
+        debugPrint('Error loading corruption cases from assets: $e');
+        // Will be generated later
+      }
     } catch (e) {
       debugPrint('Error loading assets: $e');
       // Create some dummy data if assets fail to load
@@ -113,12 +154,24 @@ class DataProvider extends ChangeNotifier {
   
   // Create dummy data if asset loading fails
   void _createDummyData() {
+    // Use empty strings for image URLs - we'll use placeholder icons instead
+    final sampleImageUrls = ['', '', '', '', '', ''];
+    
+    // Sample real party names
+    final parties = [
+      'Tėvynės Sąjunga',
+      'Liberalų Sąjūdis',
+      'Laisvės Partija',
+      'Tautos ir Teisingumo Sąjunga',
+      'Lietuvos socialdemokratų partija',
+    ];
+    
     // Create a few MPs
     _mps = List.generate(5, (index) => MP(
       id: index + 1,
       name: 'Sample MP ${index + 1}',
-      party: 'Demo Party ${(index % 3) + 1}',
-      imageUrl: '', // Empty string instead of external URL
+      party: parties[index % parties.length],
+      imageUrl: sampleImageUrls[index % sampleImageUrls.length],
     ));
     
     // Create some transactions
@@ -135,6 +188,9 @@ class DataProvider extends ChangeNotifier {
   
   // Generate in-memory corruption cases without using the database
   Future<void> _generateInMemoryData() async {
+    // Use empty strings for image URLs - we'll use placeholder icons instead
+    final sampleCaseImages = ['', '', '', '', '', ''];
+  
     // Group transactions by MP
     final mpTransactions = <int, List<app_models.Transaction>>{};
     for (final transaction in _transactions) {
@@ -167,6 +223,7 @@ class DataProvider extends ChangeNotifier {
       if (totalAmount > 5000) {
         final corruptionScore = 0.6 + random.nextDouble() * 0.3;
         final caseId = DateTime.now().millisecondsSinceEpoch + random.nextInt(1000);
+        final imageUrl = sampleCaseImages[random.nextInt(sampleCaseImages.length)];
         
         final comments = [
           Comment(
@@ -211,7 +268,7 @@ class DataProvider extends ChangeNotifier {
           description: 'Analysis of transactions involving ${mp.name} (${mp.party}) has revealed potentially suspicious patterns.',
           amount: totalAmount,
           date: DateTime.now().subtract(Duration(days: random.nextInt(90))).toIso8601String(),
-          imageUrl: '', // Empty string instead of external URL
+          imageUrl: imageUrl,
           evidence: 'Multiple large transactions with minimal oversight were identified.',
           corruptionScore: corruptionScore,
           comments: comments,
@@ -224,6 +281,7 @@ class DataProvider extends ChangeNotifier {
     if (cases.isEmpty && _mps.isNotEmpty) {
       final mp = _mps.first;
       final caseId = DateTime.now().millisecondsSinceEpoch;
+      final imageUrl = sampleCaseImages[random.nextInt(sampleCaseImages.length)];
       
       cases.add(CorruptionCase(
         id: caseId,
@@ -232,7 +290,7 @@ class DataProvider extends ChangeNotifier {
         description: 'This is a sample case generated for demonstration purposes.',
         amount: 75000,
         date: DateTime.now().subtract(const Duration(days: 30)).toIso8601String(),
-        imageUrl: '', // Empty string instead of external URL
+        imageUrl: imageUrl,
         evidence: 'This is sample evidence for demonstration purposes.',
         corruptionScore: 0.75,
         comments: [],
@@ -361,6 +419,9 @@ class DataProvider extends ChangeNotifier {
   }
   
   Future<void> _generateCorruptionCases() async {
+    // Use empty strings for image URLs - we'll use placeholder icons instead
+    final sampleCaseImages = ['', '', '', '', '', ''];
+  
     // Group transactions by MP
     final mpTransactions = <int, List<app_models.Transaction>>{};
     for (final transaction in _transactions) {
@@ -390,6 +451,7 @@ class DataProvider extends ChangeNotifier {
       if (totalAmount > 50000) {
         final corruptionScore = 0.6 + random.nextDouble() * 0.3;
         final caseId = DateTime.now().millisecondsSinceEpoch + random.nextInt(1000);
+        final imageUrl = sampleCaseImages[random.nextInt(sampleCaseImages.length)];
         
         final corruptionCase = {
           'id': caseId,
@@ -398,7 +460,7 @@ class DataProvider extends ChangeNotifier {
           'description': 'Analysis of transactions involving ${mp.name} (${mp.party}) has revealed potentially suspicious patterns in how government funds are being allocated and spent.',
           'amount': totalAmount,
           'date': DateTime.now().subtract(Duration(days: random.nextInt(90))).toIso8601String(),
-          'imageUrl': '', // Empty string instead of external URL
+          'imageUrl': imageUrl,
           'evidence': 'Multiple large transactions with minimal oversight were identified, with several transactions to companies with connections to political allies.',
           'corruptionScore': corruptionScore,
         };

@@ -38,20 +38,12 @@ class CorruptionDetailScreen extends StatelessWidget {
                 height: 200,
                 width: double.infinity,
                 fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) {
+                  return _buildPlaceholderImage(context);
+                },
               )
             else
-              Container(
-                height: 200,
-                width: double.infinity,
-                color: Theme.of(context).colorScheme.primary.withOpacity(0.3),
-                child: Center(
-                  child: Icon(
-                    Icons.image_not_supported,
-                    size: 48,
-                    color: Theme.of(context).colorScheme.primary,
-                  ),
-                ),
-              ),
+              _buildPlaceholderImage(context),
             
             // Case Details
             Padding(
@@ -275,5 +267,21 @@ class CorruptionDetailScreen extends StatelessWidget {
     } else {
       return 'High Risk';
     }
+  }
+
+  // Helper method to build a placeholder image
+  Widget _buildPlaceholderImage(BuildContext context) {
+    return Container(
+      height: 200,
+      width: double.infinity,
+      color: Theme.of(context).colorScheme.primary.withOpacity(0.3),
+      child: Center(
+        child: Icon(
+          Icons.image_not_supported,
+          size: 48,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+    );
   }
 } 

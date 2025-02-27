@@ -95,18 +95,25 @@ class DailyCorruptionCase extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  Image.network(
-                    corruptionCase.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Container(
+                  corruptionCase.imageUrl.isEmpty
+                    ? Container(
                         color: Colors.grey[300],
                         child: const Center(
-                          child: Icon(Icons.error, size: 50),
+                          child: Icon(Icons.image, size: 50, color: Colors.grey),
                         ),
-                      );
-                    },
-                  ),
+                      )
+                    : Image.network(
+                        corruptionCase.imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Container(
+                            color: Colors.grey[300],
+                            child: const Center(
+                              child: Icon(Icons.error, size: 50),
+                            ),
+                          );
+                        },
+                      ),
                   Container(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(

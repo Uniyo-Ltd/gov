@@ -47,6 +47,15 @@ class CorruptionCard extends StatelessWidget {
               ),
               child: Stack(
                 children: [
+                  // Show an icon if there's no image
+                  if (mp.imageUrl.isEmpty)
+                    Center(
+                      child: Icon(
+                        Icons.person,
+                        size: 48,
+                        color: theme.colorScheme.onPrimaryContainer.withOpacity(0.6),
+                      ),
+                    ),
                   Positioned(
                     right: 16,
                     top: 16,

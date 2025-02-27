@@ -10,6 +10,12 @@ import '../widgets/corruption_card.dart';
 import '../widgets/ad_banner.dart';
 import 'corruption_list_screen.dart';
 import 'corruption_detail_screen.dart';
+import '../providers/settings_provider.dart';
+import 'dashboard_screen.dart';
+import 'mp_list_screen.dart';
+import 'settings_screen.dart';
+import 'budget_visualization_screen.dart';
+import '../widgets/app_drawer.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -19,45 +25,157 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  int _selectedIndex = 0;
+  final List<Widget> _screens = [
+    const DashboardScreen(),
+    const MPListScreen(),
+    const CorruptionListScreen(),
+    const BudgetVisualizationScreen(),
+    const SettingsScreen(),
+  ];
+  
+  final List<String> _titles = [
+    'Dashboard',
+    'Members of Parliament',
+    'Corruption Cases',
+    'Budget Visualization',
+    'Settings',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    // Initialize data when app starts
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Provider.of<DataProvider>(context, listen: false).initialize();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final dataProvider = Provider.of<DataProvider>(context);
-    final size = MediaQuery.of(context).size;
-    final theme = Theme.of(context);
+    final settingsProvider = Provider.of<SettingsProvider>(context);
+    
+    if (dataProvider.isLoading) {
+      return Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Loading data...',
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onBackground,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    if (dataProvider.error.isNotEmpty) {
+      return Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.error_outline,
+                  color: Theme.of(context).colorScheme.error,
+                  size: 48,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Error loading data',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onBackground,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  dataProvider.error,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onBackground,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                ElevatedButton(
+                  onPressed: () {
+                    dataProvider.initialize();
+                  },
+                  child: const Text('Try Again'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Lithuania Tax Transparency'),
+        title: Text(_titles[_selectedIndex]),
+        centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh),
-            onPressed: () => dataProvider.refreshData(),
-            tooltip: 'Refresh data',
+            icon: Icon(
+              settingsProvider.isDarkMode ? Icons.light_mode : Icons.dark_mode,
+            ),
+            onPressed: () {
+              settingsProvider.toggleTheme();
+            },
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: dataProvider.refreshData,
-        child: dataProvider.isLoading
-            ? const Center(child: CircularProgressIndicator())
-            : SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildWelcomeHeader(context),
-                      const SizedBox(height: 24.0),
-                      _buildDailyCorruptionCase(context, dataProvider),
-                      const SizedBox(height: 24.0),
-                      _buildInfoSection(context),
-                      const SizedBox(height: 16.0),
-                      _buildStatisticsSection(context, dataProvider),
-                    ],
-                  ),
-                ),
-              ),
+      drawer: AppDrawer(
+        currentIndex: _selectedIndex,
+        onItemSelected: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+          Navigator.pop(context);
+        },
+      ),
+      body: _screens[_selectedIndex],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        destinations: const [
+          NavigationDestination(
+            icon: Icon(Icons.dashboard),
+            label: 'Dashboard',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.people),
+            label: 'MPs',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.gavel),
+            label: 'Cases',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.bar_chart),
+            label: 'Budget',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.settings),
+            label: 'Settings',
+          ),
+        ],
       ),
     );
   }
