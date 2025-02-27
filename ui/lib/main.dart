@@ -1,0 +1,49 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_web_plugins/url_strategy.dart';
+import 'package:provider/provider.dart';
+import 'package:sqflite_common_ffi_web/sqflite_ffi_web.dart';
+import 'package:sqflite/sqflite.dart';
+import 'package:flutter/foundation.dart';
+import 'app/app.dart';
+import 'providers/data_provider.dart';
+import 'providers/theme_provider.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  usePathUrlStrategy();
+
+  // Set up error handling
+  FlutterError.onError = (FlutterErrorDetails details) {
+    FlutterError.presentError(details);
+    debugPrint('Flutter error: ${details.exception}');
+  };
+
+  // Initialize SQLite for web with error handling
+  try {
+    if (kIsWeb) {
+      databaseFactory = databaseFactoryFfiWeb;
+    }
+  } catch (e) {
+    debugPrint('Failed to initialize web database: $e');
+    // We'll continue with the app and our code will handle fallback
+  }
+  
+  // Initialize data provider with fallback mechanisms
+  final dataProvider = DataProvider();
+  try {
+    await dataProvider.initialize();
+  } catch (e) {
+    debugPrint('Error initializing data provider: $e');
+    // The DataProvider will handle internal errors, so we can continue
+  }
+  
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider.value(value: dataProvider),
+      ],
+      child: const LithuaniaTaxTransparencyApp(),
+    ),
+  );
+}

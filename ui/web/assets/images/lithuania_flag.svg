@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <!-- Yellow stripe (top) -->
+  <rect width="1000" height="200" fill="#FFB400"/>
+  <!-- Green stripe (middle) -->
+  <rect y="200" width="1000" height="200" fill="#006A44"/>
+  <!-- Red stripe (bottom) -->
+  <rect y="400" width="1000" height="200" fill="#BE0A2F"/>
+</svg> 

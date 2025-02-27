@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "Kasparas Adomaitis",
+    "party": "Liberalų Sąjūdis",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/kasparas_adomaitis.jpg",
+    "committees": ["Economics", "Budget and Finance"],
+    "region": "Vilnius",
+    "yearsInParliament": 4
+  },
+  {
+    "id": 2,
+    "name": "Virgilijus Alekna",
+    "party": "Tėvynės Sąjunga",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/virgilijus_alekna.jpg",
+    "committees": ["Sport", "Education"],
+    "region": "Kaunas",
+    "yearsInParliament": 4
+  },
+  {
+    "id": 3,
+    "name": "Vilija Aleknaitė-Abramikienė",
+    "party": "Tėvynės Sąjunga",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/vilija_aleknaite_abramikiene.jpg",
+    "committees": ["Foreign Affairs", "European Affairs"],
+    "region": "Vilnius",
+    "yearsInParliament": 12
+  },
+  {
+    "id": 4,
+    "name": "Jurgita Sejonienė",
+    "party": "Tėvynės Sąjunga",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/jurgita_sejoniene.jpg",
+    "committees": ["Health Affairs", "Social Affairs"],
+    "region": "Kaunas",
+    "yearsInParliament": 8
+  },
+  {
+    "id": 5,
+    "name": "Petras Gražulis",
+    "party": "Tautos ir Teisingumo Sąjunga",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/petras_grazulis.jpg",
+    "committees": ["Legal Affairs", "Ethics"],
+    "region": "Alytus",
+    "yearsInParliament": 16
+  },
+  {
+    "id": 6,
+    "name": "Aušrinė Armonaitė",
+    "party": "Laisvės Partija",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/ausrine_armonaite.jpg",
+    "committees": ["Economy", "Education"],
+    "region": "Vilnius",
+    "yearsInParliament": 6
+  },
+  {
+    "id": 7,
+    "name": "Žygimantas Pavilionis",
+    "party": "Tėvynės Sąjunga",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/zygimantas_pavilionis.jpg",
+    "committees": ["Foreign Affairs", "European Affairs"],
+    "region": "Vilnius",
+    "yearsInParliament": 8
+  },
+  {
+    "id": 8,
+    "name": "Viktorija Čmilytė-Nielsen",
+    "party": "Liberalų Sąjūdis",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/viktorija_cmilyte_nielsen.jpg",
+    "committees": ["Parliamentary Leadership"],
+    "region": "Kaunas",
+    "yearsInParliament": 6
+  },
+  {
+    "id": 9,
+    "name": "Remigijus Žemaitaitis",
+    "party": "Tautos ir Teisingumo Sąjunga",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/remigijus_zemaitaitis.jpg",
+    "committees": ["Budget and Finance", "Anti-Corruption"],
+    "region": "Klaipėda",
+    "yearsInParliament": 10
+  },
+  {
+    "id": 10,
+    "name": "Eugenijus Gentvilas",
+    "party": "Liberalų Sąjūdis",
+    "profileImageUrl": "https://www.lrs.lt/SIPIS/sn_foto/2020/eugenijus_gentvilas.jpg",
+    "committees": ["Economics", "Budget"],
+    "region": "Klaipėda",
+    "yearsInParliament": 14
+  }
+] 

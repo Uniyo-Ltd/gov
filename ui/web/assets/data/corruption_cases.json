@@ -1,0 +1,311 @@
+[
+  {
+    "id": 1,
+    "title": "Stadium Renovation Scandal",
+    "description": "MP Petras Gražulis allocated €118,000 for stadium renovation to a company with ties to his close associates. The project was implemented with substandard materials and lacked proper oversight.",
+    "amount": 118000.0,
+    "date": "2023-01-30",
+    "mpId": 5,
+    "mpName": "Petras Gražulis",
+    "evidence": "Financial records show that the renovation costs were inflated by at least 40%. Whistleblower reports indicate that kickbacks were paid to secure the contract.",
+    "imageUrl": "https://live.staticflickr.com/4090/5069406209_c926eec8f8_b.jpg",
+    "corruptionScore": 0.91,
+    "comments": [
+      {
+        "id": 1,
+        "userName": "Concerned Citizen",
+        "text": "This is outrageous! The stadium is still falling apart after this so-called renovation!",
+        "date": "2023-02-15T14:23:00Z"
+      },
+      {
+        "id": 2,
+        "userName": "Sports Coach",
+        "text": "My team cannot use the facilities because they're unsafe. Where did all that money go?",
+        "date": "2023-02-18T09:45:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 1,
+        "userName": "Urban Planner",
+        "suggestion": "This money could have been used to build three modern sports grounds in underserved areas of the city.",
+        "upvotes": 45,
+        "downvotes": 2
+      },
+      {
+        "id": 2,
+        "userName": "Former Athlete",
+        "suggestion": "With proper oversight, this amount would be enough to renovate the stadium AND provide new equipment for local sports clubs.",
+        "upvotes": 38,
+        "downvotes": 5
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Bridge Renovation Contract Irregularities",
+    "description": "MP Petras Gražulis approved a €98,500 contract for bridge repairs to a company with no prior experience in infrastructure projects. The repairs were completed three months behind schedule and significant safety issues were reported.",
+    "amount": 98500.0,
+    "date": "2023-05-22",
+    "mpId": 5,
+    "mpName": "Petras Gražulis",
+    "evidence": "The company was registered just two months before receiving the contract. Safety inspectors found that materials used did not meet specifications outlined in the contract.",
+    "imageUrl": "https://live.staticflickr.com/3790/9088386254_7a48e728c5_b.jpg",
+    "corruptionScore": 0.82,
+    "comments": [
+      {
+        "id": 3,
+        "userName": "Civil Engineer",
+        "text": "I inspected this bridge and found numerous violations of safety standards. This needs immediate attention!",
+        "date": "2023-06-10T16:30:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 3,
+        "userName": "Infrastructure Expert",
+        "suggestion": "For this budget, we could have hired an established company with proper experience and ensured the bridge would be safe for decades.",
+        "upvotes": 29,
+        "downvotes": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Road Infrastructure Overpayment",
+    "description": "MP Petras Gražulis approved a payment of €127,800, nearly double the market rate, for road infrastructure development to UAB Statybų Projektai. The project was completed with numerous defects requiring additional repairs within months.",
+    "amount": 127800.0,
+    "date": "2023-02-18",
+    "mpId": 5,
+    "mpName": "Petras Gražulis",
+    "evidence": "Competing bids for the same project were around €70,000. Quality assessment reports show the use of inferior materials despite the high cost.",
+    "imageUrl": "https://live.staticflickr.com/3402/3308610377_23022252e8_b.jpg",
+    "corruptionScore": 0.78,
+    "comments": [
+      {
+        "id": 4,
+        "userName": "Local Resident",
+        "text": "The road started cracking within weeks. How is this acceptable when they spent so much money?",
+        "date": "2023-03-22T11:15:00Z"
+      },
+      {
+        "id": 5,
+        "userName": "Taxi Driver",
+        "text": "I drive on this road daily and it's worse now than before the repairs! What a waste of our tax money.",
+        "date": "2023-04-05T18:40:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 4,
+        "userName": "Urban Development Specialist",
+        "suggestion": "This money would have been sufficient to repair twice the length of road if properly managed and contracted.",
+        "upvotes": 52,
+        "downvotes": 3
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Questionable Budget Analysis Services",
+    "description": "MP Remigijus Žemaitaitis approved €62,500 for 'budget analysis services' to a newly established company with connections to his former campaign manager. The deliverables from this contract were remarkably similar to publicly available reports.",
+    "amount": 62500.0,
+    "date": "2023-04-22",
+    "mpId": 9,
+    "mpName": "Remigijus Žemaitaitis",
+    "evidence": "Independent analysis revealed that 85% of the content in the delivered reports was copied from open-source government publications and academic papers.",
+    "imageUrl": "https://live.staticflickr.com/7271/7077054565_be73ab8d7d_b.jpg",
+    "corruptionScore": 0.71,
+    "comments": [
+      {
+        "id": 6,
+        "userName": "Financial Analyst",
+        "text": "I've reviewed these reports and they contain nothing that isn't already available for free. This is shameful.",
+        "date": "2023-05-10T09:22:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 5,
+        "userName": "Public Finance Researcher",
+        "suggestion": "These funds could have financed a comprehensive audit of government spending by established experts, potentially identifying millions in wasteful expenditures.",
+        "upvotes": 35,
+        "downvotes": 2
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Dubious Financial Consulting Contract",
+    "description": "MP Remigijus Žemaitaitis authorized €45,000 for financial consulting services to UAB Konsultaciniai Patarimai, a company with no verifiable track record in financial consulting but with family ties to the MP.",
+    "amount": 45000.0,
+    "date": "2023-03-15",
+    "mpId": 9,
+    "mpName": "Remigijus Žemaitaitis",
+    "evidence": "Company registration documents reveal that one of the directors is the MP's cousin. The delivered consultation consisted of only 15 pages with vague recommendations.",
+    "imageUrl": "https://live.staticflickr.com/7067/6913376773_92c8180cf6_b.jpg",
+    "corruptionScore": 0.65,
+    "comments": [
+      {
+        "id": 7,
+        "userName": "Government Watchdog",
+        "text": "Another clear case of nepotism. How many more such contracts are being handed out to family members?",
+        "date": "2023-04-02T15:35:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 6,
+        "userName": "Economic Advisor",
+        "suggestion": "For this amount, the government could have hired a top-tier consulting firm with international expertise and received comprehensive analysis.",
+        "upvotes": 41,
+        "downvotes": 1
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Port Infrastructure Development Concerns",
+    "description": "MP Eugenijus Gentvilas approved €87,500 for port infrastructure development to a company that had previously donated to his party. The project faced significant delays and cost overruns.",
+    "amount": 87500.0,
+    "date": "2023-02-28",
+    "mpId": 10,
+    "mpName": "Eugenijus Gentvilas",
+    "evidence": "Political donation records show the company made a substantial contribution to the MP's party three months before receiving the contract. The project eventually required an additional €35,000 to complete.",
+    "imageUrl": "https://live.staticflickr.com/7202/6870725786_c1b977047e_b.jpg",
+    "corruptionScore": 0.48,
+    "comments": [
+      {
+        "id": 8,
+        "userName": "Port Worker",
+        "text": "The new equipment keeps breaking down. I don't understand how they spent so much money on this.",
+        "date": "2023-04-15T12:10:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 7,
+        "userName": "Maritime Engineer",
+        "suggestion": "These funds would have been better spent on modernizing critical safety equipment at the port, which is currently outdated by more than 10 years.",
+        "upvotes": 27,
+        "downvotes": 8
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Economic Impact Studies Inefficiency",
+    "description": "MP Kasparas Adomaitis approved €42,300 for economic impact studies by UAB Ekonomikos Tyrimai. The resulting reports were delivered late and contained methodological errors that rendered many of the conclusions unreliable.",
+    "amount": 42300.0,
+    "date": "2023-05-15",
+    "mpId": 1,
+    "mpName": "Kasparas Adomaitis",
+    "evidence": "Independent economists identified significant flaws in the data analysis that skewed results. The company had previously produced similarly flawed reports for other government contracts.",
+    "imageUrl": "https://live.staticflickr.com/4118/4817513352_c537b529c1_b.jpg",
+    "corruptionScore": 0.35,
+    "comments": [
+      {
+        "id": 9,
+        "userName": "Economics Professor",
+        "text": "The methodological approach in these studies would fail a first-year economics student. This is either incompetence or deliberate manipulation.",
+        "date": "2023-06-08T16:45:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 8,
+        "userName": "Data Scientist",
+        "suggestion": "For the same amount, we could have partnered with a university research team to conduct proper studies with peer review and transparency.",
+        "upvotes": 19,
+        "downvotes": 3
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "Healthcare Funding Allocation Questions",
+    "description": "MP Virgilijus Alekna directed €31,515 to UAB Farmacijos Paslaugos for healthcare projects. While not clearly corrupt, the lack of competitive bidding has raised questions about proper procedure.",
+    "amount": 31515.0,
+    "date": "2023-03-26",
+    "mpId": 2,
+    "mpName": "Virgilijus Alekna",
+    "evidence": "The contract was awarded without opening the process to competitive bids, contrary to best practice guidelines for government spending.",
+    "imageUrl": "https://live.staticflickr.com/7088/7315233864_64c3e5a11f_b.jpg",
+    "corruptionScore": 0.3,
+    "comments": [
+      {
+        "id": 10,
+        "userName": "Healthcare Administrator",
+        "text": "While the project itself seems legitimate, the process bypassed standard procurement procedures that ensure the best value for taxpayers.",
+        "date": "2023-04-20T10:30:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 9,
+        "userName": "Public Health Expert",
+        "suggestion": "These funds could have been allocated through a transparent grant process to ensure multiple healthcare providers had equal opportunity to implement the projects.",
+        "upvotes": 15,
+        "downvotes": 12
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Startup Incubator Funding Allocation",
+    "description": "MP Aušrinė Armonaitė approved €58,700 for a startup incubator funding program managed by UAB Inovacijų Centras. While the project has delivered results, there are questions about the selection criteria for participating startups.",
+    "amount": 58700.0,
+    "date": "2023-06-05",
+    "mpId": 6,
+    "mpName": "Aušrinė Armonaitė",
+    "evidence": "Three of the eight startups selected for the incubator have leadership connections to party members. However, all selected companies do appear to meet the formal qualification criteria.",
+    "imageUrl": "https://live.staticflickr.com/65535/51063861422_c1defbb710_b.jpg",
+    "corruptionScore": 0.28,
+    "comments": [
+      {
+        "id": 11,
+        "userName": "Entrepreneur",
+        "text": "My startup applied with similar qualifications but was rejected without explanation. I wonder if having political connections would have helped.",
+        "date": "2023-06-20T14:15:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 10,
+        "userName": "Innovation Policy Expert",
+        "suggestion": "These funds would create greater economic impact if distributed through a blind selection process managed by independent industry experts.",
+        "upvotes": 22,
+        "downvotes": 7
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "title": "Cultural Event Financing Review",
+    "description": "MP Vilija Aleknaitė-Abramikienė allocated €35,200 for cultural event financing to UAB Kultūros Renginiai. The events took place as scheduled but with much lower attendance than projected in the proposal.",
+    "amount": 35200.0,
+    "date": "2023-05-18",
+    "mpId": 3,
+    "mpName": "Vilija Aleknaitė-Abramikienė",
+    "evidence": "Attendance records show only 30% of the projected participation, raising questions about value for money and whether the budget was appropriately sized for the actual scope.",
+    "imageUrl": "https://live.staticflickr.com/65535/49784176108_ca367dd2af_b.jpg",
+    "corruptionScore": 0.18,
+    "comments": [
+      {
+        "id": 12,
+        "userName": "Arts Council Member",
+        "text": "The events were well-executed but massively over-budgeted. This seems more like inefficiency than corruption, but still concerning.",
+        "date": "2023-06-01T17:50:00Z"
+      }
+    ],
+    "fundAllocations": [
+      {
+        "id": 11,
+        "userName": "Cultural Program Director",
+        "suggestion": "This budget could have supported 3-4 smaller, community-based cultural initiatives with broader reach and participation.",
+        "upvotes": 18,
+        "downvotes": 5
+      }
+    ]
+  }
+] 
