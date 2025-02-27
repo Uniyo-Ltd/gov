@@ -62,11 +62,9 @@ class _FundAllocationSectionState extends State<FundAllocationSection> {
     }
   }
 
-  Future<void> _voteOnSuggestion(
-    DataProvider dataProvider,
-    int allocationId,
-    bool isUpvote,
-  ) async {
+  Future<void> _handleVote(int allocationId, bool isUpvote) async {
+    final dataProvider = Provider.of<DataProvider>(context, listen: false);
+    
     try {
       await dataProvider.voteFundAllocation(
         allocationId,
@@ -239,14 +237,14 @@ class _FundAllocationSectionState extends State<FundAllocationSection> {
                   IconButton(
                     icon: const Icon(Icons.thumb_up),
                     iconSize: 18,
-                    onPressed: () => _voteOnSuggestion(dataProvider, allocation.id, true),
+                    onPressed: () => _handleVote(allocation.id, true),
                   ),
                   Text('${allocation.upvotes}'),
                   const SizedBox(width: 8),
                   IconButton(
                     icon: const Icon(Icons.thumb_down),
                     iconSize: 18,
-                    onPressed: () => _voteOnSuggestion(dataProvider, allocation.id, false),
+                    onPressed: () => _handleVote(allocation.id, false),
                   ),
                   Text('${allocation.downvotes}'),
                 ],

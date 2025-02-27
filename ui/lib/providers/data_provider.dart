@@ -118,7 +118,7 @@ class DataProvider extends ChangeNotifier {
       id: index + 1,
       name: 'Sample MP ${index + 1}',
       party: 'Demo Party ${(index % 3) + 1}',
-      imageUrl: 'https://via.placeholder.com/150',
+      imageUrl: '', // Empty string instead of external URL
     ));
     
     // Create some transactions
@@ -211,7 +211,7 @@ class DataProvider extends ChangeNotifier {
           description: 'Analysis of transactions involving ${mp.name} (${mp.party}) has revealed potentially suspicious patterns.',
           amount: totalAmount,
           date: DateTime.now().subtract(Duration(days: random.nextInt(90))).toIso8601String(),
-          imageUrl: 'https://source.unsplash.com/random/800x600/?politics,government',
+          imageUrl: '', // Empty string instead of external URL
           evidence: 'Multiple large transactions with minimal oversight were identified.',
           corruptionScore: corruptionScore,
           comments: comments,
@@ -232,7 +232,7 @@ class DataProvider extends ChangeNotifier {
         description: 'This is a sample case generated for demonstration purposes.',
         amount: 75000,
         date: DateTime.now().subtract(const Duration(days: 30)).toIso8601String(),
-        imageUrl: 'https://source.unsplash.com/random/800x600/?politics',
+        imageUrl: '', // Empty string instead of external URL
         evidence: 'This is sample evidence for demonstration purposes.',
         corruptionScore: 0.75,
         comments: [],
@@ -398,7 +398,7 @@ class DataProvider extends ChangeNotifier {
           'description': 'Analysis of transactions involving ${mp.name} (${mp.party}) has revealed potentially suspicious patterns in how government funds are being allocated and spent.',
           'amount': totalAmount,
           'date': DateTime.now().subtract(Duration(days: random.nextInt(90))).toIso8601String(),
-          'imageUrl': 'https://source.unsplash.com/random/800x600/?politics,government',
+          'imageUrl': '', // Empty string instead of external URL
           'evidence': 'Multiple large transactions with minimal oversight were identified, with several transactions to companies with connections to political allies.',
           'corruptionScore': corruptionScore,
         };
