@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 import 'package:intl/intl.dart';
+import 'dart:ui';
 import '../models/mp.dart';
 import '../providers/data_provider.dart';
 import '../widgets/mp_profile_card.dart';
@@ -19,8 +20,6 @@ class BudgetVisualizationScreen extends StatelessWidget {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Budget Visualization'),
-        centerTitle: true,
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -61,7 +60,7 @@ class BudgetVisualizationScreen extends StatelessWidget {
             
             const SizedBox(height: 16),
             
-            // MPs List
+            // MPs List - Only keep this title (removed duplicate)
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Text(
@@ -72,15 +71,15 @@ class BudgetVisualizationScreen extends StatelessWidget {
               ),
             ),
             
-            // Grid of MP cards
+            // Grid of MP cards - Modified to look like Yu-Gi-Oh cards
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: GridView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  childAspectRatio: 0.75,
+                  crossAxisCount: 3, // Increase number of columns for smaller cards
+                  childAspectRatio: 0.7, // Make them taller than wide like trading cards
                   crossAxisSpacing: 8,
                   mainAxisSpacing: 8,
                 ),
@@ -97,9 +96,7 @@ class BudgetVisualizationScreen extends StatelessWidget {
                         delay: Duration(milliseconds: 50 * index),
                       ),
                     ],
-                    child: MPProfileCard(
-                      mp: mp,
-                      budgetAllocation: budgetAllocation,
+                    child: GestureDetector(
                       onTap: () {
                         // Navigate to MP detail screen
                         Navigator.push(
@@ -109,6 +106,117 @@ class BudgetVisualizationScreen extends StatelessWidget {
                           ),
                         );
                       },
+                      child: Card(
+                        clipBehavior: Clip.antiAlias,
+                        elevation: 3,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          side: BorderSide(
+                            color: Colors.amber.shade800,
+                            width: 1.5,
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            // MP Image with blur effect
+                            Expanded(
+                              flex: 3,
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  // Blurred image
+                                  ImageFiltered(
+                                    imageFilter: ImageFilter.blur(sigmaX: 3, sigmaY: 3),
+                                    child: Image.asset(
+                                      mp.imageUrl,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) {
+                                        return Container(
+                                          color: Colors.grey.shade200,
+                                          child: const Icon(Icons.person, size: 40),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  // Rating badge
+                                  if (mp.performance != null)
+                                    Positioned(
+                                      top: 4,
+                                      right: 4,
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                          vertical: 2,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: _getRatingColor(mp.performance!.averageRating),
+                                          borderRadius: BorderRadius.circular(12),
+                                        ),
+                                        child: Text(
+                                          mp.performance!.averageRating.toStringAsFixed(1),
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 10,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            // MP details
+                            Expanded(
+                              flex: 2,
+                              child: Container(
+                                color: Colors.amber.shade50,
+                                padding: const EdgeInsets.all(4),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      mp.name,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.bold,
+                                        fontSize: 10,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      mp.party,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 8,
+                                        color: Colors.grey.shade700,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      NumberFormat.currency(
+                                        symbol: '€',
+                                        decimalDigits: 0,
+                                      ).format(budgetAllocation),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 8,
+                                        color: Colors.green.shade800,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   );
                 },
@@ -128,6 +236,15 @@ class BudgetVisualizationScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+  
+  // Helper method to get color based on rating
+  Color _getRatingColor(double rating) {
+    if (rating >= 80) return Colors.green.shade800;
+    if (rating >= 60) return Colors.lightGreen;
+    if (rating >= 40) return Colors.amber;
+    if (rating >= 20) return Colors.orange;
+    return Colors.red;
   }
   
   Widget _buildBudgetOverviewCard(BuildContext context) {

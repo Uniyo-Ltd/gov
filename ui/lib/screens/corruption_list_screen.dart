@@ -35,7 +35,7 @@ class _CorruptionListScreenState extends State<CorruptionListScreen> {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Corruption Cases'),
+        // title: const Text('Corruption Cases'),
         actions: [
           IconButton(
             icon: const Icon(Icons.filter_alt),

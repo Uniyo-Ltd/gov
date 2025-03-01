@@ -6,6 +6,7 @@ import '../providers/data_provider.dart';
 import '../widgets/mp_profile_card.dart';
 import '../models/mp.dart';
 import '../screens/mp_detail_screen.dart';
+import 'package:intl/intl.dart';
 
 class MPListScreen extends StatefulWidget {
   const MPListScreen({Key? key}) : super(key: key);
@@ -93,7 +94,20 @@ class _MPListScreenState extends State<MPListScreen> with TickerProviderStateMix
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Members of Parliament'),
+        title: Row(
+          children: [
+            const Icon(Icons.star, color: Colors.amber),
+            const SizedBox(width: 8),
+            Text(
+              'MP COLLECTION',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Colors.amber.shade800,
+                letterSpacing: 1.5,
+              ),
+            ),
+          ],
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.info_outline),
@@ -144,26 +158,53 @@ class _MPListScreenState extends State<MPListScreen> with TickerProviderStateMix
                       style: TextStyle(fontSize: 16),
                     ),
                   )
-                : ListView.builder(
-                    padding: const EdgeInsets.all(16.0),
-                    itemCount: filteredMPs.length,
-                    itemBuilder: (context, index) {
-                      final mp = filteredMPs[index];
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 16.0),
-                        child: MPProfileCard(
-                          mp: mp,
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => MPDetailScreen(mpId: mp.id),
-                              ),
-                            );
-                          },
-                        ),
-                      );
-                    },
+                : Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: GridView.builder(
+                      padding: const EdgeInsets.all(8),
+                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 4, // Show 4 cards per row
+                        childAspectRatio: 0.7, // Taller than wide, like Yu-Gi-Oh cards
+                        crossAxisSpacing: 8,
+                        mainAxisSpacing: 12,
+                      ),
+                      itemCount: filteredMPs.length,
+                      itemBuilder: (context, index) {
+                        final mp = filteredMPs[index];
+                        // Generate a random element for each MP based on their id (for fun)
+                        final elements = ['Fire', 'Water', 'Earth', 'Wind', 'Light', 'Dark'];
+                        final element = elements[mp.id % elements.length];
+                        final stars = ((mp.performance?.averageRating ?? 30) / 10).round().clamp(1, 10);
+                        
+                        return Animate(
+                          effects: [
+                            FadeEffect(
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeOut,
+                              delay: Duration(milliseconds: 30 * (index % 12)),
+                            ),
+                            ScaleEffect(
+                              begin: const Offset(0.95, 0.95),
+                              end: const Offset(1.0, 1.0),
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeOut,
+                              delay: Duration(milliseconds: 30 * (index % 12)),
+                            ),
+                          ],
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => MPDetailScreen(mpId: mp.id),
+                                ),
+                              );
+                            },
+                            child: _buildYuGiOhMPCard(context, mp, element, stars),
+                          ),
+                        );
+                      },
+                    ),
                   ),
           ),
         ],
@@ -333,182 +374,866 @@ class _MPListScreenState extends State<MPListScreen> with TickerProviderStateMix
     );
   }
 
-  Widget _buildPartySection(BuildContext context, List<MP> mps, String? party, Map<String, List<MP>> mpsByParty) {
-    // Create a new ScrollController for each tab view to prevent sharing
-    final ScrollController scrollController = ScrollController();
+  Widget _buildYuGiOhMPCard(BuildContext context, MP mp, String element, int stars) {
+    final theme = Theme.of(context);
+    final elementColor = _getElementColor(element);
+    final formatter = NumberFormat.compact();
     
-    if (mps.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.search_off, size: 48, color: Colors.grey),
-            const SizedBox(height: 16),
-            Text(
-              'No MPs found with the current filters.',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  _searchQuery = '';
-                  _selectedParty = 'All Parties';
-                  _tabController.animateTo(0);
-                });
-              },
-              child: const Text('Clear Filters'),
-            ),
-          ],
-        ),
-      );
+    // Generate a random card number for authenticity
+    final cardNumber = "LT-${mp.id.toString().padLeft(3, '0')}";
+    
+    // Determine corruption level (lower is better)
+    // Using transparency as inverse corruption - high transparency = low corruption
+    final corruptionLevel = mp.performance != null ? 100 - (mp.performance!.transparency) : 50;
+    final isLowCorruption = corruptionLevel < 20; // Low corruption threshold
+    
+    // Generate rarity based on corruption level instead of random
+    final String rarity;
+    if (corruptionLevel < 10) {
+      rarity = 'Secret Rare';
+    } else if (corruptionLevel < 20) {
+      rarity = 'Ultra Rare';
+    } else if (corruptionLevel < 30) {
+      rarity = 'Super Rare';
+    } else if (corruptionLevel < 40) {
+      rarity = 'Rare';
+    } else {
+      rarity = 'Common';
     }
     
-    if (_isCompactView) {
-      // Grid view with more columns and smaller cards
-      return GridView.builder(
-        controller: scrollController, // Use the tab-specific controller
-        padding: const EdgeInsets.all(10), // Smaller padding
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 6, // More columns to fit more MPs
-          childAspectRatio: 0.85, // Adjusted for our fixed height card
-          crossAxisSpacing: 6, // Tighter spacing for a more professional grid
-          mainAxisSpacing: 6, // Tighter spacing between rows
+    // Determine if it's a holographic card (based on performance and corruption)
+    final isHolographic = mp.performance != null && 
+                         (mp.performance!.averageRating > 65 || corruptionLevel < 25);
+    
+    // Make cards with least corruption gold-bordered
+    final cardBorderColor = isLowCorruption 
+        ? Colors.amber.shade400
+        : Colors.amber.shade800;
+    
+    final cardBorderWidth = isLowCorruption ? 3.5 : 2.5;
+    
+    // Create the base card widget
+    Widget cardWidget = Card(
+      elevation: 15, // Increased elevation for more professional appearance
+      shadowColor: elementColor.withOpacity(0.7),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12), // Slightly rounded corners
+        side: BorderSide(
+          color: cardBorderColor,
+          width: cardBorderWidth,
         ),
-        itemCount: mps.length,
-        itemBuilder: (context, index) {
-          final mp = mps[index];
-          return Animate(
-            effects: [
-              FadeEffect(
-                duration: Duration(milliseconds: 120 + (index % 10) * 15), // Faster, more professional animation
-                curve: Curves.easeOut,
-                delay: Duration(milliseconds: 15 * (index % 10)), // Shorter delay for responsive feel
-              ),
-              SlideEffect(
-                begin: const Offset(0, 0.03), // Even more subtle slide for professional look
-                end: Offset.zero,
-                duration: Duration(milliseconds: 120 + (index % 10) * 15),
-                curve: Curves.easeOut,
-                delay: Duration(milliseconds: 15 * (index % 10)),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                elementColor.withOpacity(0.9),
+                Colors.black87,
+              ],
+              stops: const [0.2, 1.0],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.5),
+                blurRadius: 10,
+                spreadRadius: 2,
               ),
             ],
-            child: MPProfileCard(
-              mp: mp,
-              animate: false,
-              partyColor: _getPartyColorHex(mp.party),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => MPDetailScreen(mpId: mp.id),
-                  ),
-                );
-              },
-            ),
-          );
-        },
-      );
-    } else {
-      // Party clusters with professional grouping
-      if (party == null) {
-        // Show all parties in scrollable list
-        return ListView.builder(
-          controller: scrollController, // Use the tab-specific controller
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          itemCount: mpsByParty.length,
-          itemBuilder: (context, sectionIndex) {
-            final partyName = mpsByParty.keys.elementAt(sectionIndex);
-            final partyMPs = mpsByParty[partyName]!;
-            
-            return _buildPartyCluster(context, partyName, partyMPs, sectionIndex);
-          },
-        );
-      } else {
-        // Show single party in a cleaner grid layout
-        return Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          ),
+          child: Stack(
             children: [
-              _buildPartyHeader(context, party, mps.length),
-              const SizedBox(height: 12),
-              Expanded(
-                child: GridView.builder(
-                  controller: scrollController, // Use the tab-specific controller
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 4,
-                    childAspectRatio: 0.85, // Adjusted for our fixed height card
-                    crossAxisSpacing: 8,
-                    mainAxisSpacing: 8,
+              // Professional textured background
+              Positioned.fill(
+                child: Opacity(
+                  opacity: 0.08,
+                  child: Image.network(
+                    'https://i.imgur.com/JgRDf4F.png', // Generic subtle texture
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(); // fallback to no texture
+                    },
                   ),
-                  itemCount: mps.length,
-                  itemBuilder: (context, index) {
-                    final mp = mps[index];
-                    return Animate(
-                      effects: [
-                        FadeEffect(
-                          duration: const Duration(milliseconds: 200),
-                          delay: Duration(milliseconds: 40 * (index % 6)),
-                        ),
-                      ],
-                      child: MPProfileCard(
-                        mp: mp,
-                        animate: false,
-                        partyColor: _getPartyColorHex(mp.party),
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => MPDetailScreen(mpId: mp.id),
-                            ),
-                          );
-                        },
-                      ),
-                    );
-                  },
                 ),
               ),
+              
+              // Enhanced lighting effect for all cards - more sophisticated lighting
+              Positioned.fill(
+                child: ShaderMask(
+                  blendMode: BlendMode.softLight,
+                  shaderCallback: (Rect bounds) {
+                    return RadialGradient(
+                      center: Alignment.topLeft,
+                      radius: 1.5,
+                      colors: [
+                        Colors.white.withOpacity(0.6),
+                        Colors.transparent,
+                      ],
+                    ).createShader(bounds);
+                  },
+                  child: Container(
+                    color: Colors.white.withOpacity(0.1),
+                  ),
+                ),
+              ),
+              
+              // Improved holographic shine effect overlay
+              if (isHolographic)
+                Positioned.fill(
+                  child: ShaderMask(
+                    blendMode: BlendMode.overlay,
+                    shaderCallback: (Rect bounds) {
+                      return LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Colors.transparent,
+                          Colors.white.withOpacity(0.3),
+                          Colors.transparent,
+                          Colors.white.withOpacity(0.3),
+                          Colors.transparent,
+                        ],
+                        stops: const [0.0, 0.2, 0.5, 0.8, 1.0],
+                        tileMode: TileMode.mirror,
+                      ).createShader(bounds);
+                    },
+                    child: Container(
+                      color: Colors.white.withOpacity(0.05),
+                    ),
+                  ),
+                ),
+              
+              // Special gold overlay for low corruption cards
+              if (isLowCorruption)
+                Positioned.fill(
+                  child: ShaderMask(
+                    blendMode: BlendMode.overlay,
+                    shaderCallback: (Rect bounds) {
+                      return LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.amber.withOpacity(0.2),
+                          Colors.amber.withOpacity(0.1),
+                          Colors.amber.withOpacity(0.2),
+                        ],
+                      ).createShader(bounds);
+                    },
+                    child: Container(
+                      color: Colors.white.withOpacity(0.1),
+                    ),
+                  ),
+                ),
+              
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  // Enhanced decorative top border
+                  Container(
+                    height: 5,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: isLowCorruption
+                            ? [
+                                Colors.amber.shade300,
+                                Colors.amber.shade100,
+                                Colors.amber.shade300,
+                              ]
+                            : [
+                                Colors.amber.shade700,
+                                Colors.amber.shade300,
+                                Colors.amber.shade700,
+                              ],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.4),
+                          blurRadius: 3,
+                          offset: const Offset(0, 1),
+                        ),
+                      ],
+                    ),
+                  ),
+                  
+                  // Enhanced Card Header with MP name (gold foil style)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: isLowCorruption
+                            ? [
+                                Colors.amber.shade500,
+                                Colors.amber.shade300,
+                                Colors.amber.shade500,
+                              ]
+                            : [
+                                Colors.amber.shade800,
+                                Colors.amber.shade600,
+                                Colors.amber.shade700,
+                              ],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.5),
+                          offset: const Offset(0, 2),
+                          blurRadius: 3,
+                        )
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            mp.name,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: isLowCorruption ? Colors.black : Colors.black87,
+                              fontSize: 11,
+                              letterSpacing: 0.3,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.white.withOpacity(0.7),
+                                  offset: const Offset(0, 0.5),
+                                  blurRadius: 1,
+                                ),
+                              ],
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        // Enhanced Attribute symbol
+                        Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                            color: elementColor,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white.withOpacity(0.8),
+                              width: 1,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.5),
+                                blurRadius: 3,
+                                offset: const Offset(0, 1),
+                              )
+                            ],
+                          ),
+                          child: Icon(
+                            _getElementIcon(element),
+                            color: Colors.white,
+                            size: 12,
+                            shadows: [
+                              Shadow(
+                                color: Colors.black.withOpacity(0.8),
+                                blurRadius: 2,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  
+                  // Enhanced Stars row with better depth and visualization
+                  Container(
+                    color: Colors.black54,
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ...List.generate(
+                          stars,
+                          (index) => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 1),
+                            child: Icon(
+                              Icons.star,
+                              color: isLowCorruption ? Colors.amber.shade300 : Colors.amber,
+                              size: 10,
+                              shadows: [
+                                Shadow(
+                                  color: isLowCorruption 
+                                      ? Colors.amber.withOpacity(0.7)
+                                      : Colors.amber.withOpacity(0.5),
+                                  blurRadius: 3,
+                                  offset: const Offset(0, 0),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        // Show unavailable stars in dark gray
+                        ...List.generate(
+                          10 - stars,
+                          (index) => Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 1),
+                            child: Icon(
+                              Icons.star,
+                              color: Colors.grey.shade800,
+                              size: 10,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  
+                  // Enhanced MP Image with better display
+                  Expanded(
+                    flex: 3,
+                    child: Container(
+                      margin: const EdgeInsets.all(6),
+                      padding: const EdgeInsets.all(4), // Added padding to ensure image doesn't touch borders
+                      decoration: BoxDecoration(
+                        color: Colors.grey.shade900, // Dark background to make lighter photos pop
+                        border: Border.all(
+                          color: isLowCorruption ? Colors.amber.shade400 : Colors.amber.shade800, 
+                          width: isLowCorruption ? 2.0 : 1.5
+                        ),
+                        borderRadius: BorderRadius.circular(6),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.6),
+                            blurRadius: 4,
+                            offset: const Offset(0, 2),
+                          )
+                        ],
+                      ),
+                      child: Stack(
+                        children: [
+                          // Enhanced decorative corners
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            child: _buildCorner(isLowCorruption ? Colors.amber.shade400 : Colors.amber.shade800),
+                          ),
+                          Positioned(
+                            top: 0,
+                            right: 0,
+                            child: Transform.rotate(
+                              angle: math.pi / 2,
+                              child: _buildCorner(isLowCorruption ? Colors.amber.shade400 : Colors.amber.shade800),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: 0,
+                            right: 0,
+                            child: Transform.rotate(
+                              angle: math.pi,
+                              child: _buildCorner(isLowCorruption ? Colors.amber.shade400 : Colors.amber.shade800),
+                            ),
+                          ),
+                          Positioned(
+                            bottom: 0,
+                            left: 0,
+                            child: Transform.rotate(
+                              angle: 3 * math.pi / 2,
+                              child: _buildCorner(isLowCorruption ? Colors.amber.shade400 : Colors.amber.shade800),
+                            ),
+                          ),
+                          
+                          // Content
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(3),
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                // Professional background for the image
+                                Container(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Colors.grey.shade800,
+                                        Colors.grey.shade900,
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                
+                                // MP image with complete display
+                                Positioned.fill(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(2.0),
+                                    child: Opacity(
+                                      opacity: isHolographic ? 0.9 : 1.0,
+                                      child: Image.asset(
+                                        mp.imageUrl,
+                                        fit: BoxFit.contain, // Show complete image
+                                        errorBuilder: (context, error, stackTrace) {
+                                          return Container(
+                                            color: Colors.grey.shade200,
+                                            child: const Icon(Icons.person, size: 40),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                
+                                // Add a subtle vignette effect for more professional look
+                                Positioned.fill(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      gradient: RadialGradient(
+                                        center: Alignment.center,
+                                        radius: 1.2,
+                                        colors: [
+                                          Colors.transparent,
+                                          Colors.black.withOpacity(0.3),
+                                        ],
+                                        stops: const [0.7, 1.0],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                
+                                // Element-themed overlay with improved gradients
+                                Positioned.fill(
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          elementColor.withOpacity(0.0),
+                                          elementColor.withOpacity(0.1),
+                                          elementColor.withOpacity(0.3),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                
+                                // Special low corruption indicator
+                                if (isLowCorruption)
+                                  Positioned(
+                                    bottom: 5,
+                                    left: 5,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                                      decoration: BoxDecoration(
+                                        color: Colors.green.shade800.withOpacity(0.9),
+                                        borderRadius: BorderRadius.circular(3),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(0.5),
+                                            blurRadius: 2,
+                                          ),
+                                        ],
+                                        border: Border.all(
+                                          color: Colors.amber.shade200,
+                                          width: 0.5,
+                                        ),
+                                      ),
+                                      child: const Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            Icons.verified,
+                                            color: Colors.white,
+                                            size: 6,
+                                          ),
+                                          SizedBox(width: 2),
+                                          Text(
+                                            "LOW CORRUPTION",
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 5,
+                                              fontWeight: FontWeight.bold,
+                                              letterSpacing: 0.5,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                
+                                // Enhanced rarity indicator
+                                Positioned(
+                                  top: 5,
+                                  right: 5,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                                    decoration: BoxDecoration(
+                                      color: _getRarityColor(rarity),
+                                      borderRadius: BorderRadius.circular(3),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black.withOpacity(0.5),
+                                          blurRadius: 2,
+                                        ),
+                                      ],
+                                      border: Border.all(
+                                        color: isLowCorruption ? Colors.white.withOpacity(0.8) : Colors.transparent,
+                                        width: 0.5,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      rarity,
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 6,
+                                        fontWeight: FontWeight.bold,
+                                        shadows: [
+                                          Shadow(
+                                            color: Colors.black,
+                                            blurRadius: 1,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                
+                                // Better overlay for text contrast
+                                Positioned(
+                                  bottom: 0,
+                                  left: 0,
+                                  right: 0,
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 4),
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.topCenter,
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          Colors.transparent,
+                                          Colors.black.withOpacity(0.8),
+                                        ],
+                                      ),
+                                    ),
+                                    child: Text(
+                                      _getMPRole(mp),
+                                      style: TextStyle(
+                                        color: isLowCorruption ? Colors.amber.shade200 : Colors.white,
+                                        fontSize: 7,
+                                        fontWeight: FontWeight.bold,
+                                        letterSpacing: 0.3,
+                                      ),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  
+                  // Enhanced party name (card type)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [
+                          Colors.grey.shade900,
+                          Colors.grey.shade800,
+                          Colors.grey.shade700,
+                        ],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.6),
+                          offset: const Offset(0, -1),
+                          blurRadius: 3,
+                        )
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color: _getPartyColor(mp.party),
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: Colors.white.withOpacity(0.5),
+                              width: 0.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.5),
+                                blurRadius: 1,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            '[ ${mp.party} ]',
+                            style: TextStyle(
+                              fontStyle: FontStyle.italic,
+                              color: isLowCorruption ? Colors.amber.shade200 : Colors.white,
+                              fontSize: 8,
+                              letterSpacing: 0.3,
+                              shadows: [
+                                Shadow(
+                                  color: Colors.black,
+                                  offset: const Offset(0, 1),
+                                  blurRadius: 1,
+                                ),
+                              ],
+                            ),
+                            textAlign: TextAlign.center,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  
+                  // Enhanced Card description & stats with better layout
+                  Expanded(
+                    flex: 2,
+                    child: Container(
+                      padding: const EdgeInsets.all(6),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Colors.grey.shade900.withOpacity(0.7),
+                            Colors.black87,
+                          ],
+                        ),
+                        border: Border(
+                          top: BorderSide(
+                            color: isLowCorruption 
+                                ? Colors.amber.shade400.withOpacity(0.8) 
+                                : elementColor.withOpacity(0.5), 
+                            width: 1
+                          ),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          // MP stats with more detail
+                          if (mp.performance != null) ...[
+                            _buildCardStat('⚔️ Rating', '${mp.performance!.averageRating.toStringAsFixed(1)}', 
+                                _getRatingColor(mp.performance!.averageRating), isLowCorruption),
+                            _buildCardStat('💰 Profit', formatter.format(mp.performance!.profit), 
+                                mp.performance!.profit >= 0 ? Colors.green : Colors.red, isLowCorruption),
+                            _buildCardStat('✨ QoL', '${mp.performance!.qualityOfLifeImprovement.toStringAsFixed(1)}', 
+                                _getRatingColor(mp.performance!.qualityOfLifeImprovement), isLowCorruption),
+                            _buildCardStat('🔍 Corruption', '${corruptionLevel.toStringAsFixed(1)}', 
+                                _getCorruptionColor(corruptionLevel.toDouble()), isLowCorruption),
+                          ] else ...[
+                            const Center(
+                              child: Text(
+                                'No performance data',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 9,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                  
+                  // Enhanced card number and edition
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.black,
+                          Colors.grey.shade900,
+                          Colors.black,
+                        ],
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          cardNumber,
+                          style: TextStyle(
+                            color: isLowCorruption 
+                                ? Colors.amber.shade100 
+                                : (isHolographic ? Colors.amber.shade200 : Colors.grey.shade400),
+                            fontSize: 6,
+                            fontWeight: FontWeight.bold,
+                            shadows: isLowCorruption ? [
+                              Shadow(
+                                color: Colors.amber.withOpacity(0.5),
+                                blurRadius: 1,
+                              ),
+                            ] : [],
+                          ),
+                        ),
+                        Text(
+                          'LIETUVOS SEIMAS EDITION',
+                          style: TextStyle(
+                            color: isLowCorruption 
+                                ? Colors.amber.shade100
+                                : (isHolographic ? Colors.amber.shade200 : Colors.grey.shade400),
+                            fontSize: 6,
+                            fontStyle: FontStyle.italic,
+                            shadows: isLowCorruption ? [
+                              Shadow(
+                                color: Colors.amber.withOpacity(0.5),
+                                blurRadius: 1,
+                              ),
+                            ] : [],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
-        );
-      }
+        ),
+      ),
+    );
+    
+    // Add subtle animations for rare and high-value cards
+    if (isLowCorruption || rarity != 'Common') {
+      return Animate(
+        onPlay: (controller) => controller.repeat(),
+        effects: [
+          // Base animation for all rare cards
+          ShimmerEffect(
+            duration: const Duration(seconds: 3),
+            delay: Duration(milliseconds: mp.id * 200 % 1000),
+            color: isLowCorruption 
+                ? Colors.amber.shade100.withOpacity(0.3)
+                : Colors.white.withOpacity(0.2),
+          ),
+          
+          // Additional subtle animations for low corruption cards
+          if (isLowCorruption) ...{
+            ShakeEffect(
+              duration: const Duration(seconds: 10),
+              curve: Curves.easeInOut,
+              hz: 1,
+              offset: const Offset(0.3, 0),
+              rotation: 0.01,
+            ),
+            
+            // Very subtle scale pulse - fixed to not use .then() which is not supported
+            ScaleEffect(
+              delay: const Duration(seconds: 1),
+              duration: const Duration(seconds: 4),
+              begin: const Offset(1.0, 1.0),
+              end: const Offset(1.02, 1.02),
+              curve: Curves.easeInOut,
+            ),
+          },
+        ],
+        // Add a second Animate for the return scale animation
+        child: isLowCorruption ? Animate(
+          onPlay: (controller) => controller.repeat(),
+          effects: [
+            ScaleEffect(
+              delay: const Duration(seconds: 5),
+              duration: const Duration(seconds: 4),
+              begin: const Offset(1.02, 1.02),
+              end: const Offset(1.0, 1.0),
+              curve: Curves.easeInOut,
+            ),
+          ],
+          child: cardWidget,
+        ) : cardWidget,
+      );
     }
+    
+    return cardWidget;
   }
   
-  Widget _buildPartyHeader(BuildContext context, String partyName, int memberCount) {
-    final colorHex = _getPartyColorHex(partyName);
-    final partyColor = Color(int.parse(colorHex, radix: 16) | 0xFF000000);
-    
+  // Helper method to build decorative corner
+  Widget _buildCorner(Color color) {
+    return SizedBox(
+      width: 12,
+      height: 12,
+      child: CustomPaint(
+        painter: CornerPainter(color),
+      ),
+    );
+  }
+  
+  // Helper method to build card stats with improved styling
+  Widget _buildCardStat(String label, String value, Color color, bool isLowCorruption) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Container(
-          width: 4,
-          height: 24,
-          decoration: BoxDecoration(
-            color: partyColor,
-            borderRadius: BorderRadius.circular(2),
-          ),
-        ),
-        const SizedBox(width: 12),
         Text(
-          partyName,
-          style: Theme.of(context).textTheme.titleLarge!.copyWith(
+          label,
+          style: TextStyle(
+            color: isLowCorruption ? Colors.amber.shade100 : Colors.amber.shade100,
+            fontSize: 8,
             fontWeight: FontWeight.bold,
+            shadows: [
+              Shadow(
+                color: Colors.black.withOpacity(0.7),
+                blurRadius: 1,
+                offset: const Offset(0, 1),
+              ),
+            ],
           ),
         ),
-        const SizedBox(width: 12),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
           decoration: BoxDecoration(
-            color: partyColor.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(12),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                color.withOpacity(0.8),
+                color.withOpacity(0.6),
+              ],
+            ),
+            borderRadius: BorderRadius.circular(3),
+            border: Border.all(
+              color: isLowCorruption 
+                  ? Colors.amber.shade400.withOpacity(0.7) 
+                  : color.withOpacity(0.7),
+              width: isLowCorruption ? 1.0 : 0.5,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.4),
+                blurRadius: 2,
+                offset: const Offset(0, 1),
+              ),
+            ],
           ),
           child: Text(
-            '$memberCount members',
-            style: Theme.of(context).textTheme.bodySmall!.copyWith(
-              color: partyColor,
+            value,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 8,
               fontWeight: FontWeight.bold,
+              shadows: [
+                Shadow(
+                  color: Colors.black.withOpacity(0.8),
+                  blurRadius: 1,
+                ),
+              ],
             ),
           ),
         ),
@@ -516,99 +1241,99 @@ class _MPListScreenState extends State<MPListScreen> with TickerProviderStateMix
     );
   }
   
-  Widget _buildPartyCluster(BuildContext context, String partyName, List<MP> mps, int sectionIndex) {
-    final colorHex = _getPartyColorHex(partyName);
-    // Create a new ScrollController for the horizontal list to prevent sharing
-    final ScrollController horizontalScrollController = ScrollController();
-    
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 20.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Party header with divider
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _buildPartyHeader(context, partyName, mps.length),
-                const SizedBox(height: 4),
-                const Divider(),
-              ],
-            ),
-          ),
-          
-          // MP cards in horizontal scroll with staggered appearance
-          SizedBox(
-            height: 145, // Better height for our new compact card
-            child: ListView.builder(
-              controller: horizontalScrollController, // Use a dedicated controller for horizontal lists
-              scrollDirection: Axis.horizontal,
-              itemCount: mps.length,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              itemBuilder: (context, index) {
-                final mp = mps[index];
-                
-                // Create a staggering effect based on position
-                final staggerOffset = (index % 3) * 6.0; // Reduced stagger
-                
-                return Animate(
-                  effects: [
-                    FadeEffect(
-                      duration: const Duration(milliseconds: 300),
-                      delay: Duration(milliseconds: 40 * index),
-                    ),
-                  ],
-                  child: Padding(
-                    padding: EdgeInsets.only(
-                      right: 8.0, 
-                      top: staggerOffset, // Staggered positioning
-                      bottom: 12.0 - staggerOffset,
-                    ),
-                    child: SizedBox(
-                      width: 90, // Adjusted for our fixed height card
-                      child: MPProfileCard(
-                        mp: mp,
-                        animate: false,
-                        partyColor: colorHex,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => MPDetailScreen(mpId: mp.id),
-                            ),
-                          );
-                        },
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
+  // Helper method to get MP role based on data
+  String _getMPRole(MP mp) {
+    // In a real app, you'd have actual roles. For now using a generic description
+    return mp.performance != null && mp.performance!.averageRating > 70
+        ? "ELITE POLITICIAN"
+        : mp.performance != null && mp.performance!.averageRating > 50
+            ? "CAREER POLITICIAN" 
+            : "JUNIOR REPRESENTATIVE";
   }
   
-  String _getPartyColorHex(String party) {
-    switch (party) {
-      case 'Tėvynės Sąjunga':
-        return 'FF1565C0'; // Blue
-      case 'Liberalų Sąjūdis':
-        return 'FFF57F17'; // Yellow
-      case 'Laisvės Partija':
-        return 'FF7B1FA2'; // Purple
-      case 'Tautos ir Teisingumo Sąjunga':
-        return 'FF5D4037'; // Brown
-      case 'Lietuvos socialdemokratų partija':
-        return 'FFC62828'; // Red
-      case 'Seimas':
-        return 'FF00796B'; // Teal
+  // Helper method to get color based on party
+  Color _getPartyColor(String party) {
+    // Using the same logic as in MPProfileCard for consistency
+    switch (party.toLowerCase()) {
+      case 'tėvynės sąjunga':
+        return Colors.blue.shade700;
+      case 'lietuvos socialdemokratų partija':
+        return Colors.red.shade700;
+      case 'liberalų sąjūdis':
+        return Colors.yellow.shade700;
+      case 'laisvės partija':
+        return Colors.purple.shade700;
+      case 'darbo partija':
+        return Colors.orange.shade700;
+      case 'tautos ir teisingumo sąjunga':
+        return Colors.brown.shade700;
+      case 'lietuvos valstiečių ir žaliųjų sąjunga':
+        return Colors.green.shade700;
       default:
-        return 'FF1976D2'; // Default blue
+        if (party.toLowerCase().contains('social')) return Colors.red.shade700;
+        if (party.toLowerCase().contains('tėvyn')) return Colors.blue.shade700;
+        if (party.toLowerCase().contains('liberal')) return Colors.yellow.shade700;
+        if (party.toLowerCase().contains('laisv')) return Colors.purple.shade700;
+        if (party.toLowerCase().contains('darb')) return Colors.orange.shade700;
+        if (party.toLowerCase().contains('valstie') || party.toLowerCase().contains('žali')) return Colors.green.shade700;
+        return Colors.grey.shade700;
     }
+  }
+  
+  // Helper method to get color based on element
+  Color _getElementColor(String element) {
+    switch (element) {
+      case 'Fire': return Colors.red;
+      case 'Water': return Colors.blue;
+      case 'Earth': return Colors.brown;
+      case 'Wind': return Colors.green;
+      case 'Light': return Colors.amber;
+      case 'Dark': return Colors.purple;
+      default: return Colors.grey;
+    }
+  }
+  
+  // Helper method to get icon based on element
+  IconData _getElementIcon(String element) {
+    switch (element) {
+      case 'Fire': return Icons.local_fire_department;
+      case 'Water': return Icons.water_drop;
+      case 'Earth': return Icons.landscape;
+      case 'Wind': return Icons.air;
+      case 'Light': return Icons.wb_sunny;
+      case 'Dark': return Icons.nightlight_round;
+      default: return Icons.help_outline;
+    }
+  }
+  
+  // Helper method to get color based on rating
+  Color _getRatingColor(double rating) {
+    if (rating >= 80) return Colors.green.shade800;
+    if (rating >= 60) return Colors.lightGreen;
+    if (rating >= 40) return Colors.amber;
+    if (rating >= 20) return Colors.orange;
+    return Colors.red;
+  }
+
+  // Helper method for rarity color
+  Color _getRarityColor(String rarity) {
+    switch (rarity) {
+      case 'Common': return Colors.grey;
+      case 'Rare': return Colors.blue;
+      case 'Super Rare': return Colors.green;
+      case 'Ultra Rare': return Colors.purple;
+      case 'Secret Rare': return Colors.red;
+      default: return Colors.grey;
+    }
+  }
+
+  // Helper method for corruption color
+  Color _getCorruptionColor(double corruption) {
+    if (corruption <= 10) return Colors.green.shade800;
+    if (corruption <= 20) return Colors.lightGreen;
+    if (corruption <= 40) return Colors.amber;
+    if (corruption <= 60) return Colors.orange;
+    return Colors.red;
   }
 }
 
@@ -620,4 +1345,30 @@ enum SortOption {
   invested,
   profit,
   qualityOfLife,
+}
+
+// Add this class for the corner decoration
+class CornerPainter extends CustomPainter {
+  final Color color;
+  
+  CornerPainter(this.color);
+  
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0;
+    
+    final path = Path()
+      ..moveTo(0, size.height)
+      ..lineTo(0, size.height / 2)
+      ..lineTo(size.width / 2, 0)
+      ..lineTo(size.width, 0);
+    
+    canvas.drawPath(path, paint);
+  }
+  
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 } 
