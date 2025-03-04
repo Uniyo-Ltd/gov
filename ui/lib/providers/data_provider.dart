@@ -11,6 +11,11 @@ import '../models/transaction.dart' as app_models;
 import '../models/corruption_case.dart';
 import '../models/budget_allocation.dart';
 import '../models/mp_performance.dart';
+import '../services/corruption_analyzer_service.dart';
+import '../services/data_scraper_service.dart';
+import '../models/public_servant.dart';
+import '../models/asset_declaration.dart';
+import '../models/user_contribution.dart';
 
 class DataProvider extends ChangeNotifier {
   Database? _db;
@@ -22,6 +27,28 @@ class DataProvider extends ChangeNotifier {
   bool _isLoading = true;
   String _error = '';
   final bool _useInMemoryData = kIsWeb; // For web, we'll default to in-memory mode if DB fails
+  
+  final CorruptionAnalyzerService _corruptionAnalyzer = CorruptionAnalyzerService();
+  final DataScraperService _scraperService = DataScraperService();
+  double _totalBudget = 23100000000.0; // €23.1B for 2025 as per requirements
+  double _stateCompaniesAllocation = 20700000000.0; // €20.7B allocated to state companies
+  Map<String, double> _sectorTotals = {};
+  Map<String, double> _previousYearSectorTotals = {};
+  Map<String, double> _sectorMetrics = {}; // GDP contribution, employment, etc.
+  
+  List<PublicServant> _publicServants = []; // New list for public servants
+  List<UserContribution> _pendingContributions = []; // Pending contributions
+  final Map<String, String> _officialSources = {
+    'publicProcurement': 'https://viesiejipirkimai.lt/epps/quickSearchAction.do?searchType=noticeFTS&latest=true',
+    'companyRegistry': 'https://www.registrucentras.lt/en/',
+    'parliamentMembers': 'https://www.lrs.lt/sip/portal.show?p_r=35435&p_k=2&p_t=290433&p_kade_id=10',
+    'companyManagement': 'https://rekvizitai.vz.lt/en/company/',
+    'taxAuthority': 'https://www.vmi.lt/',
+    'ethicsCommission': 'https://www.vtek.lt/',
+    'trustedList': 'https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/LT',
+    'financeMinistry': 'https://finmin.lrv.lt/en/news/the-government-approves-the-draft-state-budget-for-2025/',
+    'openData': 'https://data.gov.lt/en',
+  };
   
   // Helper method to replace Sqflite.firstIntValue
   int? firstIntValue(List<Map<String, Object?>> result) {
@@ -38,6 +65,9 @@ class DataProvider extends ChangeNotifier {
   List<CorruptionCase> get corruptionCases => _corruptionCases;
   List<BudgetAllocation> get budgetAllocations => _budgetAllocations;
   CorruptionCase? get dailyCorruptionCase => _dailyCorruptionCase;
+  List<PublicServant> get publicServants => _publicServants;
+  List<UserContribution> get pendingContributions => _pendingContributions;
+  Map<String, String> get officialSources => _officialSources;
   
   List<app_models.Transaction> getTransactionsForMP(int mpId) {
     return _transactions.where((t) => t.mpId == mpId).toList();
@@ -63,46 +93,129 @@ class DataProvider extends ChangeNotifier {
   // Initialization
   Future<void> initialize() async {
     try {
-      _setLoading(true);
-      
-      // Load data from assets first (we'll need this regardless of DB status)
-      await _loadAssetsData();
-      
-      // Try to initialize database, if it fails on web we'll use in-memory mode
-      try {
-        if (!_useInMemoryData) {
-          await _initializeDatabase();
-          await _saveDataToDb();
-          await _loadFromDb();
-        } else {
-          await _generateInMemoryData();
-        }
-      } catch (e) {
-        debugPrint('Database error: $e');
-        if (kIsWeb) {
-          // Fallback to in-memory mode on web
-          await _generateInMemoryData();
-        } else {
-          // On mobile, rethrow the error
-          rethrow;
-        }
+      _isLoading = true;
+      notifyListeners();
+
+      // Fetch MP data from Lithuanian sources
+      final fetchedMPs = await _scraperService.fetchMPs();
+      if (fetchedMPs.isNotEmpty) {
+        _mps = fetchedMPs;
+        // Convert MPs to PublicServants
+        _publicServants = _mps.map(_convertMPToPublicServant).toList();
+      } else {
+        // Fallback to mock data if needed
+        await _loadMockData();
       }
       
+      // Fetch budget allocations from Lithuanian sources
+      final fetchedAllocations = await _scraperService.fetchBudgetAllocations();
+      if (fetchedAllocations.isNotEmpty) {
+        _budgetAllocations = fetchedAllocations;
+      }
+      
+      // Calculate sector totals
+      _calculateSectorTotals();
+      
+      // Generate mock data for previous year and sector metrics
+      _generateMockComparisonData();
+      
+      // Use the corruption analyzer to identify potential cases
+      final transactions = await _loadTransactions();
+      _transactions = transactions;
+      _corruptionCases = await _scraperService.scanForCorruptionCases(_budgetAllocations, _mps, transactions);
+      
+      // Set a daily corruption case
       _setDailyCorruptionCase();
-      _setLoading(false);
-    } catch (e) {
-      _error = 'Error initializing data: $e';
-      debugPrint(_error);
-      _setLoading(false);
       
-      // If we're on web, try to continue with empty data
-      if (kIsWeb) {
-        _mps = [];
-        _transactions = [];
-        _corruptionCases = [];
-        _dailyCorruptionCase = null;
-      }
+      // Load any pending contributions
+      await _loadPendingContributions();
+      
+      _isLoading = false;
+      notifyListeners();
+    } catch (e) {
+      _error = e.toString();
+      _isLoading = false;
+      notifyListeners();
     }
+  }
+  
+  // Load mock data when Lithuanian sources are unavailable
+  Future<void> _loadMockData() async {
+    try {
+      await _loadAssetsData();
+    } catch (e) {
+      debugPrint('Error loading mock data: $e');
+      _createDummyData();
+    }
+  }
+  
+  // Load transactions from assets or generate mock ones
+  Future<List<app_models.Transaction>> _loadTransactions() async {
+    try {
+      // Try to load from assets first
+      final transactionsString = await rootBundle.loadString('assets/data/transactions.json');
+      final transactionsData = json.decode(transactionsString) as List;
+      return transactionsData.map((data) => app_models.Transaction.fromJson(data)).toList();
+    } catch (e) {
+      debugPrint('Error loading transactions from assets: $e');
+      
+      // Generate some mock transactions if asset loading fails
+      final random = math.Random();
+      final mockTransactions = <app_models.Transaction>[];
+      
+      // Create transactions for each MP
+      for (final mp in _mps) {
+        // Generate 1-5 transactions per MP
+        final numTransactions = random.nextInt(5) + 1;
+        
+        for (int i = 0; i < numTransactions; i++) {
+          final amount = (random.nextDouble() * 100000) + 5000; // Random amount between 5,000 and 105,000
+          final daysAgo = random.nextInt(365); // Random date within the last year
+          final companyName = _generateCompanyName();
+          
+          mockTransactions.add(
+            app_models.Transaction(
+              id: mockTransactions.length + 1,
+              mpId: mp.id,
+              amount: amount,
+              date: DateTime.now().subtract(Duration(days: daysAgo)),
+              source: 'Ministry Budget',
+              recipient: companyName,
+              sender: mp.name,
+            ),
+          );
+        }
+      }
+      
+      return mockTransactions;
+    }
+  }
+  
+  // Helper method to generate random company names for mock data
+  String _generateCompanyName() {
+    final prefixes = ['UAB', 'AB', 'VŠĮ', 'ŽŪB'];
+    final names = [
+      'Lietuvos energija', 'Statyba', 'Transporto grupė', 'Technologijos',
+      'IT sprendimai', 'Konsultacijos', 'Vilniaus prekyba', 'Investicijos',
+      'Žemės ūkio bendrovė', 'Verslo centras', 'Klaipėdos uostas', 'Infrastruktūra'
+    ];
+    
+    final random = math.Random();
+    final prefix = prefixes[random.nextInt(prefixes.length)];
+    final name = names[random.nextInt(names.length)];
+    
+    return '$prefix "$name"';
+  }
+  
+  // Helper method to get random transaction category
+  String _getRandomCategory() {
+    final categories = [
+      'Transport', 'Energy', 'Construction', 'Healthcare', 
+      'Education', 'Defense', 'Agriculture', 'IT Services'
+    ];
+    
+    final random = math.Random();
+    return categories[random.nextInt(categories.length)];
   }
   
   // Load data from assets only
@@ -344,18 +457,66 @@ class DataProvider extends ChangeNotifier {
         party: parties[index % parties.length],
         imageUrl: sampleImageUrls[index % sampleImageUrls.length],
         performance: _generatePerformanceMetrics(mpId),
+        role: index == 0 ? 'Finance Minister' : 'Parliament Member',
+        district: 'District ${(index % 3) + 1}',
+        electionDate: '2020-10-25',
+        declarationLink: 'https://www.vtek.lt/deklaraciju-paieska/',
       );
     });
+    
+    // Convert to PublicServants
+    _publicServants = _mps.map((mp) {
+      // Create some asset declarations for the first MP
+      List<AssetDeclaration>? assetDeclarations;
+      if (mp.id == 1) {
+        assetDeclarations = [
+          AssetDeclaration(
+            id: 1,
+            publicServantId: mp.id,
+            assetType: 'Real Estate',
+            assetValue: 250000,
+            assetDescription: 'Apartment in Vilnius, 105 sq.m.',
+            sourceUrl: 'https://www.vtek.lt/deklaraciju-paieska/',
+            declarationDate: DateTime.now().subtract(const Duration(days: 120)).toIso8601String(),
+            isVerified: true,
+          ),
+          AssetDeclaration(
+            id: 2,
+            publicServantId: mp.id,
+            assetType: 'Vehicle',
+            assetValue: 35000,
+            assetDescription: 'Volvo XC60, 2019',
+            sourceUrl: 'https://www.vtek.lt/deklaraciju-paieska/',
+            declarationDate: DateTime.now().subtract(const Duration(days: 120)).toIso8601String(),
+            isVerified: true,
+          ),
+        ];
+      }
+      
+      return PublicServant(
+        id: mp.id,
+        name: mp.name,
+        party: mp.party,
+        imageUrl: mp.imageUrl,
+        performance: mp.performance,
+        role: mp.role,
+        district: mp.district,
+        electionDate: mp.electionDate,
+        declarationLink: mp.declarationLink,
+        assetDeclarations: assetDeclarations,
+      );
+    }).toList();
     
     // Create some transactions
     final random = math.Random();
     _transactions = List.generate(20, (index) => app_models.Transaction(
       id: index + 1,
       mpId: _mps[random.nextInt(_mps.length)].id,
-      date: DateTime.now().subtract(Duration(days: random.nextInt(365))).toIso8601String(),
+      date: DateTime.now().subtract(Duration(days: random.nextInt(365))),
       amount: random.nextDouble() * 100000,
       source: 'Source ${random.nextInt(5) + 1}',
       recipient: 'Recipient ${random.nextInt(5) + 1}',
+      sender: 'Sender ${random.nextInt(5) + 1}',
     ));
   }
   
@@ -440,12 +601,18 @@ class DataProvider extends ChangeNotifier {
           title: 'Suspicious funding involving ${mp.name}',
           description: 'Analysis of transactions involving ${mp.name} (${mp.party}) has revealed potentially suspicious patterns.',
           amount: totalAmount,
-          date: DateTime.now().subtract(Duration(days: random.nextInt(90))).toIso8601String(),
+          date: DateTime.now().subtract(Duration(days: random.nextInt(90))),
           imageUrl: imageUrl,
           evidence: 'Multiple large transactions with minimal oversight were identified.',
           corruptionScore: corruptionScore,
           comments: comments,
           fundAllocations: allocations,
+          status: ['Ongoing', 'Resolved', 'Convicted', 'Dismissed'][random.nextInt(4)],
+          involvedEntities: [
+            'Company ${random.nextInt(10) + 1}',
+            'Organization ${random.nextInt(5) + 1}',
+            mp.name,
+          ],
         ));
       }
     }
@@ -457,17 +624,19 @@ class DataProvider extends ChangeNotifier {
       final imageUrl = sampleCaseImages[random.nextInt(sampleCaseImages.length)];
       
       cases.add(CorruptionCase(
-        id: caseId,
-        mpId: mp.id,
-        title: 'Sample corruption case for ${mp.name}',
-        description: 'This is a sample case generated for demonstration purposes.',
-        amount: 75000,
-        date: DateTime.now().subtract(const Duration(days: 30)).toIso8601String(),
-        imageUrl: imageUrl,
-        evidence: 'This is sample evidence for demonstration purposes.',
-        corruptionScore: 0.75,
+        id: 0,
+        mpId: 1,
+        title: 'No corruption cases found',
+        description: 'There are no corruption cases in the database yet.',
+        amount: 0,
+        date: DateTime.now().subtract(const Duration(days: 30)),
+        imageUrl: '',
+        evidence: '',
+        corruptionScore: 0.1,
         comments: [],
         fundAllocations: [],
+        status: 'Ongoing',
+        involvedEntities: [],
       ));
     }
     
@@ -517,6 +686,8 @@ class DataProvider extends ChangeNotifier {
             imageUrl TEXT NOT NULL,
             evidence TEXT NOT NULL,
             corruptionScore REAL NOT NULL,
+            status TEXT NOT NULL,
+            involvedEntities TEXT NOT NULL,
             FOREIGN KEY (mpId) REFERENCES mps (id) ON DELETE CASCADE
           )
         ''');
@@ -636,6 +807,8 @@ class DataProvider extends ChangeNotifier {
           'imageUrl': imageUrl,
           'evidence': 'Multiple large transactions with minimal oversight were identified, with several transactions to companies with connections to political allies.',
           'corruptionScore': corruptionScore,
+          'status': ['Ongoing', 'Resolved', 'Convicted', 'Dismissed'][random.nextInt(4)],
+          'involvedEntities': ['Company ${random.nextInt(10) + 1}', 'Organization ${random.nextInt(5) + 1}', mp.name],
         };
         
         await _db!.insert('corruption_cases', corruptionCase);
@@ -679,19 +852,22 @@ class DataProvider extends ChangeNotifier {
     // Load corruption cases
     final casesResult = await _db!.query('corruption_cases');
     final cases = casesResult.map((map) {
-      final caseId = map['id'] as int;
       return CorruptionCase(
-        id: caseId,
+        id: map['id'] as int,
         mpId: map['mpId'] as int,
         title: map['title'] as String,
         description: map['description'] as String,
         amount: map['amount'] as double,
-        date: map['date'] as String,
+        date: DateTime.parse(map['date'] as String),
         imageUrl: map['imageUrl'] as String,
         evidence: map['evidence'] as String,
         corruptionScore: map['corruptionScore'] as double,
         comments: [],
         fundAllocations: [],
+        status: map['status'] as String,
+        involvedEntities: map['involvedEntities'] is List 
+            ? List<String>.from(map['involvedEntities'] as List)
+            : (map['involvedEntities'] as String).split(', '),
       );
     }).toList();
     
@@ -743,6 +919,8 @@ class DataProvider extends ChangeNotifier {
         corruptionScore: cases[i].corruptionScore,
         comments: comments,
         fundAllocations: allocations,
+        status: cases[i].status,
+        involvedEntities: cases[i].involvedEntities,
       );
     }
     
@@ -832,6 +1010,8 @@ class DataProvider extends ChangeNotifier {
           corruptionScore: case_.corruptionScore,
           comments: updatedComments,
           fundAllocations: case_.fundAllocations,
+          status: case_.status,
+          involvedEntities: case_.involvedEntities,
         );
         
         // Update daily case if this is the daily case
@@ -886,6 +1066,8 @@ class DataProvider extends ChangeNotifier {
           corruptionScore: case_.corruptionScore,
           comments: case_.comments,
           fundAllocations: updatedAllocations,
+          status: case_.status,
+          involvedEntities: case_.involvedEntities,
         );
         
         // Update daily case if this is the daily case
@@ -947,6 +1129,8 @@ class DataProvider extends ChangeNotifier {
             corruptionScore: case_.corruptionScore,
             comments: case_.comments,
             fundAllocations: updatedAllocations,
+            status: case_.status,
+            involvedEntities: case_.involvedEntities,
           );
           
           // Update daily case if this is the daily case
@@ -976,8 +1160,8 @@ class DataProvider extends ChangeNotifier {
     final allocations = getBudgetAllocationsBySector(sector);
     if (allocations.isEmpty) return 0;
     
-    // All allocations in the same sector have the same sectoralAllocation value
-    return allocations.first.sectoralAllocation;
+    // Sum up all allocations for the sector
+    return allocations.fold(0, (sum, allocation) => sum + allocation.sectoralAllocation);
   }
   
   List<String> getUniqueSectors() {
@@ -987,7 +1171,20 @@ class DataProvider extends ChangeNotifier {
   }
   
   List<String> getUniqueParties() {
-    final parties = _mps.map((mp) => mp.party).toSet().toList();
+    // Get parties from both MPs and public servants
+    final Set<String> partySet = {};
+    
+    // Add parties from MPs
+    for (final mp in _mps) {
+      partySet.add(mp.party);
+    }
+    
+    // Add parties from public servants
+    for (final servant in _publicServants) {
+      partySet.add(servant.party);
+    }
+    
+    final parties = partySet.toList();
     parties.sort();
     return parties;
   }
@@ -1051,5 +1248,284 @@ class DataProvider extends ChangeNotifier {
       return bRating.compareTo(aRating);
     });
     return rankedMPs;
+  }
+  
+  Future<void> loadData() async {
+    // ... existing code ...
+    
+    // Calculate corruption risk scores for budget allocations
+    _calculateCorruptionRiskScores();
+    
+    // ... existing code ...
+  }
+  
+  void _calculateCorruptionRiskScores() {
+    for (var i = 0; i < _budgetAllocations.length; i++) {
+      final allocation = _budgetAllocations[i];
+      
+      // Find related transactions for this company if not already set
+      if (allocation.relatedTransactions == null) {
+        final relatedTransactions = _transactions.where(
+          (transaction) => 
+            transaction.recipient == allocation.companyName || 
+            transaction.sender == allocation.companyName
+        ).toList();
+        
+        // Create a new allocation with the related transactions
+        _budgetAllocations[i] = BudgetAllocation(
+          companyName: allocation.companyName,
+          sector: allocation.sector,
+          sectoralAllocation: allocation.sectoralAllocation,
+          companyGoal: allocation.companyGoal,
+          deadline: allocation.deadline,
+          officialReference: allocation.officialReference,
+          companyRegistrationNumber: allocation.companyRegistrationNumber,
+          companyAddress: allocation.companyAddress,
+          companyWebsite: allocation.companyWebsite,
+          imageUrl: allocation.imageUrl,
+          shareholders: allocation.shareholders,
+          directors: allocation.directors,
+          officialDocumentUrl: allocation.officialDocumentUrl,
+          allocatedAmount: allocation.allocatedAmount,
+          relatedTransactions: relatedTransactions,
+          corruptionRiskScore: _corruptionAnalyzer.analyzeAllocationRisk(
+            allocation,
+            _mps,
+            _transactions,
+            _corruptionCases,
+          ),
+        );
+      }
+    }
+  }
+  
+  List<BudgetAllocation> getHighRiskAllocations() {
+    return _budgetAllocations
+        .where((allocation) => allocation.corruptionRiskScore != null && 
+                              allocation.corruptionRiskScore! >= 0.6)
+        .toList();
+  }
+  
+  List<app_models.Transaction> getSuspiciousTransactions() {
+    return _corruptionAnalyzer.findSuspiciousTransactions(_transactions);
+  }
+  
+  Map<String, List<String>> getMPCompanyConnections() {
+    return _corruptionAnalyzer.findMPCompanyConnections(_mps, _budgetAllocations);
+  }
+  
+  // Calculate total allocations for each sector
+  void _calculateSectorTotals() {
+    _sectorTotals = {};
+    final sectors = getUniqueSectors();
+    
+    for (final sector in sectors) {
+      final allocations = getBudgetAllocationsBySector(sector);
+      double sectorTotal = 0;
+      
+      for (final allocation in allocations) {
+        sectorTotal += allocation.sectoralAllocation;
+      }
+      
+      _sectorTotals[sector] = sectorTotal;
+    }
+    
+    debugPrint('Calculated sector totals: $_sectorTotals');
+  }
+  
+  // Generate mock data for previous year and sector metrics
+  void _generateMockComparisonData() {
+    final random = math.Random();
+    _previousYearSectorTotals = {};
+    _sectorMetrics = {};
+    
+    for (final sector in _sectorTotals.keys) {
+      // Previous year data (generally 80-95% of current year)
+      final currentValue = _sectorTotals[sector] ?? 0;
+      final reductionFactor = 0.8 + (random.nextDouble() * 0.15);
+      _previousYearSectorTotals[sector] = currentValue * reductionFactor;
+      
+      // Sector metrics (GDP contribution, employment, etc.)
+      _sectorMetrics[sector] = 0.01 + (random.nextDouble() * 0.15); // 1-16% contribution to GDP
+    }
+  }
+  
+  // Get sectors that might be overallocated based on metrics
+  List<String> getOverallocatedSectors() {
+    final corruptionAnalyzer = CorruptionAnalyzerService();
+    return corruptionAnalyzer.findOverallocatedSectors(
+      _sectorTotals,
+      _previousYearSectorTotals,
+      _sectorMetrics
+    );
+  }
+  
+  // Get companies operating in multiple sectors (potential risk indicator)
+  List<String> getMultiSectorCompanies() {
+    final corruptionAnalyzer = CorruptionAnalyzerService();
+    return corruptionAnalyzer.findMultiSectorCompanies(_budgetAllocations);
+  }
+
+  // Convert MP to PublicServant
+  PublicServant _convertMPToPublicServant(MP mp) {
+    return PublicServant.fromMP(mp, 
+      pendingContributions: _pendingContributions
+          .where((contribution) => contribution.publicServantId == mp.id)
+          .toList());
+  }
+
+  // Get public servant by ID
+  PublicServant? getPublicServantById(int id) {
+    try {
+      if (_publicServants.isNotEmpty) {
+        return _publicServants.firstWhere((ps) => ps.id == id);
+      } else {
+        // Convert from MP if public servants list is empty
+        final mp = _mps.firstWhere((mp) => mp.id == id);
+        return _convertMPToPublicServant(mp);
+      }
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // Get source URL for specific information
+  String getSourceUrl(String sourceType) {
+    return _officialSources[sourceType] ?? 'https://data.gov.lt/en';
+  }
+
+  // Load pending contributions from storage or create empty list
+  Future<void> _loadPendingContributions() async {
+    try {
+      // Try to load from assets
+      final contributionsString = await rootBundle.loadString('assets/data/pending_contributions.json');
+      final contributionsData = json.decode(contributionsString) as List;
+      _pendingContributions = contributionsData
+          .map((data) => UserContribution.fromJson(data))
+          .toList();
+    } catch (e) {
+      // Create empty list if no file exists
+      debugPrint('No pending contributions file found: $e');
+      _pendingContributions = [];
+    }
+  }
+
+  // Add a new asset declaration for a public servant
+  Future<void> addAssetDeclaration(AssetDeclaration assetDeclaration) async {
+    try {
+      // Find the public servant
+      final publicServantIndex = _publicServants.indexWhere(
+          (ps) => ps.id == assetDeclaration.publicServantId);
+      
+      if (publicServantIndex != -1) {
+        // Add the asset declaration to the public servant
+        _publicServants[publicServantIndex] = 
+            _publicServants[publicServantIndex].copyWithNewAssetDeclaration(assetDeclaration);
+        
+        notifyListeners();
+      } else {
+        throw Exception('Public servant not found');
+      }
+    } catch (e) {
+      _error = 'Error adding asset declaration: $e';
+      debugPrint(_error);
+      throw Exception(_error);
+    }
+  }
+
+  // Submit a user contribution for review
+  Future<void> submitUserContribution(UserContribution contribution) async {
+    try {
+      // Add the contribution to the pending list
+      _pendingContributions.add(contribution);
+      
+      // Update the public servant with the pending contribution
+      final publicServantIndex = _publicServants.indexWhere(
+          (ps) => ps.id == contribution.publicServantId);
+      
+      if (publicServantIndex != -1) {
+        _publicServants[publicServantIndex] = 
+            _publicServants[publicServantIndex].addPendingContribution(contribution);
+      }
+      
+      notifyListeners();
+    } catch (e) {
+      _error = 'Error submitting contribution: $e';
+      debugPrint(_error);
+      throw Exception(_error);
+    }
+  }
+
+  // Approve a user contribution
+  Future<void> approveUserContribution(int contributionId) async {
+    try {
+      // Find the contribution
+      final contribution = _pendingContributions.firstWhere(
+          (c) => c.id == contributionId);
+      
+      // Find the public servant
+      final publicServantIndex = _publicServants.indexWhere(
+          (ps) => ps.id == contribution.publicServantId);
+      
+      if (publicServantIndex != -1) {
+        // Approve the contribution
+        _publicServants[publicServantIndex] = 
+            _publicServants[publicServantIndex].approveContribution(contributionId);
+        
+        // Remove from the pending list
+        _pendingContributions.removeWhere((c) => c.id == contributionId);
+        
+        notifyListeners();
+      } else {
+        throw Exception('Public servant not found');
+      }
+    } catch (e) {
+      _error = 'Error approving contribution: $e';
+      debugPrint(_error);
+      throw Exception(_error);
+    }
+  }
+
+  // Reject a user contribution
+  Future<void> rejectUserContribution(int contributionId) async {
+    try {
+      // Find the contribution
+      final contribution = _pendingContributions.firstWhere(
+          (c) => c.id == contributionId);
+      
+      // Find the public servant
+      final publicServantIndex = _publicServants.indexWhere(
+          (ps) => ps.id == contribution.publicServantId);
+      
+      if (publicServantIndex != -1) {
+        // Reject the contribution
+        _publicServants[publicServantIndex] = 
+            _publicServants[publicServantIndex].rejectContribution(contributionId);
+        
+        // Remove from the pending list
+        _pendingContributions.removeWhere((c) => c.id == contributionId);
+        
+        notifyListeners();
+      } else {
+        throw Exception('Public servant not found');
+      }
+    } catch (e) {
+      _error = 'Error rejecting contribution: $e';
+      debugPrint(_error);
+      throw Exception(_error);
+    }
+  }
+
+  // Get asset declarations for a public servant
+  List<AssetDeclaration> getAssetDeclarationsForPublicServant(int publicServantId) {
+    final publicServant = getPublicServantById(publicServantId);
+    return publicServant?.assetDeclarations ?? [];
+  }
+
+  // Get pending contributions for a public servant
+  List<UserContribution> getPendingContributionsForPublicServant(int publicServantId) {
+    return _pendingContributions
+        .where((contribution) => contribution.publicServantId == publicServantId)
+        .toList();
   }
 } 

@@ -4,12 +4,14 @@ class CorruptionCase {
   final String title;
   final String description;
   final double amount;
-  final String date;
+  final DateTime date;
   final String imageUrl;
   final String evidence;
   final double corruptionScore;
   final List<Comment> comments;
   final List<FundAllocation> fundAllocations;
+  final String status;
+  final List<String> involvedEntities;
   
   CorruptionCase({
     required this.id,
@@ -23,6 +25,8 @@ class CorruptionCase {
     required this.corruptionScore,
     required this.comments,
     required this.fundAllocations,
+    required this.status,
+    required this.involvedEntities,
   });
 
   // Calculate net votes for sorting fund allocations
@@ -48,18 +52,24 @@ class CorruptionCase {
       mpId: map['mpId'] as int? ?? 1,
       title: map['title'] as String? ?? 'Untitled Case',
       description: map['description'] as String? ?? '',
-      amount: (map['amount'] is int) ? (map['amount'] as int).toDouble() : (map['amount'] as double? ?? 0.0),
-      date: map['date'] as String? ?? DateTime.now().toIso8601String(),
+      amount: (map['amount'] != null) ? (map['amount'] as num).toDouble() : 0.0,
+      date: map['date'] != null 
+          ? DateTime.parse(map['date'] as String) 
+          : DateTime.now(),
       imageUrl: map['imageUrl'] as String? ?? '',
       evidence: map['evidence'] as String? ?? '',
-      corruptionScore: map['corruptionScore'] as double? ?? 0.5,
-      comments: map['comments'] != null
-          ? List<Comment>.from(
-              (map['comments'] as List).map((x) => Comment.fromMap(x as Map<String, dynamic>)))
+      corruptionScore: (map['corruptionScore'] != null) 
+          ? (map['corruptionScore'] as num).toDouble() 
+          : 0.0,
+      comments: (map['comments'] != null)
+          ? List<Comment>.from((map['comments'] as List).map((x) => Comment.fromMap(x)))
           : [],
-      fundAllocations: map['fundAllocations'] != null
-          ? List<FundAllocation>.from(
-              (map['fundAllocations'] as List).map((x) => FundAllocation.fromMap(x as Map<String, dynamic>)))
+      fundAllocations: (map['fundAllocations'] != null)
+          ? List<FundAllocation>.from((map['fundAllocations'] as List).map((x) => FundAllocation.fromMap(x)))
+          : [],
+      status: map['status'] as String? ?? 'Ongoing',
+      involvedEntities: (map['involvedEntities'] != null)
+          ? List<String>.from(map['involvedEntities'] as List)
           : [],
     );
   }
@@ -71,12 +81,14 @@ class CorruptionCase {
       'title': title,
       'description': description,
       'amount': amount,
-      'date': date,
+      'date': date.toIso8601String(),
       'imageUrl': imageUrl,
       'evidence': evidence,
       'corruptionScore': corruptionScore,
       'comments': comments.map((x) => x.toMap()).toList(),
       'fundAllocations': fundAllocations.map((x) => x.toMap()).toList(),
+      'status': status,
+      'involvedEntities': involvedEntities,
     };
   }
 }

@@ -15,13 +15,17 @@ import 'dashboard_screen.dart';
 import 'mp_list_screen.dart';
 import 'settings_screen.dart';
 import 'budget_visualization_screen.dart';
+import 'lt_budget_screen.dart';
 import '../widgets/app_drawer.dart';
+import '../widgets/daily_tea_widget.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  static const routeName = '/home';
+  
+  const HomeScreen({Key? key}) : super(key: key);
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  _HomeScreenState createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
@@ -31,6 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
     const MPListScreen(),
     const CorruptionListScreen(),
     const BudgetVisualizationScreen(),
+    const LithuanianBudgetScreen(),
     const SettingsScreen(),
   ];
   
@@ -39,6 +44,7 @@ class _HomeScreenState extends State<HomeScreen> {
     'Members of Parliament',
     'Corruption Cases',
     'Budget Visualization',
+    'Lithuania Budget 2025',
     'Settings',
   ];
 
@@ -172,6 +178,10 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Budget',
           ),
           NavigationDestination(
+            icon: Icon(Icons.euro),
+            label: 'LT Budget',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.settings),
             label: 'Settings',
           ),
@@ -204,39 +214,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildDailyCorruptionCase(BuildContext context, DataProvider dataProvider) {
-    final theme = Theme.of(context);
-    final dailyCase = dataProvider.dailyCorruptionCase;
-    
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Case of the Day',
-          style: theme.textTheme.titleLarge,
-        ),
-        const SizedBox(height: 16.0),
-        if (dailyCase == null)
-          Center(
-            child: Text(
-              'No cases available.',
-              style: theme.textTheme.bodyLarge,
-            ),
-          )
-        else
-          CorruptionCard(
-            corruptionCase: dailyCase,
-            onTap: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (context) => CorruptionDetailScreen(
-                    corruptionCase: dailyCase,
-                  ),
-                ),
-              );
-            },
-          ),
-      ],
-    ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.1, end: 0);
+    return const DailyTeaWidget().animate().fadeIn(delay: 400.ms).slideY(begin: 0.1, end: 0);
   }
   
   Widget _buildInfoSection(BuildContext context) {

@@ -76,11 +76,18 @@ class AppDrawer extends StatelessWidget {
             icon: Icons.bar_chart,
           ),
           
+          _buildNavigationItem(
+            context,
+            index: 4,
+            title: 'Lithuania Budget 2025',
+            icon: Icons.euro,
+          ),
+          
           const Divider(),
           
           _buildNavigationItem(
             context,
-            index: 4,
+            index: 5,
             title: 'Settings',
             icon: Icons.settings,
           ),

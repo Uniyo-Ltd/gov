@@ -9,6 +9,8 @@ import '../screens/mp_detail_screen.dart';
 import 'package:intl/intl.dart';
 
 class MPListScreen extends StatefulWidget {
+  static const routeName = '/mps';
+  
   const MPListScreen({Key? key}) : super(key: key);
 
   @override
@@ -22,12 +24,20 @@ class _MPListScreenState extends State<MPListScreen> with TickerProviderStateMix
   bool _isCompactView = true;
   late TabController _tabController;
   int _currentPartyIndex = 0;
+  bool _showTutorial = true; // Flag to control tutorial visibility
 
   @override
   void initState() {
     super.initState();
     _tabController = TabController(length: 7, vsync: this);
     _tabController.addListener(_handleTabSelection);
+    
+    // Show tutorial with slight delay
+    Future.delayed(const Duration(milliseconds: 500), () {
+      if (_showTutorial && mounted) {
+        _showContributionTutorial(context);
+      }
+    });
   }
 
   @override
@@ -766,7 +776,7 @@ class _MPListScreenState extends State<MPListScreen> with TickerProviderStateMix
                                     child: Opacity(
                                       opacity: isHolographic ? 0.9 : 1.0,
                                       child: Image.asset(
-                                        mp.imageUrl,
+                                        mp.realImageUrl,
                                         fit: BoxFit.contain, // Show complete image
                                         errorBuilder: (context, error, stackTrace) {
                                           return Container(
@@ -1334,6 +1344,142 @@ class _MPListScreenState extends State<MPListScreen> with TickerProviderStateMix
     if (corruption <= 40) return Colors.amber;
     if (corruption <= 60) return Colors.orange;
     return Colors.red;
+  }
+
+  // Tutorial dialog explaining how users can contribute information
+  void _showContributionTutorial(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: Row(
+          children: [
+            Icon(Icons.info_outline, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: 10),
+            const Text('Help Improve Transparency'),
+          ],
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                '🇱🇹 Welcome to the Lithuania Tax Transparency Initiative!',
+                style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'You can help improve transparency by contributing missing information about MPs and public servants:',
+              ),
+              const SizedBox(height: 12),
+              _buildTutorialItem(
+                icon: Icons.person_search,
+                title: 'Find MPs with missing information',
+                description: 'Look for MPs with incomplete profiles or question marks',
+              ),
+              _buildTutorialItem(
+                icon: Icons.add_circle_outline,
+                title: 'Contribute verified information',
+                description: 'Click on any MP card to view details and add information',
+              ),
+              _buildTutorialItem(
+                icon: Icons.file_copy,
+                title: 'Reference official sources',
+                description: 'All contributions must include links to official documentation',
+              ),
+              _buildTutorialItem(
+                icon: Icons.fact_check,
+                title: 'Verification process',
+                description: 'All contributions are reviewed for accuracy before being published',
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: Colors.amber.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.amber.shade600),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(Icons.lightbulb, color: Colors.amber),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Every piece of information helps build a more transparent Lithuania!',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              setState(() {
+                _showTutorial = false;
+              });
+              Navigator.of(ctx).pop();
+            },
+            child: const Text("Don't show again"),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(ctx).pop();
+            },
+            child: const Text('Get Started'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTutorialItem({
+    required IconData icon,
+    required String title,
+    required String description,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(
+              icon,
+              color: Theme.of(context).colorScheme.primary,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  description,
+                  style: const TextStyle(fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

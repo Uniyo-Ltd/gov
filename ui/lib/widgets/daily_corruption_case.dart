@@ -158,7 +158,7 @@ class DailyCorruptionCase extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        DateFormat.yMMMMd().format(DateTime.parse(corruptionCase.date)),
+                        DateFormat.yMMMMd().format(corruptionCase.date),
                         style: TextStyle(
                           color: theme.colorScheme.secondary,
                           fontStyle: FontStyle.italic,

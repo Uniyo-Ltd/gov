@@ -62,14 +62,49 @@ class MPDetailScreen extends StatelessWidget {
             Center(
               child: Hero(
                 tag: 'mp-image-${mp.id}',
-                child: CircleAvatar(
-                  radius: 80,
-                  backgroundImage: mp.imageUrl.isNotEmpty && mp.imageUrl.startsWith('assets/')
-                      ? AssetImage(mp.imageUrl)
-                      : null,
-                  child: mp.imageUrl.isEmpty || !mp.imageUrl.startsWith('assets/')
-                      ? const Icon(Icons.person, size: 80)
-                      : null,
+                child: Stack(
+                  children: [
+                    CircleAvatar(
+                      radius: 80,
+                      backgroundImage: mp.imageUrl.isNotEmpty && mp.imageUrl.startsWith('assets/')
+                          ? AssetImage(mp.imageUrl)
+                          : null,
+                      child: mp.imageUrl.isEmpty || !mp.imageUrl.startsWith('assets/')
+                          ? const Icon(Icons.person, size: 80)
+                          : null,
+                    ),
+                    // Add a contribute button overlay if not verified
+                    if (!mp.isVerified)
+                      Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: Container(
+                          padding: const EdgeInsets.all(2),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.2),
+                                blurRadius: 4,
+                                offset: const Offset(0, 2),
+                              ),
+                            ],
+                          ),
+                          child: InkWell(
+                            onTap: () => _showContributeDialog(context, mp),
+                            child: CircleAvatar(
+                              radius: 20,
+                              backgroundColor: Theme.of(context).colorScheme.secondary,
+                              child: const Icon(
+                                Icons.add_circle_outline,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -142,6 +177,56 @@ class MPDetailScreen extends StatelessWidget {
                 ],
               ),
             ),
+            
+            // Add contribution section before performance card
+            const SizedBox(height: 40),
+            if (!mp.isVerified)
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.amber.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: Colors.amber.shade700,
+                    width: 1,
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.info_outline,
+                          color: Colors.amber.shade700,
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Help Complete This Profile',
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.amber.shade900,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'This MP profile has missing or unverified information. Do you have access to official documentation that could fill in the gaps?',
+                    ),
+                    const SizedBox(height: 16),
+                    ElevatedButton.icon(
+                      onPressed: () => _showContributeDialog(context, mp),
+                      icon: const Icon(Icons.add_circle_outline),
+                      label: const Text('Contribute Information'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Theme.of(context).colorScheme.secondary,
+                        foregroundColor: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             
             const SizedBox(height: 32),
             
@@ -253,5 +338,145 @@ class MPDetailScreen extends StatelessWidget {
       default:
         return theme.colorScheme.primary;
     }
+  }
+
+  // Helper method to show the contribute dialog
+  void _showContributeDialog(BuildContext context, MP mp) {
+    showDialog(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Contribute Information'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'Help improve the transparency profile for ${mp.name}',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'What information can you contribute? (All contributions must include references to official sources)',
+              ),
+              const SizedBox(height: 12),
+              _buildContributionField(
+                context,
+                icon: Icons.business,
+                title: 'Company Connections',
+                description: 'Companies owned or connected to this MP',
+                placeholder: 'e.g., Board member of Company X since 2018',
+              ),
+              _buildContributionField(
+                context,
+                icon: Icons.euro,
+                title: 'Financial Information',
+                description: 'Salary, investments, or declared assets',
+                placeholder: 'e.g., €75,000 annual salary as documented in...',
+              ),
+              _buildContributionField(
+                context,
+                icon: Icons.description,
+                title: 'Official Documentation Link',
+                description: 'Provide URL to official documentation',
+                placeholder: 'e.g., https://example.gov.lt/declarations/...',
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: Colors.blue.shade200),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(Icons.verified_user, color: Colors.blue),
+                    SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'All submissions are reviewed for accuracy before being published.',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              // In a real app, this would submit the contribution
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Thank you for your contribution!'),
+                  backgroundColor: Colors.green,
+                ),
+              );
+              Navigator.of(ctx).pop();
+            },
+            child: const Text('Submit'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContributionField(
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String description,
+    required String placeholder,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 18, color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 8),
+              Text(
+                title,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            description,
+            style: TextStyle(
+              fontSize: 12,
+              color: Colors.grey.shade700,
+            ),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            decoration: InputDecoration(
+              hintText: placeholder,
+              hintStyle: TextStyle(
+                fontSize: 12,
+                fontStyle: FontStyle.italic,
+                color: Colors.grey.shade500,
+              ),
+              border: const OutlineInputBorder(),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 12,
+                vertical: 8,
+              ),
+            ),
+            maxLines: title == 'Official Documentation Link' ? 1 : 2,
+          ),
+        ],
+      ),
+    );
   }
 } 

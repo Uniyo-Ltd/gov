@@ -10,21 +10,60 @@ import '../widgets/comment_section.dart';
 import '../widgets/fund_allocation_section.dart';
 
 class CorruptionDetailScreen extends StatelessWidget {
-  final CorruptionCase corruptionCase;
+  static const routeName = '/corruption-detail';
+  
+  final CorruptionCase? corruptionCase;
+  final int? caseId;
+  final String? relatedCompany;
   
   const CorruptionDetailScreen({
     super.key,
-    required this.corruptionCase,
+    this.corruptionCase,
+    this.caseId,
+    this.relatedCompany,
   });
 
   @override
   Widget build(BuildContext context) {
     final dataProvider = Provider.of<DataProvider>(context);
-    final mp = dataProvider.mps.firstWhere((mp) => mp.id == corruptionCase.mpId);
+    
+    // If we have a case ID but no corruption case, fetch it
+    final CorruptionCase? fetchedCase = caseId != null 
+        ? dataProvider.corruptionCases.firstWhere(
+            (c) => c.id == caseId,
+            orElse: () => dataProvider.corruptionCases.first,
+          )
+        : null;
+    
+    // If we have a related company but no corruption case, find related cases
+    final List<CorruptionCase> relatedCases = relatedCompany != null
+        ? dataProvider.corruptionCases.where(
+            (c) => c.involvedEntities.contains(relatedCompany)
+          ).toList()
+        : [];
+    
+    // Use the provided case, or the fetched one, or the first related one
+    final caseToDisplay = corruptionCase ?? fetchedCase ?? (relatedCases.isNotEmpty ? relatedCases.first : null);
+    
+    if (caseToDisplay == null) {
+      return Scaffold(
+        appBar: AppBar(
+          title: const Text('Corruption Case Not Found'),
+        ),
+        body: const Center(
+          child: Text('The requested corruption case could not be found.'),
+        ),
+      );
+    }
+    
+    final mp = dataProvider.mps.firstWhere(
+      (mp) => mp.id == caseToDisplay.mpId,
+      orElse: () => dataProvider.mps.first,
+    );
     
     return Scaffold(
       appBar: AppBar(
-        title: Text('Corruption Case', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Corruption Case', style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
         actions: [
           // Add a share button
@@ -44,7 +83,7 @@ class CorruptionDetailScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Case Hero Image
-            _buildCaseImage(context),
+            _buildCaseImage(context, caseToDisplay),
             
             // Title with case ID overlay
             Container(
@@ -55,7 +94,7 @@ class CorruptionDetailScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      corruptionCase.title, 
+                      caseToDisplay.title, 
                       style: const TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -69,7 +108,7 @@ class CorruptionDetailScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      'Case #${corruptionCase.id}',
+                      'Case #${caseToDisplay.id}',
                       style: TextStyle(
                         color: Theme.of(context).colorScheme.onPrimary,
                         fontSize: 12,
@@ -101,7 +140,7 @@ class CorruptionDetailScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                         ),
                         child: Text(
-                          '€${corruptionCase.amount.toStringAsFixed(0)}',
+                          '€${caseToDisplay.amount.toStringAsFixed(0)}',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -114,7 +153,7 @@ class CorruptionDetailScreen extends StatelessWidget {
                           const Icon(Icons.calendar_today, size: 16),
                           const SizedBox(width: 4),
                           Text(
-                            DateFormat.yMMMd().format(DateTime.parse(corruptionCase.date)),
+                            DateFormat.yMMMd().format(caseToDisplay.date),
                             style: TextStyle(fontWeight: FontWeight.bold),
                           ),
                         ],
@@ -183,7 +222,7 @@ class CorruptionDetailScreen extends StatelessWidget {
                     width: double.infinity,
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: _getCorruptionScoreColor(corruptionCase.corruptionScore).withOpacity(0.2),
+                      color: _getCorruptionScoreColor(caseToDisplay.corruptionScore).withOpacity(0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
@@ -201,9 +240,9 @@ class CorruptionDetailScreen extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              '${(corruptionCase.corruptionScore * 10).toStringAsFixed(0)}/10 - ${_getCorruptionLevelText(corruptionCase.corruptionScore)}',
+                              '${(caseToDisplay.corruptionScore * 10).toStringAsFixed(0)}/10 - ${_getCorruptionLevelText(caseToDisplay.corruptionScore)}',
                               style: TextStyle(
-                                color: _getCorruptionScoreColor(corruptionCase.corruptionScore),
+                                color: _getCorruptionScoreColor(caseToDisplay.corruptionScore),
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -217,7 +256,7 @@ class CorruptionDetailScreen extends StatelessWidget {
                   
                   // Description
                   Text(
-                    corruptionCase.description,
+                    caseToDisplay.description,
                     style: const TextStyle(
                       fontSize: 16,
                     ),
@@ -226,7 +265,7 @@ class CorruptionDetailScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   
                   // Evidence
-                  if (corruptionCase.evidence.isNotEmpty)
+                  if (caseToDisplay.evidence.isNotEmpty)
                     Card(
                       color: Theme.of(context).colorScheme.surface,
                       child: Padding(
@@ -251,7 +290,7 @@ class CorruptionDetailScreen extends StatelessWidget {
                               ],
                             ),
                             const SizedBox(height: 8),
-                            Text(corruptionCase.evidence),
+                            Text(caseToDisplay.evidence),
                           ],
                         ),
                       ),
@@ -280,7 +319,7 @@ class CorruptionDetailScreen extends StatelessWidget {
             SizedBox(
               height: 500,
               child: CorruptionVisualization(
-                transactions: dataProvider.getTransactionsForMP(corruptionCase.mpId),
+                transactions: dataProvider.getTransactionsForMP(caseToDisplay.mpId),
                 mp: mp,
               ),
             ).animate().fadeIn(delay: 600.ms),
@@ -291,7 +330,7 @@ class CorruptionDetailScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: CommentSection(
-                corruptionCase: corruptionCase,
+                corruptionCase: caseToDisplay,
               ),
             ).animate().fadeIn(delay: 700.ms),
             
@@ -301,7 +340,7 @@ class CorruptionDetailScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: FundAllocationSection(
-                corruptionCase: corruptionCase,
+                corruptionCase: caseToDisplay,
               ),
             ).animate().fadeIn(delay: 800.ms),
             
@@ -341,16 +380,16 @@ class CorruptionDetailScreen extends StatelessWidget {
   }
 
   // Helper method for case image
-  Widget _buildCaseImage(BuildContext context) {
+  Widget _buildCaseImage(BuildContext context, CorruptionCase caseToDisplay) {
     final theme = Theme.of(context);
     
     // Check if we have a valid asset path
-    if (corruptionCase.imageUrl.isNotEmpty && corruptionCase.imageUrl.startsWith('assets/')) {
+    if (caseToDisplay.imageUrl.isNotEmpty && caseToDisplay.imageUrl.startsWith('assets/')) {
       return SizedBox(
         height: 200,
         width: double.infinity,
         child: Image.asset(
-          corruptionCase.imageUrl,
+          caseToDisplay.imageUrl,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) {
             return _buildPlaceholderImage(context);

@@ -7,7 +7,13 @@ import 'package:flutter/foundation.dart';
 import 'providers/data_provider.dart';
 import 'providers/settings_provider.dart';
 import 'screens/home_screen.dart';
+import 'screens/mp_list_screen.dart';
+import 'screens/corruption_case_list_screen.dart';
 import 'screens/budget_allocation_screen.dart';
+import 'screens/lt_budget_screen.dart';
+import 'screens/public_servant_list_screen.dart';
+import 'screens/public_servant_detail_screen.dart';
+import 'screens/company_search_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,24 +54,19 @@ void main() async {
         builder: (context, settingsProvider, child) {
           return MaterialApp(
             title: 'Lithuania Tax Transparency',
-            theme: ThemeData(
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: Colors.blue,
-                brightness: Brightness.light,
-              ),
-              useMaterial3: true,
-            ),
-            darkTheme: ThemeData(
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: Colors.blue,
-                brightness: Brightness.dark,
-              ),
-              useMaterial3: true,
-            ),
+            theme: settingsProvider.lightTheme,
+            darkTheme: settingsProvider.darkTheme,
             themeMode: settingsProvider.themeMode,
             home: const HomeScreen(),
             routes: {
+              HomeScreen.routeName: (ctx) => const HomeScreen(),
+              MPListScreen.routeName: (ctx) => const MPListScreen(),
+              CorruptionCaseListScreen.routeName: (ctx) => const CorruptionCaseListScreen(),
               BudgetAllocationScreen.routeName: (ctx) => const BudgetAllocationScreen(),
+              LithuanianBudgetScreen.routeName: (ctx) => const LithuanianBudgetScreen(),
+              PublicServantListScreen.routeName: (ctx) => const PublicServantListScreen(),
+              PublicServantDetailScreen.routeName: (ctx) => const PublicServantDetailScreen(),
+              CompanySearchScreen.routeName: (ctx) => const CompanySearchScreen(),
             },
           );
         },

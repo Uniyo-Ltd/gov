@@ -103,7 +103,7 @@ class CorruptionCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    DateFormat.yMMMMd().format(DateTime.parse(corruptionCase.date)),
+                    DateFormat.yMMMMd().format(corruptionCase.date),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
