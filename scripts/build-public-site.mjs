@@ -31,8 +31,6 @@ try {
   await writeFile(join(dataDir,'scored-cases.json'),JSON.stringify(scored));
   for (const dir of ['commons-portraits','mp-directory']) await cp(join(root,'public',dir),join(out,dir),{recursive:true});
   await writeFile(join(out,'index.html'),html);
-  execFileSync(join(root,'node_modules/.bin/next'),['build',join(root,'rate-app')],{cwd:root,stdio:'inherit'});
-  await cp(join(root,'rate-app/out'),join(out,'rate-study'),{recursive:true});
   console.log(`Built public site in ${out}`);
 } finally {
   await rm(compiled,{recursive:true,force:true});

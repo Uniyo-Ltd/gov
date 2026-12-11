@@ -16,9 +16,6 @@
 # next.js
 /.next/
 /out/
-/rate-app/.next/
-/rate-app/out/
-/rate-app/public/atmosphere-worker.js
 /tools/advent/**/target/
 
 # production
