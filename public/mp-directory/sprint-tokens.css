@@ -1,0 +1,137 @@
+:root {
+  --studio-obsidian: #08080a;
+  --studio-alabaster: #f5f4f0;
+  --studio-surface: rgba(255,255,255,.035);
+  --studio-surface-top: rgb(255 255 255 / 12%);
+  --studio-blur: 24px;
+  --studio-ink: #111114;
+  --studio-paper: #f5f4f0;
+  --studio-type: clamp(1rem, .94rem + .28vw, 1.125rem);
+  --studio-focus: #005fcc;
+}
+
+/* Shared defaults stay neutral; opt-in selectors preserve each story's palette. */
+#find-mp,
+.results-board,
+.rs-page,
+.rs-workspace {
+  font-size: var(--studio-type);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+#find-mp {
+  color: #102a3a;
+  background: linear-gradient(135deg, #f1fbff, #e3f3f8);
+}
+#find-mp h2 { color: #102d42; }
+#find-mp > small { color: #07566a; }
+#find-mp mp-directory { color: #102a3a; }
+#find-mp mp-directory .roster-info,
+#find-mp mp-directory [role="status"] { color: #294453; }
+#find-mp mp-directory label { color: #203b4b; }
+#find-mp mp-directory input {
+  color: #102a3a;
+  background: #fff;
+}
+#find-mp mp-directory button {
+  color: #fff;
+  background: #07516a;
+  touch-action: manipulation;
+}
+#find-mp mp-directory button[data-unwrap],
+#find-mp mp-directory button[data-browse] { background: #123e58; }
+#find-mp mp-directory a { color: #00566d; }
+#find-mp :focus-visible,
+#find-mp mp-directory :focus-visible,
+.results-board :focus-visible,
+.rs-page :focus-visible,
+.rs-workspace :focus-visible {
+  outline: 3px solid var(--studio-focus);
+  outline-offset: 3px;
+}
+#find-mp mp-directory form button,
+.results-board button,
+.rs-page button,
+.rs-workspace button { min-height: 44px; touch-action: manipulation; }
+
+/* Directory cards intentionally retain their portrait, party, and story colors. */
+#find-mp article.mp-match { font-variant-numeric: tabular-nums lining-nums; }
+
+.results-board {
+  --rb-ink: #172b35;
+  --rb-muted: #52656b;
+}
+.results-board,
+.results-board .results-card { color: #172b35; }
+.results-board .results-kicker { color: #624817; }
+.results-board .results-heading h2,
+.results-board .results-person h3,
+.results-board .results-total,
+.results-board .results-case h4 { color: #18343e; }
+.results-board .results-deck,
+.results-board .results-after,
+.results-board .results-details,
+.results-board .results-role,
+.results-board .results-notes,
+.results-board .results-proof { color: #34484d; }
+.results-board .results-facts dt,
+.results-board .results-evidence time,
+.results-board .results-total small { color: #46595c; }
+.results-board .results-details summary,
+.results-board .results-evidence a,
+.results-board .results-proof a { color: #174b59; }
+.results-board .results-unwrap {
+  color: #263e42;
+  background: #f5edda;
+  touch-action: manipulation;
+}
+.results-board .results-unwrap:focus-visible { outline-color: #244f58; }
+
+.rs-page,
+.rs-workspace {
+  --rs-ink: var(--studio-obsidian);
+  --rs-paper: var(--studio-alabaster);
+  --rs-muted: #c7c5bf;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.rs-page :where(.rs-nav, .rs-scenario, .rs-ledger, .rs-card) {
+  background-color: var(--studio-surface);
+  box-shadow: inset 0 1px var(--studio-surface-top);
+}
+.rs-page :where(.rs-scenario, .rs-ledger, .rs-card) {
+  -webkit-backdrop-filter: blur(var(--studio-blur));
+  backdrop-filter: blur(var(--studio-blur));
+}
+.rs-page :where(.rs-mask, [data-reveal]) { scroll-margin-top: 5rem; }
+.rs-page :where(.rs-nav, .rs-workspace) { color: var(--studio-paper); }
+.rs-page :where(.rs-nav-link, .rs-skip, button, input, select, summary) { touch-action: manipulation; }
+
+@media (max-width: 520px) {
+  #find-mp mp-directory form button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #find-mp *, .results-board *, .rs-page *, .rs-workspace * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media print {
+  .results-board { color: #172b35; background: #fffaf0; }
+  .rs-page, .rs-workspace { color: #111114; background: #fff; }
+}
+
+/* The factual record is paper, not another foil effect. Keep the ornament around it. */
+body:has(#civic-advent),body:has(.rs-page){background:var(--studio-obsidian);font-variant-numeric:tabular-nums}
+body .rs-page{--ink:var(--studio-obsidian);--paper:var(--studio-alabaster);background:var(--ink)}
+body .rs-page .rs-builder,body #civic-advent dialog .impact-feature{background:var(--studio-alabaster);color:var(--studio-ink)}
+body #civic-advent dialog .impact-feature{padding:clamp(1rem,3.5vw,1.65rem);border-radius:12px;text-align:left}
+body #civic-advent dialog .impact-feature .impact-headline{color:#171719;font:700 clamp(1.35rem,3.2vw,2.15rem)/1.12 Georgia,serif}
+body #civic-advent dialog .impact-feature .impact-change{color:#28282b}
+body #civic-advent dialog .impact-feature .impact-limit{color:#3c342e;background:#e9e4d9;border-color:#84542c}
+body #civic-advent dialog .impact-evidence summary{min-height:44px}
+body #civic-advent,body #civic-advent dialog{font-variant-numeric:tabular-nums}
+.rs-page .rs-view-toggle button > span{pointer-events:none}
+.rs-page .rs-workspace .rs-tip{position:relative;min-height:0;width:20px;height:20px;border-radius:50%}
+.rs-page .rs-workspace .rs-tip::before{content:"";position:absolute;inset:-12px}

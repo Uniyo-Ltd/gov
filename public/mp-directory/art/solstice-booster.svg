@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Solstice booster: the frostwing</title>
+  <desc id="desc">A sealed evergreen and cranberry foil trading-card pack, embossed with a crystalline winter bird breaking through a gilded star.</desc>
+  <defs>
+    <linearGradient id="foil" x1=".08" y1=".05" x2=".9" y2=".94"><stop stop-color="#f4faff"/><stop offset=".18" stop-color="#a5bacd"/><stop offset=".37" stop-color="#f8e9c4"/><stop offset=".58" stop-color="#c3dce8"/><stop offset=".78" stop-color="#f6f1df"/><stop offset="1" stop-color="#839daf"/></linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#155947"/><stop offset=".48" stop-color="#073c36"/><stop offset="1" stop-color="#092c32"/></linearGradient>
+    <linearGradient id="berry" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9e3449"/><stop offset="1" stop-color="#531e36"/></linearGradient>
+    <linearGradient id="wing" x1=".18" y1=".1" x2=".84" y2=".94"><stop stop-color="#fff"/><stop offset=".35" stop-color="#d8f7ff"/><stop offset=".68" stop-color="#8bc7df"/><stop offset="1" stop-color="#6486b5"/></linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6c5de"/><stop offset=".35" stop-color="#a8f0e8"/><stop offset=".68" stop-color="#f6df9d"/><stop offset="1" stop-color="#b8afff"/></linearGradient>
+    <pattern id="knurl" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v8M5 0v8" stroke="#fff" stroke-opacity=".34" stroke-width="1"/></pattern>
+    <clipPath id="body"><path d="m70 37 279-15 22 20-17 406-22 18-282-3-18-19 17-389z"/></clipPath>
+    <filter id="shadow" filterUnits="userSpaceOnUse" x="20" y="4" width="390" height="496" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <path d="m77 49 278-16 8 413-280 14z" fill="#041b1c" opacity=".24" filter="url(#shadow)"/>
+  <path d="m70 37 279-15 22 20-17 406-22 18-282-3-18-19 17-389z" fill="url(#foil)" stroke="#fff7df" stroke-width="2"/>
+  <path d="m70 37 279-15 22 20-5 38-302 17-42-17z" fill="url(#foil)" stroke="#fff" stroke-opacity=".8"/>
+  <path d="m70 37 279-15 22 20-5 38-302 17-42-17z" fill="url(#knurl)"/>
+  <path d="m58 438 304 1-2 9-22 18-282-3-18-19z" fill="url(#foil)" stroke="#fff" stroke-opacity=".8"/>
+  <path d="m58 438 304 1-2 9-22 18-282-3-18-19z" fill="url(#knurl)"/>
+  <g clip-path="url(#body)">
+    <path d="m55 96 307-17-16 370-302-6z" fill="url(#green)"/>
+    <path d="m54 98 69-4-17 348-62-2z" fill="url(#berry)" opacity=".93"/>
+    <path d="m332 86 33-2-16 365-32-1z" fill="url(#berry)" opacity=".86"/>
+    <path d="M56 106 354 90M52 430l301 7" stroke="#f4d99e" stroke-width="2" opacity=".84"/>
+    <path d="m46 122 16 16m-17 62 16 16m-19 78 15 15m-18 72 15 15m300-282 15 15m-18 79 15 15m-19 86 15 15m-18 78 15 15" stroke="#f7e7bc" stroke-width="1.5" opacity=".72"/>
+    <!-- Filigree winter boughs and berries -->
+    <g stroke="#e9c878" stroke-width="1.8" stroke-linecap="round"><path d="M83 152q18 11 31 29m-9-15-15-1m22 12 2-13m-16 30-16-2m185 138q25-22 42-49m-26 30 1-15m9 4 14 1m-10-13 4-13m-27 51-14 2"/><path d="m91 154 7-8m9 21 9-8m177 148 10 7m5-16 10 4"/></g>
+    <g fill="#bd5360" stroke="#f3cf91" stroke-width="1"><circle cx="93" cy="151" r="3"/><circle cx="106" cy="164" r="2.6"/><circle cx="301" cy="321" r="3"/><circle cx="310" cy="311" r="2.5"/></g>
+    <!-- Six-point gilded star frame -->
+    <path d="m207 111 17 31 38-13-13 38 31 18-31 17 13 39-38-14-17 32-17-32-38 14 13-39-31-17 31-18-13-38 38 13z" fill="#a77131" opacity=".55" transform="translate(2 4)"/>
+    <path d="m207 105 17 31 38-13-13 38 31 18-31 17 13 39-38-14-17 32-17-32-38 14 13-39-31-17 31-18-13-38 38 13z" fill="#f6dda0" stroke="#fff0c8" stroke-width="2"/>
+    <path d="m207 116 14 26 32-11-11 32 26 16-26 14 11 33-32-12-14 27-14-27-32 12 11-33-26-14 26-16-11-32 32 11z" fill="url(#green)" stroke="#a87231" stroke-width="2"/>
+    <!-- Original crystalline snowbird in a three-quarter burst -->
+    <path d="M199 204c-24-12-39-34-44-60 19 7 37 18 50 34-4-22 0-42 14-62 12 19 16 40 10 61 15-16 33-27 54-31-9 25-26 43-51 55l-8 38-25 13-27-11 20-37z" fill="url(#wing)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="m206 181-35-24 17 40-27-7 32 26-11 20 24-10 12 13 8-34 26-23-27 7 22-30-31 17 3-35-15 28-17-32z" fill="#9ec9df" fill-opacity=".5" stroke="#eafaff" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="m217 177 14-15 15 7-12 9 9 7-19 1-11 23-14-2 11-20-19-6 13-4-11-12z" fill="#f7ffff" stroke="#7da8c1" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="m231 171 13-2-10 7z" fill="#d5a64f"/><circle cx="226" cy="174" r="1.5" fill="#183943"/>
+    <path d="m205 204-9 29 18-9 11 13 4-32m-31-24-19-10m38 4 1-28" stroke="#fff" stroke-width="1.5" opacity=".9"/>
+    <!-- Loose iridescent foil ribbons -->
+    <path d="M91 280c29-34 41-37 64-31 20 5 23 23 10 35-9 9-23 8-28-1-4-7 2-15 9-15 5 0 7 5 4 8m128-19c27 23 37 48 19 63-12 10-28 6-32-4-3-8 5-14 11-11" stroke="url(#ribbon)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M117 112q4 8 12 10m-9-1q-3 7-9 9m196-2q4 8 12 10m-9-1q-3 7-9 9" stroke="#fff0bd" stroke-width="1.5"/>
+    <g fill="#fff1be"><circle cx="125" cy="119" r="2"/><circle cx="313" cy="129" r="2"/><circle cx="106" cy="367" r="1.5"/><circle cx="316" cy="391" r="1.5"/></g>
+    <path d="m73 103 5 1m-8 318 6 1m273-334 5-1m-14 338 5-1" stroke="#fff" stroke-width="2" opacity=".8"/>
+    <g transform="rotate(-2 197 347)" text-anchor="middle" fill="#fff2c4">
+      <text x="198" y="318" font-family="sans-serif" font-size="8" font-weight="700" letter-spacing="3">WESTMINSTER  /  WINTER SERIES</text>
+      <text x="198" y="354" font-family="Georgia,serif" font-size="36" font-weight="bold" letter-spacing="-1.6">Frostwing</text>
+      <path d="M115 365h59m44 0h59m-85 0 5-5 5 5-5 5z" stroke="#e5c37a" stroke-width="1"/>
+      <text x="198" y="389" font-family="sans-serif" font-size="9" font-weight="700" letter-spacing="2">SOLSTICE FOIL COLLECTION</text>
+    </g>
+  </g>
+  <path d="m70 37 279-15 22 20-17 406-22 18-282-3-18-19 17-389z" stroke="#fff7dc" stroke-width="1.5"/>
+  <path d="m83 52 262-14m-277 398 268 5" stroke="#fff" stroke-opacity=".55" stroke-width="1"/>
+  <!-- Tiny collector seal and edition marks -->
+  <circle cx="321" cy="408" r="12" fill="#123f38" stroke="#e6c27d" stroke-width="1.5"/><path d="m321 399 3 6 7-2-2 7 6 3-6 3 2 7-7-2-3 6-3-6-7 2 2-7-6-3 6-3-2-7 7 2z" fill="#eed08c" transform="translate(0 -1) scale(.65) translate(172 221)"/>
+  <path d="M310 427h23m-23 4h15" stroke="#f1dba8" stroke-width="1.2" opacity=".85"/>
+</svg>

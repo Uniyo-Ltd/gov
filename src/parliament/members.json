@@ -1,0 +1,206 @@
+[
+  {
+    "id": 172,
+    "name": "Ms Diane Abbott",
+    "seat": "Hackney North and Stoke Newington",
+    "party": "Labour",
+    "credit": "House of Commons",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 15080,
+      "votes": 24355,
+      "runnerUp": 9275,
+      "share": 0.5946190092531556,
+      "turnout": 40959,
+      "electorate": 77812
+    }
+  },
+  {
+    "id": 5131,
+    "name": "Jack Abbott",
+    "seat": "Ipswich",
+    "party": "Labour (Co-op)",
+    "credit": "House of Commons/Roger Harris",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 7403,
+      "votes": 19099,
+      "runnerUp": 11696,
+      "share": 0.4333688820312677,
+      "turnout": 44071,
+      "electorate": 75396
+    }
+  },
+  {
+    "id": 4212,
+    "name": "Debbie Abrahams",
+    "seat": "Oldham East and Saddleworth",
+    "party": "Labour",
+    "credit": "House of Commons/Roger Harris",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 6357,
+      "votes": 14091,
+      "runnerUp": 7734,
+      "share": 0.3517034818420067,
+      "turnout": 40065,
+      "electorate": 73460
+    }
+  },
+  {
+    "id": 5120,
+    "name": "Shockat Adam",
+    "seat": "Leicester South",
+    "party": "Independent",
+    "credit": "House of Commons",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 979,
+      "votes": 14739,
+      "runnerUp": 13760,
+      "share": 0.3522958147094677,
+      "turnout": 41837,
+      "electorate": 70867
+    }
+  },
+  {
+    "id": 5213,
+    "name": "Dr Zubir Ahmed",
+    "seat": "Glasgow South West",
+    "party": "Labour",
+    "credit": "House of Commons/Laurie Noble",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 3285,
+      "votes": 15552,
+      "runnerUp": 12267,
+      "share": 0.4360088592335081,
+      "turnout": 35669,
+      "electorate": 68871
+    }
+  },
+  {
+    "id": 5112,
+    "name": "Luke Akehurst",
+    "seat": "North Durham",
+    "party": "Labour",
+    "credit": "House of Commons/Laurie Noble",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 5873,
+      "votes": 16562,
+      "runnerUp": 10689,
+      "share": 0.3984602429929027,
+      "turnout": 41565,
+      "electorate": 73226
+    }
+  },
+  {
+    "id": 5097,
+    "name": "Mr Bayo Alaba",
+    "seat": "Southend East and Rochford",
+    "party": "Independent",
+    "credit": "House of Commons/Laurie Noble",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 4027,
+      "votes": 15395,
+      "runnerUp": 11368,
+      "share": 0.3882136372806133,
+      "turnout": 39656,
+      "electorate": 70217
+    }
+  },
+  {
+    "id": 5172,
+    "name": "Dan Aldridge",
+    "seat": "Weston-super-Mare",
+    "party": "Labour",
+    "credit": "House of Commons/Laurie Noble",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 4409,
+      "votes": 16310,
+      "runnerUp": 11901,
+      "share": 0.384760556735079,
+      "turnout": 42390,
+      "electorate": 71396
+    }
+  },
+  {
+    "id": 4038,
+    "name": "Heidi Alexander",
+    "seat": "Swindon South",
+    "party": "Labour",
+    "credit": "House of Commons/Laurie Noble",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 9606,
+      "votes": 21676,
+      "runnerUp": 12070,
+      "share": 0.4839040942983435,
+      "turnout": 44794,
+      "electorate": 72575
+    }
+  },
+  {
+    "id": 5356,
+    "name": "Jim Allister",
+    "seat": "North Antrim",
+    "party": "Traditional Unionist Voice",
+    "credit": "House of Commons/Roger Harris",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 450,
+      "votes": 11642,
+      "runnerUp": 11192,
+      "share": 0.282675731455627,
+      "turnout": 41185,
+      "electorate": 74697
+    }
+  },
+  {
+    "id": 5250,
+    "name": "Gideon Amos",
+    "seat": "Taunton and Wellington",
+    "party": "Liberal Democrat",
+    "credit": "House of Commons",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 11939,
+      "votes": 24331,
+      "runnerUp": 12392,
+      "share": 0.483775400644212,
+      "turnout": 50294,
+      "electorate": 78680
+    }
+  },
+  {
+    "id": 4743,
+    "name": "Lee Anderson",
+    "seat": "Ashfield",
+    "party": "Reform UK",
+    "credit": "House of Commons/Roger Harris",
+    "election": {
+      "date": "2024-07-04",
+      "title": "2024 General Election",
+      "majority": 5508,
+      "votes": 17062,
+      "runnerUp": 11554,
+      "share": 0.4278120455343263,
+      "turnout": 39882,
+      "electorate": 68929
+    }
+  }
+]

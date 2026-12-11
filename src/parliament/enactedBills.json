@@ -1,0 +1,103 @@
+{
+  "scope": "Non-government public bills that received Royal Assent in session 2024–26 (the latest complete session in the current Parliament); current sitting Commons MPs documented as bill sponsors; 2024-07-04 through 2026-12-11.",
+  "asOf": "2026-12-11",
+  "method": "UK Parliament Bills API, session ID 39; requested bill types 2, 5, 7, 8 (Private Members' Bills) with Session and BillType filters; retained entries whose API bill record isAct=true and whose current stage is Royal Assent, using the Royal Assent stage sitting date (not lastUpdate). Sponsor membership and seat/name are matched to src/parliament/members.json; only sponsor records for the Commons are included. Distinct bills are counted once per MP.",
+  "rows": [
+    {
+      "id": 5046,
+      "name": "Andrew Ranger",
+      "seat": "Wrexham",
+      "acts": [
+        {
+          "title": "Licensing Hours Extensions Act 2026",
+          "url": "https://bills.parliament.uk/bills/3783",
+          "date": "2026-02-12"
+        }
+      ]
+    },
+    {
+      "id": 5241,
+      "name": "Aphra Brandreth",
+      "seat": "Chester South and Eddisbury",
+      "acts": [
+        {
+          "title": "Dogs (Protection of Livestock) (Amendment) Act",
+          "url": "https://bills.parliament.uk/bills/3821",
+          "date": "2025-12-18"
+        }
+      ]
+    },
+    {
+      "id": 5304,
+      "name": "Dr Danny Chambers",
+      "seat": "Winchester",
+      "acts": [
+        {
+          "title": "Animal Welfare (Import of Dogs, Cats and Ferrets) Act",
+          "url": "https://bills.parliament.uk/bills/3790",
+          "date": "2025-12-02"
+        }
+      ]
+    },
+    {
+      "id": 5212,
+      "name": "Dr Scott Arthur",
+      "seat": "Edinburgh South West",
+      "acts": [
+        {
+          "title": "Rare Cancers Act 2026",
+          "url": "https://bills.parliament.uk/bills/3779",
+          "date": "2026-03-05"
+        }
+      ]
+    },
+    {
+      "id": 5029,
+      "name": "Emma Foody",
+      "seat": "Cramlington and Killingworth",
+      "acts": [
+        {
+          "title": "Secure 16 to 19 Academies Act 2026",
+          "url": "https://bills.parliament.uk/bills/3810",
+          "date": "2026-02-12"
+        }
+      ]
+    },
+    {
+      "id": 5170,
+      "name": "John Grady",
+      "seat": "Glasgow East",
+      "acts": [
+        {
+          "title": "Space Industry (Indemnities) Act 2025",
+          "url": "https://bills.parliament.uk/bills/3787",
+          "date": "2025-12-18"
+        }
+      ]
+    },
+    {
+      "id": 5107,
+      "name": "Linsey Farnsworth",
+      "seat": "Amber Valley",
+      "acts": [
+        {
+          "title": "Unauthorised Entry to Football Matches Act 2026",
+          "url": "https://bills.parliament.uk/bills/3786",
+          "date": "2026-01-22"
+        }
+      ]
+    },
+    {
+      "id": 5188,
+      "name": "Tracy Gilbert",
+      "seat": "Edinburgh North and Leith",
+      "acts": [
+        {
+          "title": "Absent Voting (Elections in Scotland and Wales) Act 2025",
+          "url": "https://bills.parliament.uk/bills/3785",
+          "date": "2025-10-27"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "source": "https://www.theipsa.org.uk/api/download?type=totalSpend&year=24_25",
+  "period": "2024-25",
+  "allSpendPence": 20882261314,
+  "allRowCount": 1007,
+  "sampleSpendPence": 265879279,
+  "members": [
+    {
+      "id": 172,
+      "totalPence": 27031239,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3655000,
+          "spendPence": 906208,
+          "remainingPence": 2748792
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 26855000,
+          "spendPence": 26125031,
+          "remainingPence": 729969
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 0,
+          "spendPence": 0,
+          "remainingPence": 0
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 5131,
+      "totalPence": 18122131,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 2005611,
+          "remainingPence": 1036964
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 15625576,
+          "remainingPence": 2928232
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 2166658,
+          "spendPence": 0,
+          "remainingPence": 2166658
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 490944,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 4212,
+      "totalPence": 29016859,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3302000,
+          "spendPence": 1420208,
+          "remainingPence": 1881792
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 25082000,
+          "spendPence": 24388446,
+          "remainingPence": 693554
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 2929000,
+          "spendPence": 2321931,
+          "remainingPence": 607069
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 886274,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 5120,
+      "totalPence": 23121194,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 2404426,
+          "remainingPence": 638149
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 17717989,
+          "remainingPence": 835819
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 3649069,
+          "spendPence": 2342785,
+          "remainingPence": 1306284
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 655994,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 5213,
+      "totalPence": 24391108,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 2782758,
+          "remainingPence": 259817
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 17395501,
+          "remainingPence": 1158307
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 3154932,
+          "spendPence": 1929470,
+          "remainingPence": 1225462
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 2283379,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 5112,
+      "totalPence": 20275008,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 2339602,
+          "remainingPence": 702973
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 15229771,
+          "remainingPence": 3324037
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 1969151,
+          "spendPence": 1580527,
+          "remainingPence": 388624
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 1125108,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 5097,
+      "totalPence": 17864420,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 1760911,
+          "remainingPence": 1281664
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 14906745,
+          "remainingPence": 3647063
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 1475014,
+          "spendPence": 1081365,
+          "remainingPence": 393649
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 115399,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 5172,
+      "totalPence": 17825027,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 2579554,
+          "remainingPence": 463021
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 11599230,
+          "remainingPence": 6954578
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 3154932,
+          "spendPence": 2278560,
+          "remainingPence": 876372
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 1367683,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 4038,
+      "totalPence": 17882958,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 2137650,
+          "remainingPence": 904925
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 14836552,
+          "remainingPence": 3717256
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 2166658,
+          "spendPence": 0,
+          "remainingPence": 2166658
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 908756,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 5356,
+      "totalPence": 20911628,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 2998553,
+          "remainingPence": 44022
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 12804229,
+          "remainingPence": 5749579
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 2166658,
+          "spendPence": 1899306,
+          "remainingPence": 267352
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 3209540,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 5250,
+      "totalPence": 23030269,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3042575,
+          "spendPence": 2860203,
+          "remainingPence": 182372
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 18553808,
+          "spendPence": 16875332,
+          "remainingPence": 1678476
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 2166658,
+          "spendPence": 1647555,
+          "remainingPence": 519103
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 1647179,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    },
+    {
+      "id": 4743,
+      "totalPence": 26407438,
+      "categories": [
+        {
+          "name": "Office",
+          "budgetPence": 3302000,
+          "spendPence": 2069044,
+          "remainingPence": 1232956
+        },
+        {
+          "name": "Staffing",
+          "budgetPence": 25082000,
+          "spendPence": 21035547,
+          "remainingPence": 4046453
+        },
+        {
+          "name": "Winding-up",
+          "budgetPence": null,
+          "spendPence": null,
+          "remainingPence": null
+        },
+        {
+          "name": "Accommodation",
+          "budgetPence": 2929000,
+          "spendPence": 2323284,
+          "remainingPence": 605716
+        },
+        {
+          "name": "Travel and subsistence",
+          "budgetPence": null,
+          "spendPence": 979563,
+          "remainingPence": null
+        },
+        {
+          "name": "Other costs",
+          "budgetPence": null,
+          "spendPence": 0,
+          "remainingPence": null
+        }
+      ]
+    }
+  ]
+}

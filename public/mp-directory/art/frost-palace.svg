@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" fill="none">
+  <defs>
+    <linearGradient id="night" x2="0" y2="1"><stop stop-color="#171947"/><stop offset="1" stop-color="#07152a"/></linearGradient>
+    <linearGradient id="dusk" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#52266c" stop-opacity=".8"/><stop offset="1" stop-color="#1b315a" stop-opacity="0"/></linearGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#126178"/><stop offset="1" stop-color="#101b3f"/></linearGradient>
+    <pattern id="windows" width="28" height="34" patternUnits="userSpaceOnUse"><rect x="9" y="8" width="10" height="17" rx="5" fill="#d3ff54"/><path d="M14 9v14" stroke="#fff" stroke-opacity=".45"/></pattern>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1200v560H0z"/>
+  <path fill="url(#dusk)" d="M0 0h1200v420H0z"/>
+  <circle cx="1010" cy="94" r="53" fill="#ff5cbd" fill-opacity=".13"/><circle cx="1010" cy="94" r="36" fill="#d3ff54"/>
+  <path d="M992 75c18 5 27 22 26 39 17-11 23-29 13-46-12-18-31-22-48-13 4 5 7 12 9 20Z" fill="#f4f3ff"/>
+  <g fill="#fff" opacity=".76"><circle cx="102" cy="82" r="2"/><circle cx="195" cy="164" r="1.5"/><circle cx="318" cy="70" r="1.5"/><circle cx="435" cy="126" r="2"/><circle cx="552" cy="55" r="1.4"/><circle cx="702" cy="141" r="1.6"/><circle cx="828" cy="53" r="1.3"/><circle cx="1146" cy="166" r="2"/><circle cx="622" cy="87" r="1.3"/><circle cx="286" cy="213" r="1.3"/></g>
+  <g fill="#ff5cbd" opacity=".9"><path d="M177 92v14h-14v4h14v14h4v-14h14v-4h-14V92z"/><path d="M780 92v10h-10v3h10v10h3v-10h10v-3h-10V92z"/></g>
+  <!-- Far paper hills and their bright cut edges -->
+  <path d="m0 320 104-76 89 41 112-107 94 88 103-105 113 94 94-62 119 87 113-109 121 106 138-90v205H0z" fill="#18365c"/>
+  <path d="m0 320 104-76 89 41 112-107 94 88 103-105 113 94 94-62 119 87 113-109 121 106 138-90" stroke="#70e8e4" stroke-opacity=".52" stroke-width="3"/>
+  <path d="m58 306 33-80 34 80H58Zm119 8 42-102 43 102h-85Zm255-16 35-88 37 88h-72Zm441 12 39-94 39 94h-78Zm170-4 45-110 44 110h-89Z" fill="#102746"/>
+  <!-- A stepped, layered Parliament silhouette -->
+  <path d="M510 366v-76h54v-43h53v43h54v-94h38v-27h35v27h38v94h48v-62h44v-39h38v39h44v62h46v-120h37v-29h39v29h37v120h53v-84h46v-37h35v37h45v84h48v119H510z" fill="#102442" stroke="#74d9dd" stroke-opacity=".47" stroke-width="3"/>
+  <path d="M708 366V243h31v-37h37v37h31v123M899 366V252h36v-33h36v33h34v114M1057 366V246h35v-35h36v35h35v120" fill="#303368" stroke="#f1dfff" stroke-opacity=".43" stroke-width="2"/>
+  <path d="M723 208v-29h8v-26h8v-23h8v-22h8v22h8v23h8v26h8v29M1073 211v-25h8v-23h8v-23h8v-18h8v18h8v23h8v23h8v25" fill="#ff5cbd" stroke="#ffd9f4" stroke-width="2"/>
+  <path d="M510 366v-76h54v-43h53v43h54v-94h38v-27h35v27h38v94h48v-62h44v-39h38v39h44v62h46v-120h37v-29h39v29h37v120h53v-84h46v-37h35v37h45v84h48v119H510z" fill="url(#windows)" opacity=".68"/>
+  <path d="M501 367h699v17H501z" fill="#d3ff54"/><path d="M536 391h649" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+  <path d="M0 401c147-26 264 6 406-12 166-21 260 17 413-3 142-19 248 10 381-4v178H0z" fill="url(#river)"/>
+  <path d="M0 444c184-18 292 12 444-4s274 11 423-6 218 13 333-3v129H0z" fill="#0b1a3a" fill-opacity=".76"/>
+  <g stroke-linecap="round"><path d="M88 432h76m20 16h45m349-24h66m226 11h51m118-18h91M270 486h94m327-4h71m129-21h44m-719 46h61m471-4h83" stroke="#8eeaf1" stroke-opacity=".42" stroke-width="3"/><path d="M627 430h58m-41 22h88m-69 22h100m-71 24h68" stroke="#d3ff54" stroke-opacity=".84" stroke-width="3"/></g>
+  <!-- Foreground firs, built from crisp folded-paper triangles -->
+  <g fill="#091630"><path d="m38 426 45-125 45 125H38Zm15-49 30-82 30 82H53Zm939 9 48-132 49 132h-97Zm17-52 31-83 31 83h-62Zm103 99 42-114 42 114h-84Z"/></g>
+  <g stroke="#a9f3ed" stroke-width="3" stroke-linecap="round"><path d="m59 376 24-68 25 68m907 10 30-84 31 84m75 39 25-67 25 67"/></g>
+  <!-- Tiny paper boat carrying an absurdly oversized question mark -->
+  <path d="m311 468 58 2-13 17h-34z" fill="#ff5cbd"/><path d="m340 467 1-21 13 18" fill="#d3ff54"/><path d="M363 445c0-7 10-8 10-1 0 4-7 7-7 12m-1 7v1" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+</svg>

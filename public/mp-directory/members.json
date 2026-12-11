@@ -1,0 +1,5207 @@
+{
+  "date": "2026-12-11",
+  "source": "https://members-api.parliament.uk/api/Members/Search?House=1&IsCurrentMember=true",
+  "portraitCreditSource": "https://www.parliament.uk/site-information/copyright-parliament/use-of-parliamentary-photographic-images/official-portraits-copyright-information/",
+  "members": [
+    {
+      "id": 172,
+      "name": "Ms Diane Abbott",
+      "seat": "Hackney North and Stoke Newington",
+      "seatId": 4074,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5131,
+      "name": "Jack Abbott",
+      "seat": "Ipswich",
+      "seatId": 4117,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5484,
+      "name": "Sagal Abdi-Wali",
+      "seat": "Holborn and St Pancras",
+      "seatId": 4105,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4212,
+      "name": "Debbie Abrahams",
+      "seat": "Oldham East and Saddleworth",
+      "seatId": 4230,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5120,
+      "name": "Shockat Adam",
+      "seat": "Leicester South",
+      "seatId": 4142,
+      "party": "Independent",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5213,
+      "name": "Dr Zubir Ahmed",
+      "seat": "Glasgow South West",
+      "seatId": 4477,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5112,
+      "name": "Luke Akehurst",
+      "seat": "North Durham",
+      "seatId": 4204,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5097,
+      "name": "Mr Bayo Alaba",
+      "seat": "Southend East and Rochford",
+      "seatId": 4316,
+      "party": "Independent",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5172,
+      "name": "Dan Aldridge",
+      "seat": "Weston-super-Mare",
+      "seatId": 4396,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 632,
+      "name": "Mr Douglas Alexander",
+      "seat": "Lothian East",
+      "seatId": 4485,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4038,
+      "name": "Heidi Alexander",
+      "seat": "Swindon South",
+      "seatId": 4352,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5312,
+      "name": "Sadik Al-Hassan",
+      "seat": "North Somerset",
+      "seatId": 4214,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4138,
+      "name": "Rushanara Ali",
+      "seat": "Bethnal Green and Stepney",
+      "seatId": 3901,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4747,
+      "name": "Tahir Ali",
+      "seat": "Birmingham Hall Green and Moseley",
+      "seatId": 3909,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4573,
+      "name": "Dr Rosena Allin-Khan",
+      "seat": "Tooting",
+      "seatId": 4365,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5356,
+      "name": "Jim Allister",
+      "seat": "North Antrim",
+      "seatId": 4432,
+      "party": "Traditional Unionist Voice",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5250,
+      "name": "Gideon Amos",
+      "seat": "Taunton and Wellington",
+      "seatId": 4355,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5193,
+      "name": "Callum Anderson",
+      "seat": "Buckingham and Bletchley",
+      "seatId": 3956,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4788,
+      "name": "Fleur Anderson",
+      "seat": "Putney",
+      "seatId": 4249,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4743,
+      "name": "Lee Anderson",
+      "seat": "Ashfield",
+      "seatId": 3883,
+      "party": "Reform UK",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4742,
+      "name": "Stuart Anderson",
+      "seat": "South Shropshire",
+      "seatId": 4308,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4032,
+      "name": "Stuart Andrew",
+      "seat": "Daventry",
+      "seatId": 4007,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4623,
+      "name": "Tonia Antoniazzi",
+      "seat": "Gower",
+      "seatId": 4512,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5164,
+      "name": "Steff Aquarone",
+      "seat": "North Norfolk",
+      "seatId": 4211,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 4362,
+      "name": "Edward Argar",
+      "seat": "Melton and Syston",
+      "seatId": 4172,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5212,
+      "name": "Dr Scott Arthur",
+      "seat": "Edinburgh South West",
+      "seatId": 4470,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5156,
+      "name": "Jess Asato",
+      "seat": "Lowestoft",
+      "seatId": 4159,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5211,
+      "name": "James Asser",
+      "seat": "West Ham and Beckton",
+      "seatId": 4391,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5227,
+      "name": "Jas Athwal",
+      "seat": "Ilford South",
+      "seatId": 4116,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4399,
+      "name": "Victoria Atkins",
+      "seat": "Louth and Horncastle",
+      "seatId": 4158,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5143,
+      "name": "Catherine Atkinson",
+      "seat": "Derby North",
+      "seatId": 4008,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5028,
+      "name": "Lewis Atkinson",
+      "seat": "Sunderland Central",
+      "seatId": 4346,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5086,
+      "name": "Josh Babarinde",
+      "seat": "Eastbourne",
+      "seatId": 4034,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 4798,
+      "name": "Gareth Bacon",
+      "seat": "Orpington",
+      "seatId": 4232,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4597,
+      "name": "Mrs Kemi Badenoch",
+      "seat": "North West Essex",
+      "seatId": 4217,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 5054,
+      "name": "Mr Calvin Bailey",
+      "seat": "Leyton and Wanstead",
+      "seatId": 4149,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5337,
+      "name": "Olivia Bailey",
+      "seat": "Reading West and Mid Berkshire",
+      "seatId": 4254,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5092,
+      "name": "David Baines",
+      "seat": "St Helens North",
+      "seatId": 4324,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5173,
+      "name": "Alex Baker",
+      "seat": "Aldershot",
+      "seatId": 3878,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5253,
+      "name": "Richard Baker",
+      "seat": "Glenrothes and Mid Fife",
+      "seatId": 4479,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4107,
+      "name": "Dame Harriett Baldwin",
+      "seat": "West Worcestershire",
+      "seatId": 4394,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5238,
+      "name": "Alex Ballinger",
+      "seat": "Halesowen",
+      "seatId": 4076,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5048,
+      "name": "Antonia Bance",
+      "seat": "Tipton and Wednesbury",
+      "seatId": 4362,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4095,
+      "name": "Steve Barclay",
+      "seat": "North East Cambridgeshire",
+      "seatId": 4205,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 4828,
+      "name": "Paula Barker",
+      "seat": "Liverpool Wavertree",
+      "seatId": 4155,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5315,
+      "name": "Lee Barron",
+      "seat": "Corby and East Northamptonshire",
+      "seatId": 3994,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5175,
+      "name": "Mr Alex Barros-Curtis",
+      "seat": "Cardiff West",
+      "seatId": 4507,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5063,
+      "name": "Johanna Baxter",
+      "seat": "Paisley and Renfrewshire South",
+      "seatId": 4491,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5339,
+      "name": "Danny Beales",
+      "seat": "Uxbridge and South Ruislip",
+      "seatId": 4373,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5232,
+      "name": "Lorraine Beavers",
+      "seat": "Blackpool North and Fleetwood",
+      "seatId": 3919,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5330,
+      "name": "Mr Peter Bedford",
+      "seat": "Mid Leicestershire",
+      "seatId": 4179,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4697,
+      "name": "Órfhlaith Begley",
+      "seat": "West Tyrone",
+      "seatId": 4438,
+      "party": "Sinn Féin",
+      "credit": null
+    },
+    {
+      "id": 4790,
+      "name": "Apsana Begum",
+      "seat": "Poplar and Limehouse",
+      "seatId": 4245,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5069,
+      "name": "Torsten Bell",
+      "seat": "Swansea West",
+      "seatId": 4523,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 413,
+      "name": "Hilary Benn",
+      "seat": "Leeds South",
+      "seatId": 4138,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5283,
+      "name": "Alison Bennett",
+      "seat": "Mid Sussex",
+      "seatId": 4181,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5314,
+      "name": "Siân Berry",
+      "seat": "Brighton Pavilion",
+      "seatId": 3945,
+      "party": "Green Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 394,
+      "name": "Mr Clive Betts",
+      "seat": "Sheffield South East",
+      "seatId": 4285,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4818,
+      "name": "Saqib Bhatti",
+      "seat": "Meriden and Solihull East",
+      "seatId": 4173,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 5123,
+      "name": "Ms Polly Billington",
+      "seat": "East Thanet",
+      "seatId": 4031,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5449,
+      "name": "Lara Bird",
+      "seat": "Arbroath and Broughty Ferry",
+      "seatId": 4455,
+      "party": "Scottish National Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5323,
+      "name": "Matt Bishop",
+      "seat": "Forest of Dean",
+      "seatId": 4055,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4005,
+      "name": "Bob Blackman",
+      "seat": "Harrow East",
+      "seatId": 4085,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 4357,
+      "name": "Kirsty Blackman",
+      "seat": "Aberdeen North",
+      "seatId": 4449,
+      "party": "Scottish National Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4864,
+      "name": "Olivia Blake",
+      "seat": "Sheffield Hallam",
+      "seatId": 4283,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5257,
+      "name": "Rachel Blake",
+      "seat": "Cities of London and Westminster",
+      "seatId": 3987,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5109,
+      "name": "Chris Bloore",
+      "seat": "Redditch",
+      "seatId": 4256,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5084,
+      "name": "Mrs Elsie Blundell",
+      "seat": "Heywood and Middleton North",
+      "seatId": 4101,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5051,
+      "name": "Kevin Bonavia",
+      "seat": "Stevenage",
+      "seatId": 4331,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5355,
+      "name": "Sarah Bool",
+      "seat": "South Northamptonshire",
+      "seatId": 4305,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5236,
+      "name": "Jade Botterill",
+      "seat": "Ossett and Denby Dale",
+      "seatId": 4233,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4601,
+      "name": "Andrew Bowie",
+      "seat": "West Aberdeenshire and Kincardine",
+      "seatId": 4448,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5152,
+      "name": "Sureena Brackenridge",
+      "seat": "Wolverhampton North East",
+      "seatId": 4409,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4110,
+      "name": "Dame Karen Bradley",
+      "seat": "Staffordshire Moorlands",
+      "seatId": 4329,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5241,
+      "name": "Aphra Brandreth",
+      "seat": "Chester South and Eddisbury",
+      "seatId": 3979,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5045,
+      "name": "Mr Jonathan Brash",
+      "seat": "Hartlepool",
+      "seatId": 4087,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4475,
+      "name": "Suella Braverman",
+      "seat": "Fareham and Waterlooville",
+      "seatId": 4048,
+      "party": "Reform UK",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5263,
+      "name": "Alex Brewer",
+      "seat": "North East Hampshire",
+      "seatId": 4207,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5128,
+      "name": "Phil Brickell",
+      "seat": "Bolton West",
+      "seatId": 3927,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5335,
+      "name": "Jess Brown-Fuller",
+      "seat": "Chichester",
+      "seatId": 3981,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 1446,
+      "name": "Chris Bryant",
+      "seat": "Rhondda and Ogmore",
+      "seatId": 4522,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5171,
+      "name": "Julia Buckley",
+      "seat": "Shrewsbury",
+      "seatId": 4288,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4613,
+      "name": "Alex Burghart",
+      "seat": "Brentwood and Ongar",
+      "seatId": 3940,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 4493,
+      "name": "Richard Burgon",
+      "seat": "Leeds East",
+      "seatId": 4135,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5137,
+      "name": "Maureen Burke",
+      "seat": "Glasgow North East",
+      "seatId": 4475,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 1427,
+      "name": "Andy Burnham",
+      "seat": "Makerfield",
+      "seatId": 4165,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5106,
+      "name": "David Burton-Sampson",
+      "seat": "Southend West and Leigh",
+      "seatId": 4317,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1489,
+      "name": "Dawn Butler",
+      "seat": "Brent East",
+      "seatId": 3937,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4831,
+      "name": "Ian Byrne",
+      "seat": "Liverpool West Derby",
+      "seatId": 4156,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1171,
+      "name": "Liam Byrne",
+      "seat": "Birmingham Hodge Hill and Solihull North",
+      "seatId": 3910,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4389,
+      "name": "Ruth Cadbury",
+      "seat": "Brentford and Isleworth",
+      "seatId": 3939,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5180,
+      "name": "Nesil Caliskan",
+      "seat": "Barking",
+      "seatId": 3888,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 529,
+      "name": "Sir Alan Campbell",
+      "seat": "Tynemouth",
+      "seatId": 4372,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1409,
+      "name": "Mr Gregory Campbell",
+      "seat": "East Londonderry",
+      "seatId": 4426,
+      "party": "Democratic Unionist Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5145,
+      "name": "Irene Campbell",
+      "seat": "North Ayrshire and Arran",
+      "seatId": 4446,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5058,
+      "name": "Juliet Campbell",
+      "seat": "Broxtowe",
+      "seatId": 3955,
+      "party": "Labour",
+      "credit": "House of Commons/ Kate Noble"
+    },
+    {
+      "id": 5124,
+      "name": "Markus Campbell-Savours",
+      "seat": "Penrith and Solway",
+      "seatId": 4239,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5182,
+      "name": "Charlotte Cane",
+      "seat": "Ely and East Cambridgeshire",
+      "seatId": 4039,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4651,
+      "name": "Dan Carden",
+      "seat": "Liverpool Walton",
+      "seatId": 4154,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5308,
+      "name": "Sam Carling",
+      "seat": "North West Cambridgeshire",
+      "seatId": 4216,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 1442,
+      "name": "Mr Alistair Carmichael",
+      "seat": "Orkney and Shetland",
+      "seatId": 4447,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5235,
+      "name": "Al Carns",
+      "seat": "Birmingham Selly Oak",
+      "seatId": 3914,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4519,
+      "name": "James Cartlidge",
+      "seat": "South Suffolk",
+      "seatId": 4309,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5284,
+      "name": "David Chadwick",
+      "seat": "Brecon, Radnor and Cwm Tawe",
+      "seatId": 4500,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4765,
+      "name": "Wendy Chamberlain",
+      "seat": "North East Fife",
+      "seatId": 4489,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5304,
+      "name": "Dr Danny Chambers",
+      "seat": "Winchester",
+      "seatId": 4402,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4267,
+      "name": "Sarah Champion",
+      "seat": "Rotherham",
+      "seatId": 4267,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4610,
+      "name": "Bambos Charalambous",
+      "seat": "Southgate and Wood Green",
+      "seatId": 4318,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5199,
+      "name": "Mr Luke Charters",
+      "seat": "York Outer",
+      "seatId": 4420,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 242,
+      "name": "Sir Christopher Chope",
+      "seat": "Christchurch",
+      "seatId": 3986,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5249,
+      "name": "Dr Ellie Chowns",
+      "seat": "North Herefordshire",
+      "seatId": 4210,
+      "party": "Green Party",
+      "credit": null
+    },
+    {
+      "id": 4822,
+      "name": "Feryal Clark",
+      "seat": "Enfield North",
+      "seatId": 4040,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4366,
+      "name": "Sir James Cleverly",
+      "seat": "Braintree",
+      "seatId": 3936,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 249,
+      "name": "Sir Geoffrey Clifton-Brown",
+      "seat": "North Cotswolds",
+      "seatId": 4201,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5050,
+      "name": "Lewis Cocking",
+      "seat": "Broxbourne",
+      "seatId": 3954,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5198,
+      "name": "Chris Coghlan",
+      "seat": "Dorking and Horley",
+      "seatId": 4016,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5344,
+      "name": "Ben Coleman",
+      "seat": "Chelsea and Fulham",
+      "seatId": 3975,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5077,
+      "name": "Jacob Collier",
+      "seat": "Burton and Uttoxeter",
+      "seatId": 3958,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5225,
+      "name": "Lizzi Collinge",
+      "seat": "Morecambe and Lunesdale",
+      "seatId": 4187,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5087,
+      "name": "Tom Collins",
+      "seat": "Worcester",
+      "seatId": 4412,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5201,
+      "name": "Victoria Collins",
+      "seat": "Harpenden and Berkhamsted",
+      "seatId": 4083,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5132,
+      "name": "Liam Conlon",
+      "seat": "Beckenham and Penge",
+      "seatId": 3898,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5088,
+      "name": "Sarah Coombes",
+      "seat": "West Bromwich",
+      "seatId": 4389,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5195,
+      "name": "Andrew Cooper",
+      "seat": "Mid Cheshire",
+      "seatId": 4176,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5307,
+      "name": "Dr Beccy Cooper",
+      "seat": "Worthing West",
+      "seatId": 4414,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4769,
+      "name": "Daisy Cooper",
+      "seat": "St Albans",
+      "seatId": 4322,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5358,
+      "name": "John Cooper",
+      "seat": "Dumfries and Galloway",
+      "seatId": 4462,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 420,
+      "name": "Yvette Cooper",
+      "seat": "Pontefract, Castleford and Knottingley",
+      "seatId": 4243,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 185,
+      "name": "Jeremy Corbyn",
+      "seat": "Islington North",
+      "seatId": 4120,
+      "party": "Your Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4439,
+      "name": "Alberto Costa",
+      "seat": "South Leicestershire",
+      "seatId": 4303,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5075,
+      "name": "Deirdre Costigan",
+      "seat": "Ealing Southall",
+      "seatId": 4024,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4806,
+      "name": "Claire Coutinho",
+      "seat": "East Surrey",
+      "seatId": 4030,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1508,
+      "name": "Sir Geoffrey Cox",
+      "seat": "Torridge and Tavistock",
+      "seatId": 4367,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5042,
+      "name": "Pam Cox",
+      "seat": "Colchester",
+      "seatId": 3991,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4368,
+      "name": "Neil Coyle",
+      "seat": "Bermondsey and Old Southwark",
+      "seatId": 3900,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5056,
+      "name": "Jen Craft",
+      "seat": "Thurrock",
+      "seatId": 4361,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 1579,
+      "name": "Mary Creagh",
+      "seat": "Coventry East",
+      "seatId": 3995,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4088,
+      "name": "Ms Stella Creasy",
+      "seat": "Walthamstow",
+      "seatId": 4378,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5246,
+      "name": "Torcuil Crichton",
+      "seat": "Na h-Eileanan an Iar",
+      "seatId": 4443,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5311,
+      "name": "Harriet Cross",
+      "seat": "Gordon and Buchan",
+      "seatId": 4480,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5261,
+      "name": "Pat Cullen",
+      "seat": "Fermanagh and South Tyrone",
+      "seatId": 4427,
+      "party": "Sinn Féin",
+      "credit": null
+    },
+    {
+      "id": 4391,
+      "name": "Judith Cummins",
+      "seat": "Bradford South",
+      "seatId": 3934,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5118,
+      "name": "Chris Curtis",
+      "seat": "Milton Keynes North",
+      "seatId": 4185,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4698,
+      "name": "Janet Daby",
+      "seat": "Lewisham East",
+      "seatId": 4146,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4056,
+      "name": "Sir Nicholas Dakin",
+      "seat": "Scunthorpe",
+      "seatId": 4277,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4981,
+      "name": "Ashley Dalton",
+      "seat": "West Lancashire",
+      "seatId": 4392,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5191,
+      "name": "Adam Dance",
+      "seat": "Yeovil",
+      "seatId": 4418,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5066,
+      "name": "Steve Darling",
+      "seat": "Torbay",
+      "seatId": 4366,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5139,
+      "name": "Emily Darlington",
+      "seat": "Milton Keynes Central",
+      "seatId": 4184,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 188,
+      "name": "Ed Davey",
+      "seat": "Kingston and Surbiton",
+      "seatId": 4127,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5177,
+      "name": "Ann Davies",
+      "seat": "Caerfyrddin",
+      "seatId": 4502,
+      "party": "Plaid Cymru",
+      "credit": null
+    },
+    {
+      "id": 4850,
+      "name": "Gareth Davies",
+      "seat": "Grantham and Bourne",
+      "seatId": 4068,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5256,
+      "name": "Jonathan Davies",
+      "seat": "Mid Derbyshire",
+      "seatId": 4177,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4513,
+      "name": "Mims Davies",
+      "seat": "East Grinstead and Uckfield",
+      "seatId": 4027,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5317,
+      "name": "Paul Davies",
+      "seat": "Colne Valley",
+      "seatId": 3992,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5041,
+      "name": "Shaun Davies",
+      "seat": "Telford",
+      "seatId": 4356,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4849,
+      "name": "Alex Davies-Jones",
+      "seat": "Pontypridd",
+      "seatId": 4521,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 373,
+      "name": "David Davis",
+      "seat": "Goole and Pocklington",
+      "seatId": 4065,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4676,
+      "name": "Marsha De Cordova",
+      "seat": "Battersea",
+      "seatId": 3896,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5083,
+      "name": "Bobby Dean",
+      "seat": "Carshalton and Wallington",
+      "seatId": 3968,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5187,
+      "name": "Josh Dean",
+      "seat": "Hertford and Stortford",
+      "seatId": 4098,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5224,
+      "name": "Kate Dearden",
+      "seat": "Halifax",
+      "seatId": 4077,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5102,
+      "name": "Carla Denyer",
+      "seat": "Bristol Central",
+      "seatId": 3946,
+      "party": "Green Party",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5169,
+      "name": "Charlie Dewhirst",
+      "seat": "Bridlington and The Wolds",
+      "seatId": 3942,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 4638,
+      "name": "Mr Tanmanjeet Singh Dhesi",
+      "seat": "Slough",
+      "seatId": 4292,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5223,
+      "name": "Jim Dickson",
+      "seat": "Dartford",
+      "seatId": 4006,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5310,
+      "name": "Mr Lee Dillon",
+      "seat": "Newbury",
+      "seatId": 4191,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4008,
+      "name": "Dame Caroline Dinenage",
+      "seat": "Gosport",
+      "seatId": 4067,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5281,
+      "name": "Anna Dixon",
+      "seat": "Shipley",
+      "seatId": 4287,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4976,
+      "name": "Samantha Dixon",
+      "seat": "Chester North and Neston",
+      "seatId": 3978,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4657,
+      "name": "Anneliese Dodds",
+      "seat": "Oxford East",
+      "seatId": 4234,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5192,
+      "name": "Helena Dollimore",
+      "seat": "Hastings and Rye",
+      "seatId": 4089,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4736,
+      "name": "Dave Doogan",
+      "seat": "Angus and Perthshire Glens",
+      "seatId": 4454,
+      "party": "Scottish National Party",
+      "credit": null
+    },
+    {
+      "id": 4264,
+      "name": "Stephen Doughty",
+      "seat": "Cardiff South and Penarth",
+      "seatId": 4506,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4397,
+      "name": "Peter Dowd",
+      "seat": "Bootle",
+      "seatId": 3928,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4441,
+      "name": "Sir Oliver Dowden",
+      "seat": "Hertsmere",
+      "seatId": 4099,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5275,
+      "name": "Graeme Downie",
+      "seat": "Dunfermline and Dollar",
+      "seatId": 4465,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4616,
+      "name": "Rosie Duffield",
+      "seat": "Canterbury",
+      "seatId": 3966,
+      "party": "Independent",
+      "credit": null
+    },
+    {
+      "id": 152,
+      "name": "Sir Iain Duncan Smith",
+      "seat": "Chingford and Woodford Green",
+      "seatId": 3982,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5359,
+      "name": "Neil Duncan-Jordan",
+      "seat": "Poole",
+      "seatId": 4244,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4995,
+      "name": "Sarah Dyke",
+      "seat": "Glastonbury and Somerton",
+      "seatId": 4062,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 491,
+      "name": "Dame Angela Eagle",
+      "seat": "Wallasey",
+      "seatId": 4376,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 483,
+      "name": "Maria Eagle",
+      "seat": "Liverpool Garston",
+      "seatId": 4152,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5262,
+      "name": "Alex Easton",
+      "seat": "North Down",
+      "seatId": 4433,
+      "party": "Independent",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4846,
+      "name": "Colum Eastwood",
+      "seat": "Foyle",
+      "seatId": 4428,
+      "party": "Social Democratic & Labour Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5125,
+      "name": "Sorcha Eastwood",
+      "seat": "Lagan Valley",
+      "seatId": 4429,
+      "party": "Alliance",
+      "credit": null
+    },
+    {
+      "id": 5293,
+      "name": "Cat Eccles",
+      "seat": "Stourbridge",
+      "seatId": 4339,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5298,
+      "name": "Lauren Edwards",
+      "seat": "Rochester and Strood",
+      "seatId": 4262,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5001,
+      "name": "Sarah Edwards",
+      "seat": "Tamworth",
+      "seatId": 4353,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 165,
+      "name": "Clive Efford",
+      "seat": "Eltham and Chislehurst",
+      "seatId": 4038,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5010,
+      "name": "Damien Egan",
+      "seat": "Bristol North East",
+      "seatId": 3948,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5228,
+      "name": "Maya Ellis",
+      "seat": "Ribble Valley",
+      "seatId": 4258,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4572,
+      "name": "Chris Elmore",
+      "seat": "Bridgend",
+      "seatId": 4501,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5095,
+      "name": "Kirith Entwistle",
+      "seat": "Bolton North East",
+      "seatId": 3925,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4870,
+      "name": "Florence Eshalomi",
+      "seat": "Vauxhall and Camberwell Green",
+      "seatId": 4374,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4061,
+      "name": "Bill Esterson",
+      "seat": "Sefton Central",
+      "seatId": 4278,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4040,
+      "name": "Chris Evans",
+      "seat": "Caerphilly",
+      "seatId": 4503,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 4781,
+      "name": "Dr Luke Evans",
+      "seat": "Hinckley and Bosworth",
+      "seatId": 4103,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5099,
+      "name": "Miatta Fahnbulleh",
+      "seat": "Peckham",
+      "seatId": 4236,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5148,
+      "name": "Mr Hamish Falconer",
+      "seat": "Lincoln",
+      "seatId": 4151,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5091,
+      "name": "Nigel Farage",
+      "seat": "Clacton",
+      "seatId": 3989,
+      "party": "Reform UK",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5107,
+      "name": "Linsey Farnsworth",
+      "seat": "Amber Valley",
+      "seatId": 3881,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1591,
+      "name": "Tim Farron",
+      "seat": "Westmorland and Lonsdale",
+      "seatId": 4395,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5295,
+      "name": "Josh Fenton-Glynn",
+      "seat": "Calder Valley",
+      "seatId": 3962,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5031,
+      "name": "Mark Ferguson",
+      "seat": "Gateshead Central and Whickham",
+      "seatId": 4059,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5190,
+      "name": "Patricia Ferguson",
+      "seat": "Glasgow West",
+      "seatId": 4478,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4823,
+      "name": "John Finucane",
+      "seat": "Belfast North",
+      "seatId": 4422,
+      "party": "Sinn Féin",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5053,
+      "name": "Natalie Fleet",
+      "seat": "Bolsover",
+      "seatId": 3924,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5029,
+      "name": "Emma Foody",
+      "seat": "Cramlington and Killingworth",
+      "seatId": 3998,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5291,
+      "name": "Catherine Fookes",
+      "seat": "Monmouthshire",
+      "seatId": 4516,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4942,
+      "name": "Richard Foord",
+      "seat": "Honiton and Sidmouth",
+      "seatId": 4106,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5322,
+      "name": "Mr Will Forster",
+      "seat": "Woking",
+      "seatId": 4407,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5209,
+      "name": "Peter Fortune",
+      "seat": "Bromley and Biggin Hill",
+      "seatId": 3952,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5074,
+      "name": "Mr Paul Foster",
+      "seat": "South Ribble",
+      "seatId": 4306,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5101,
+      "name": "Sir Ashley Fox",
+      "seat": "Bridgwater",
+      "seatId": 3941,
+      "party": "Conservative",
+      "credit": "House of Commons/ Kate Noble"
+    },
+    {
+      "id": 4491,
+      "name": "Vicky Foxcroft",
+      "seat": "Lewisham North",
+      "seatId": 4147,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4753,
+      "name": "Mary Kelly Foy",
+      "seat": "City of Durham",
+      "seatId": 3988,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5184,
+      "name": "Daniel Francis",
+      "seat": "Bexleyheath and Crayford",
+      "seatId": 3904,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 1444,
+      "name": "Mr Mark Francois",
+      "seat": "Rayleigh and Wickford",
+      "seatId": 4252,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5313,
+      "name": "Zöe Franklin",
+      "seat": "Guildford",
+      "seatId": 4073,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 4020,
+      "name": "George Freeman",
+      "seat": "Mid Norfolk",
+      "seatId": 4180,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4932,
+      "name": "Mr Louie French",
+      "seat": "Old Bexley and Sidcup",
+      "seatId": 4229,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4637,
+      "name": "Mr James Frith",
+      "seat": "Bury North",
+      "seatId": 3959,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 3912,
+      "name": "Richard Fuller",
+      "seat": "North Bedfordshire",
+      "seatId": 4199,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4571,
+      "name": "Gill Furniss",
+      "seat": "Sheffield Brightside and Hillsborough",
+      "seatId": 4281,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 87,
+      "name": "Sir Roger Gale",
+      "seat": "Herne Bay and Sandwich",
+      "seatId": 4097,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 146,
+      "name": "Barry Gardiner",
+      "seat": "Brent West",
+      "seatId": 3938,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5334,
+      "name": "Dr Allison Gardner",
+      "seat": "Stoke-on-Trent South",
+      "seatId": 4337,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4074,
+      "name": "Mark Garnier",
+      "seat": "Wyre Forest",
+      "seatId": 4416,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5353,
+      "name": "Anna Gelderd",
+      "seat": "South East Cornwall",
+      "seatId": 4301,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5185,
+      "name": "Alan Gemmell",
+      "seat": "Central Ayrshire",
+      "seatId": 4441,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 227,
+      "name": "Andrew George",
+      "seat": "St Ives",
+      "seatId": 4326,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5104,
+      "name": "Gill German",
+      "seat": "Clwyd North",
+      "seatId": 4510,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4460,
+      "name": "Ms Nusrat Ghani",
+      "seat": "Sussex Weald",
+      "seatId": 4348,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 5239,
+      "name": "Sarah Gibson",
+      "seat": "Chippenham",
+      "seatId": 3983,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5188,
+      "name": "Tracy Gilbert",
+      "seat": "Edinburgh North and Leith",
+      "seatId": 4468,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4603,
+      "name": "Preet Kaur Gill",
+      "seat": "Birmingham Edgbaston",
+      "seatId": 3907,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 5252,
+      "name": "Rachel Gilmour",
+      "seat": "Tiverton and Minehead",
+      "seatId": 4363,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5181,
+      "name": "Becky Gittins",
+      "seat": "Clwyd East",
+      "seatId": 4509,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4051,
+      "name": "John Glen",
+      "seat": "Salisbury",
+      "seatId": 4275,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4126,
+      "name": "Mary Glindon",
+      "seat": "Newcastle upon Tyne East and Wallsend",
+      "seatId": 4193,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5318,
+      "name": "Olly Glover",
+      "seat": "Didcot and Wantage",
+      "seatId": 4012,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5073,
+      "name": "Marie Goldman",
+      "seat": "Chelmsford",
+      "seatId": 3974,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5205,
+      "name": "Ben Goldsborough",
+      "seat": "South Norfolk",
+      "seatId": 4304,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5032,
+      "name": "Tom Gordon",
+      "seat": "Harrogate and Knaresborough",
+      "seatId": 4084,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5036,
+      "name": "Jodie Gosling",
+      "seat": "Nuneaton",
+      "seatId": 4228,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5305,
+      "name": "Georgia Gould",
+      "seat": "Queen's Park and Maida Vale",
+      "seatId": 4250,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5170,
+      "name": "John Grady",
+      "seat": "Glasgow East",
+      "seatId": 4473,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4018,
+      "name": "Helen Grant",
+      "seat": "Maidstone and Malling",
+      "seatId": 4164,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4918,
+      "name": "Sarah Green",
+      "seat": "Chesham and Amersham",
+      "seatId": 3977,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4029,
+      "name": "Lilian Greenwood",
+      "seat": "Nottingham South",
+      "seatId": 4227,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4874,
+      "name": "Andrew Griffith",
+      "seat": "Arundel and South Downs",
+      "seatId": 3882,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 1541,
+      "name": "Dame Nia Griffith",
+      "seat": "Llanelli",
+      "seatId": 4513,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5203,
+      "name": "Alison Griffiths",
+      "seat": "Bognor Regis and Littlehampton",
+      "seatId": 3923,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5149,
+      "name": "Amanda Hack",
+      "seat": "North West Leicestershire",
+      "seatId": 4219,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4473,
+      "name": "Louise Haigh",
+      "seat": "Sheffield Heeley",
+      "seatId": 4284,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5154,
+      "name": "Sarah Hall",
+      "seat": "Warrington South",
+      "seatId": 4380,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 415,
+      "name": "Fabian Hamilton",
+      "seat": "Leeds North East",
+      "seatId": 4136,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4938,
+      "name": "Paulette Hamilton",
+      "seat": "Birmingham Erdington",
+      "seatId": 3908,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4827,
+      "name": "Claire Hanna",
+      "seat": "Belfast South and Mid Down",
+      "seatId": 4423,
+      "party": "Social Democratic & Labour Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5299,
+      "name": "Monica Harding",
+      "seat": "Esher and Walton",
+      "seatId": 4045,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4645,
+      "name": "Emma Hardy",
+      "seat": "Kingston upon Hull West and Haltemprice",
+      "seatId": 4130,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4480,
+      "name": "Carolyn Harris",
+      "seat": "Neath and Swansea East",
+      "seatId": 4518,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 3948,
+      "name": "Rebecca Harris",
+      "seat": "Castle Point",
+      "seatId": 3969,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5217,
+      "name": "Lloyd Hatton",
+      "seat": "South Dorset",
+      "seatId": 4300,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4510,
+      "name": "Helen Hayes",
+      "seat": "Dulwich and West Norwood",
+      "seatId": 4020,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 350,
+      "name": "Sir John Hayes",
+      "seat": "South Holland and The Deepings",
+      "seatId": 4302,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5210,
+      "name": "Tom Hayes",
+      "seat": "Bournemouth East",
+      "seatId": 3930,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5306,
+      "name": "Claire Hazelgrove",
+      "seat": "Filton and Bradley Stoke",
+      "seatId": 4052,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4636,
+      "name": "Chris Hazzard",
+      "seat": "South Down",
+      "seatId": 4435,
+      "party": "Sinn Féin",
+      "credit": null
+    },
+    {
+      "id": 400,
+      "name": "John Healey",
+      "seat": "Rawmarsh and Conisbrough",
+      "seatId": 4251,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 473,
+      "name": "Sir Mark Hendrick",
+      "seat": "Preston",
+      "seatId": 4248,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5078,
+      "name": "Pippa Heylings",
+      "seat": "South Cambridgeshire",
+      "seatId": 4296,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 1524,
+      "name": "Dame Meg Hillier",
+      "seat": "Hackney South and Shoreditch",
+      "seatId": 4075,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 5244,
+      "name": "Chris Hinchliff",
+      "seat": "North East Hertfordshire",
+      "seatId": 4208,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5264,
+      "name": "Jonathan Hinder",
+      "seat": "Pendle and Clitheroe",
+      "seatId": 4237,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 3969,
+      "name": "Damian Hinds",
+      "seat": "East Hampshire",
+      "seatId": 4029,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4494,
+      "name": "Simon Hoare",
+      "seat": "North Dorset",
+      "seatId": 4203,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4602,
+      "name": "Wera Hobhouse",
+      "seat": "Bath",
+      "seatId": 3895,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1521,
+      "name": "Mrs Sharon Hodgson",
+      "seat": "Washington and Gateshead South",
+      "seatId": 4382,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4813,
+      "name": "Mr Richard Holden",
+      "seat": "Basildon and Billericay",
+      "seatId": 3892,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4474,
+      "name": "Kevin Hollinrake",
+      "seat": "Thirsk and Malton",
+      "seatId": 4359,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4803,
+      "name": "Paul Holmes",
+      "seat": "Hamble Valley",
+      "seatId": 4078,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4873,
+      "name": "Rachel Hopkins",
+      "seat": "Luton South and South Bedfordshire",
+      "seatId": 4161,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 467,
+      "name": "Sir Lindsay Hoyle",
+      "seat": "Chorley",
+      "seatId": 3985,
+      "party": "Speaker",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4407,
+      "name": "Nigel Huddleston",
+      "seat": "Droitwich and Evesham",
+      "seatId": 4018,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4853,
+      "name": "Dr Neil Hudson",
+      "seat": "Epping Forest",
+      "seatId": 4041,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5113,
+      "name": "Claire Hughes",
+      "seat": "Bangor Aberconwy",
+      "seatId": 4498,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5292,
+      "name": "Dáire Hughes",
+      "seat": "Newry and Armagh",
+      "seatId": 4431,
+      "party": "Sinn Féin",
+      "credit": null
+    },
+    {
+      "id": 5254,
+      "name": "Alison Hume",
+      "seat": "Scarborough and Whitby",
+      "seatId": 4276,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1572,
+      "name": "Sir Jeremy Hunt",
+      "seat": "Godalming and Ash",
+      "seatId": 4064,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4511,
+      "name": "Dr Rupa Huq",
+      "seat": "Ealing Central and Acton",
+      "seatId": 4022,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5052,
+      "name": "Patrick Hurley",
+      "seat": "Southport",
+      "seatId": 4319,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5231,
+      "name": "Mr Adnan Hussain",
+      "seat": "Blackburn",
+      "seatId": 3917,
+      "party": "Independent",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4394,
+      "name": "Imran Hussain",
+      "seat": "Bradford East",
+      "seatId": 3933,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5290,
+      "name": "Leigh Ingham",
+      "seat": "Stafford",
+      "seatId": 4328,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5119,
+      "name": "Natasha Irons",
+      "seat": "Croydon East",
+      "seatId": 4001,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5178,
+      "name": "Sally Jameson",
+      "seat": "Doncaster Central",
+      "seatId": 4013,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4634,
+      "name": "Christine Jardine",
+      "seat": "Edinburgh West",
+      "seatId": 4471,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4243,
+      "name": "Dan Jarvis",
+      "seat": "Barnsley North",
+      "seatId": 3889,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5040,
+      "name": "Liz Jarvis",
+      "seat": "Eastleigh",
+      "seatId": 4035,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 40,
+      "name": "Sir Bernard Jenkin",
+      "seat": "Harwich and North Essex",
+      "seatId": 4088,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4320,
+      "name": "Robert Jenrick",
+      "seat": "Newark",
+      "seatId": 4190,
+      "party": "Reform UK",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5338,
+      "name": "Terry Jermy",
+      "seat": "South West Norfolk",
+      "seatId": 4312,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5168,
+      "name": "Adam Jogee",
+      "seat": "Newcastle-under-Lyme",
+      "seatId": 4195,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4592,
+      "name": "Dr Caroline Johnson",
+      "seat": "Sleaford and North Hykeham",
+      "seatId": 4291,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1533,
+      "name": "Dame Diana Johnson",
+      "seat": "Kingston upon Hull North and Cottingham",
+      "seatId": 4129,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4824,
+      "name": "Kim Johnson",
+      "seat": "Liverpool Riverside",
+      "seatId": 4153,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5207,
+      "name": "Clive Jones",
+      "seat": "Wokingham",
+      "seatId": 4408,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4621,
+      "name": "Darren Jones",
+      "seat": "Bristol North West",
+      "seatId": 3949,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4501,
+      "name": "Gerald Jones",
+      "seat": "Merthyr Tydfil and Aberdare",
+      "seatId": 4514,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5043,
+      "name": "Lillian Jones",
+      "seat": "Kilmarnock and Loudoun",
+      "seatId": 4444,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4716,
+      "name": "Ruth Jones",
+      "seat": "Newport West and Islwyn",
+      "seatId": 4520,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4631,
+      "name": "Sarah Jones",
+      "seat": "Croydon West",
+      "seatId": 4003,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5332,
+      "name": "Lincoln Jopp",
+      "seat": "Spelthorne",
+      "seatId": 4320,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5059,
+      "name": "Gurinder Singh Josan",
+      "seat": "Smethwick",
+      "seatId": 4293,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5247,
+      "name": "Sojan Joseph",
+      "seat": "Ashford",
+      "seatId": 3884,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5230,
+      "name": "Warinder Juss",
+      "seat": "Wolverhampton West",
+      "seatId": 4411,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5155,
+      "name": "Chris Kane",
+      "seat": "Stirling and Strathallan",
+      "seatId": 4494,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4316,
+      "name": "Mike Kane",
+      "seat": "Wythenshawe and Sale East",
+      "seatId": 4417,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5271,
+      "name": "Satvir Kaur",
+      "seat": "Southampton Test",
+      "seatId": 4315,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4805,
+      "name": "Alicia Kearns",
+      "seat": "Rutland and Stamford",
+      "seatId": 4273,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4026,
+      "name": "Liz Kendall",
+      "seat": "Leicester West",
+      "seatId": 4143,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4671,
+      "name": "Afzal Khan",
+      "seat": "Manchester Rusholme",
+      "seatId": 4168,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5357,
+      "name": "Ayoub Khan",
+      "seat": "Birmingham Perry Barr",
+      "seatId": 3913,
+      "party": "Independent",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5215,
+      "name": "Naushabah Khan",
+      "seat": "Gillingham and Rainham",
+      "seatId": 4061,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4359,
+      "name": "Stephen Kinnock",
+      "seat": "Aberafan Maesteg",
+      "seatId": 4496,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5279,
+      "name": "Jayne Kirkham",
+      "seat": "Truro and Falmouth",
+      "seatId": 4369,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5011,
+      "name": "Gen Kitchen",
+      "seat": "Wellingborough and Rushden",
+      "seatId": 4386,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5321,
+      "name": "Mr Paul Kohler",
+      "seat": "Wimbledon",
+      "seatId": 4401,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4858,
+      "name": "Danny Kruger",
+      "seat": "East Wiltshire",
+      "seatId": 4032,
+      "party": "Reform UK",
+      "credit": null
+    },
+    {
+      "id": 5274,
+      "name": "Sonia Kumar",
+      "seat": "Dudley",
+      "seatId": 4019,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5278,
+      "name": "Uma Kumaran",
+      "seat": "Stratford and Bow",
+      "seatId": 4340,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4505,
+      "name": "Peter Kyle",
+      "seat": "Hove and Portslade",
+      "seatId": 4111,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5341,
+      "name": "Laura Kyrke-Smith",
+      "seat": "Aylesbury",
+      "seatId": 3886,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4630,
+      "name": "Ben Lake",
+      "seat": "Ceredigion Preseli",
+      "seatId": 4508,
+      "party": "Plaid Cymru",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5285,
+      "name": "Katie Lam",
+      "seat": "Weald of Kent",
+      "seatId": 4385,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5345,
+      "name": "Peter Lamb",
+      "seat": "Crawley",
+      "seatId": 3999,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 206,
+      "name": "Mr David Lammy",
+      "seat": "Tottenham",
+      "seatId": 4368,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4608,
+      "name": "John Lamont",
+      "seat": "Berwickshire, Roxburgh and Selkirk",
+      "seatId": 4440,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4139,
+      "name": "Ian Lavery",
+      "seat": "Blyth and Ashington",
+      "seatId": 3922,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4403,
+      "name": "Chris Law",
+      "seat": "Dundee Central",
+      "seatId": 4464,
+      "party": "Scottish National Party",
+      "credit": null
+    },
+    {
+      "id": 5302,
+      "name": "Noah Law",
+      "seat": "St Austell and Newquay",
+      "seatId": 4323,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4923,
+      "name": "Kim Leadbeater",
+      "seat": "Spen Valley",
+      "seatId": 4321,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5277,
+      "name": "Graham Leadbitter",
+      "seat": "Moray West, Nairn and Strathspey",
+      "seatId": 4487,
+      "party": "Scottish National Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 345,
+      "name": "Sir Edward Leigh",
+      "seat": "Gainsborough",
+      "seatId": 4058,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5196,
+      "name": "Brian Leishman",
+      "seat": "Alloa and Grangemouth",
+      "seatId": 4453,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4277,
+      "name": "Emma Lewell",
+      "seat": "South Shields",
+      "seatId": 4307,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5061,
+      "name": "Andrew Lewin",
+      "seat": "Welwyn Hatfield",
+      "seatId": 4388,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4500,
+      "name": "Clive Lewis",
+      "seat": "Norwich South",
+      "seatId": 4224,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 54,
+      "name": "Sir Julian Lewis",
+      "seat": "New Forest East",
+      "seatId": 4188,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4943,
+      "name": "Simon Lightwood",
+      "seat": "Wakefield and Rothwell",
+      "seatId": 4375,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4857,
+      "name": "Carla Lockhart",
+      "seat": "Upper Bann",
+      "seatId": 4437,
+      "party": "Independent",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5280,
+      "name": "Seamus Logan",
+      "seat": "Aberdeenshire North and Moray East",
+      "seatId": 4451,
+      "party": "Scottish National Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4396,
+      "name": "Rebecca Long Bailey",
+      "seat": "Salford",
+      "seatId": 4274,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4647,
+      "name": "Julia Lopez",
+      "seat": "Hornchurch and Upminster",
+      "seatId": 4107,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5158,
+      "name": "Rupert Lowe",
+      "seat": "Great Yarmouth",
+      "seatId": 4071,
+      "party": "Restore Britain",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5450,
+      "name": "Douglas Lumsden",
+      "seat": "Aberdeen South",
+      "seatId": 4450,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5033,
+      "name": "Josh MacAlister",
+      "seat": "Whitehaven and Workington",
+      "seatId": 4398,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5265,
+      "name": "James MacCleary",
+      "seat": "Lewes",
+      "seatId": 4145,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5133,
+      "name": "Alice Macdonald",
+      "seat": "Norwich North",
+      "seatId": 4223,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5362,
+      "name": "Mr Angus MacDonald",
+      "seat": "Inverness, Skye and West Ross-shire",
+      "seatId": 4483,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5134,
+      "name": "Andy MacNae",
+      "seat": "Rossendale and Darwen",
+      "seatId": 4265,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4418,
+      "name": "Justin Madders",
+      "seat": "Ellesmere Port and Bromborough",
+      "seatId": 4037,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5350,
+      "name": "Ben Maguire",
+      "seat": "North Cornwall",
+      "seatId": 4200,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5336,
+      "name": "Helen Maguire",
+      "seat": "Epsom and Ewell",
+      "seatId": 4042,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 3914,
+      "name": "Shabana Mahmood",
+      "seat": "Birmingham Ladywood",
+      "seatId": 3911,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4484,
+      "name": "Alan Mak",
+      "seat": "Havant",
+      "seatId": 4090,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4253,
+      "name": "Seema Malhotra",
+      "seat": "Feltham and Heston",
+      "seatId": 4051,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 5153,
+      "name": "Mr Cathal Mallaghan",
+      "seat": "Mid Ulster",
+      "seatId": 4430,
+      "party": "Sinn Féin",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4495,
+      "name": "Kit Malthouse",
+      "seat": "North West Hampshire",
+      "seatId": 4218,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 5294,
+      "name": "Amanda Martin",
+      "seat": "Portsmouth North",
+      "seatId": 4246,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5219,
+      "name": "Mike Martin",
+      "seat": "Tunbridge Wells",
+      "seatId": 4370,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 4471,
+      "name": "Rachael Maskell",
+      "seat": "York Central",
+      "seatId": 4419,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4245,
+      "name": "Paul Maskey",
+      "seat": "Belfast West",
+      "seatId": 4424,
+      "party": "Sinn Féin",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4993,
+      "name": "Keir Mather",
+      "seat": "Selby",
+      "seatId": 4279,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5214,
+      "name": "Brian Mathew",
+      "seat": "Melksham and Devizes",
+      "seatId": 4171,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5141,
+      "name": "Alex Mayer",
+      "seat": "Dunstable and Leighton Buzzard",
+      "seatId": 4021,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4739,
+      "name": "Jerome Mayhew",
+      "seat": "Broadland and Fakenham",
+      "seatId": 3951,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5325,
+      "name": "Charlie Maynard",
+      "seat": "Witney",
+      "seatId": 4406,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5057,
+      "name": "Douglas McAllister",
+      "seat": "West Dunbartonshire",
+      "seatId": 4495,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 1491,
+      "name": "Kerry McCarthy",
+      "seat": "Bristol East",
+      "seatId": 3947,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5129,
+      "name": "Martin McCluskey",
+      "seat": "Inverclyde and Renfrewshire West",
+      "seatId": 4482,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 193,
+      "name": "Dame Siobhain McDonagh",
+      "seat": "Mitcham and Morden",
+      "seatId": 4186,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4269,
+      "name": "Andy McDonald",
+      "seat": "Middlesbrough and Thornaby East",
+      "seatId": 4182,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5116,
+      "name": "Chris McDonald",
+      "seat": "Stockton North",
+      "seatId": 4333,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 178,
+      "name": "John McDonnell",
+      "seat": "Hayes and Harlington",
+      "seatId": 4091,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5076,
+      "name": "Blair McDougall",
+      "seat": "East Renfrewshire",
+      "seatId": 4442,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5037,
+      "name": "Lola McEvoy",
+      "seat": "Darlington",
+      "seatId": 4005,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 1587,
+      "name": "Pat McFadden",
+      "seat": "Wolverhampton South East",
+      "seatId": 4410,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4083,
+      "name": "Alison McGovern",
+      "seat": "Birkenhead",
+      "seatId": 3906,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5349,
+      "name": "Alex McIntyre",
+      "seat": "Gloucester",
+      "seatId": 4063,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5189,
+      "name": "Gordon McKee",
+      "seat": "Glasgow South",
+      "seatId": 4476,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5300,
+      "name": "Kevin McKenna",
+      "seat": "Sittingbourne and Sheppey",
+      "seatId": 4289,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4125,
+      "name": "Catherine McKinnell",
+      "seat": "Newcastle upon Tyne North",
+      "seatId": 4194,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4569,
+      "name": "Jim McMahon",
+      "seat": "Oldham West, Chadderton and Royton",
+      "seatId": 4231,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 4632,
+      "name": "Anna McMorrin",
+      "seat": "Cardiff North",
+      "seatId": 4505,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5361,
+      "name": "James McMurdock",
+      "seat": "South Basildon and East Thurrock",
+      "seatId": 4295,
+      "party": "Independent",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5183,
+      "name": "Frank McNally",
+      "seat": "Coatbridge and Bellshill",
+      "seatId": 4459,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5114,
+      "name": "Kirsty McNeill",
+      "seat": "Midlothian",
+      "seatId": 4445,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4084,
+      "name": "Esther McVey",
+      "seat": "Tatton",
+      "seatId": 4354,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5085,
+      "name": "Llinos Medi",
+      "seat": "Ynys Môn",
+      "seatId": 4527,
+      "party": "Plaid Cymru",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5038,
+      "name": "Anneliese Midgley",
+      "seat": "Knowsley",
+      "seatId": 4132,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 1510,
+      "name": "Ed Miliband",
+      "seat": "Doncaster North",
+      "seatId": 4015,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5346,
+      "name": "Calum Miller",
+      "seat": "Bicester and Woodstock",
+      "seatId": 3905,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5329,
+      "name": "John Milne",
+      "seat": "Horsham",
+      "seatId": 4109,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5094,
+      "name": "Ms Julie Minns",
+      "seat": "Carlisle",
+      "seatId": 3967,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4811,
+      "name": "Navendu Mishra",
+      "seat": "Stockport",
+      "seatId": 4332,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1211,
+      "name": "Sir Andrew Mitchell",
+      "seat": "Sutton Coldfield",
+      "seatId": 4350,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5142,
+      "name": "Abtisam Mohamed",
+      "seat": "Sheffield Central",
+      "seatId": 4282,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5268,
+      "name": "Iqbal Mohamed",
+      "seat": "Dewsbury and Batley",
+      "seatId": 4011,
+      "party": "Independent",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4804,
+      "name": "Mr Gagan Mohindra",
+      "seat": "South West Hertfordshire",
+      "seatId": 4311,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5208,
+      "name": "Perran Moon",
+      "seat": "Camborne and Redruth",
+      "seatId": 3963,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4861,
+      "name": "Robbie Moore",
+      "seat": "Keighley and Ilkley",
+      "seatId": 4123,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 4656,
+      "name": "Layla Moran",
+      "seat": "Oxford West and Abingdon",
+      "seatId": 4235,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/ Kate Noble"
+    },
+    {
+      "id": 1548,
+      "name": "Jessica Morden",
+      "seat": "Newport East",
+      "seatId": 4519,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5326,
+      "name": "Edward Morello",
+      "seat": "West Dorset",
+      "seatId": 4390,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4934,
+      "name": "Helen Morgan",
+      "seat": "North Shropshire",
+      "seatId": 4213,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4653,
+      "name": "Stephen Morgan",
+      "seat": "Portsmouth South",
+      "seatId": 4247,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 3973,
+      "name": "Grahame Morris",
+      "seat": "Easington",
+      "seatId": 4026,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5081,
+      "name": "Joe Morris",
+      "seat": "Hexham",
+      "seatId": 4100,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5090,
+      "name": "Tom Morrison",
+      "seat": "Cheadle",
+      "seatId": 3973,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 4759,
+      "name": "Joy Morrissey",
+      "seat": "Beaconsfield",
+      "seatId": 3897,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4358,
+      "name": "Wendy Morton",
+      "seat": "Aldridge-Brownhills",
+      "seatId": 3879,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4860,
+      "name": "Dr Kieran Mullan",
+      "seat": "Bexhill and Battle",
+      "seatId": 3903,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5272,
+      "name": "Margaret Mullane",
+      "seat": "Dagenham and Rainham",
+      "seatId": 4004,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 1512,
+      "name": "David Mundell",
+      "seat": "Dumfriesshire, Clydesdale and Tweeddale",
+      "seatId": 4463,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4089,
+      "name": "Tessa Munt",
+      "seat": "Wells and Mendip Hills",
+      "seatId": 4387,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5248,
+      "name": "Luke Murphy",
+      "seat": "Basingstoke",
+      "seatId": 3893,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5245,
+      "name": "Chris Murray",
+      "seat": "Edinburgh East and Musselburgh",
+      "seatId": 4467,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 3966,
+      "name": "Ian Murray",
+      "seat": "Edinburgh South",
+      "seatId": 4469,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4797,
+      "name": "James Murray",
+      "seat": "Ealing North",
+      "seatId": 4023,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5309,
+      "name": "Katrina Murray",
+      "seat": "Cumbernauld and Kirkintilloch",
+      "seatId": 4461,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5157,
+      "name": "Susan Murray",
+      "seat": "Mid Dunbartonshire",
+      "seatId": 4486,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 1466,
+      "name": "Dr Andrew Murrison",
+      "seat": "South West Wiltshire",
+      "seatId": 4313,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5147,
+      "name": "Luke Myer",
+      "seat": "Middlesbrough South and East Cleveland",
+      "seatId": 4183,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5047,
+      "name": "James Naish",
+      "seat": "Rushcliffe",
+      "seatId": 4272,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5273,
+      "name": "Connor Naismith",
+      "seat": "Crewe and Nantwich",
+      "seatId": 4000,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4082,
+      "name": "Lisa Nandy",
+      "seat": "Wigan",
+      "seatId": 4400,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5039,
+      "name": "Kanishka Narayan",
+      "seat": "Vale of Glamorgan",
+      "seatId": 4525,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 3909,
+      "name": "Pamela Nash",
+      "seat": "Motherwell, Wishaw and Carluke",
+      "seatId": 4488,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5034,
+      "name": "Josh Newbury",
+      "seat": "Cannock Chase",
+      "seatId": 3965,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5150,
+      "name": "Samantha Niblett",
+      "seat": "South Derbyshire",
+      "seatId": 4298,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4799,
+      "name": "Charlotte Nichols",
+      "seat": "Warrington North",
+      "seatId": 4379,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4048,
+      "name": "Caroline Nokes",
+      "seat": "Romsey and Southampton North",
+      "seatId": 4264,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 3991,
+      "name": "Jesse Norman",
+      "seat": "Hereford and South Herefordshire",
+      "seatId": 4096,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4641,
+      "name": "Alex Norris",
+      "seat": "Nottingham North and Kimberley",
+      "seatId": 4226,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 221,
+      "name": "Dan Norris",
+      "seat": "North East Somerset and Hanham",
+      "seatId": 4209,
+      "party": "Independent",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5089,
+      "name": "Ben Obese-Jecty",
+      "seat": "Huntingdon",
+      "seatId": 4113,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4679,
+      "name": "Neil O'Brien",
+      "seat": "Harborough, Oadby and Wigston",
+      "seatId": 4081,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4371,
+      "name": "Brendan O'Hara",
+      "seat": "Argyll, Bute and South Lochaber",
+      "seatId": 4456,
+      "party": "Scottish National Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4591,
+      "name": "Sarah Olney",
+      "seat": "Richmond Park",
+      "seatId": 4260,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4464,
+      "name": "Melanie Onn",
+      "seat": "Great Grimsby and Cleethorpes",
+      "seatId": 4070,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4124,
+      "name": "Dame Chi Onwurah",
+      "seat": "Newcastle upon Tyne Central and West",
+      "seatId": 4192,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5030,
+      "name": "Dr Simon Opher",
+      "seat": "Stroud",
+      "seatId": 4344,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4820,
+      "name": "Ms Abena Oppong-Asare",
+      "seat": "Erith and Thamesmead",
+      "seatId": 4044,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4515,
+      "name": "Kate Osamor",
+      "seat": "Edmonton and Winchmore Hill",
+      "seatId": 4036,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4783,
+      "name": "Kate Osborne",
+      "seat": "Jarrow and Gateshead East",
+      "seatId": 4122,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5220,
+      "name": "Tristan Osborne",
+      "seat": "Chatham and Aylesford",
+      "seatId": 3972,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4779,
+      "name": "Taiwo Owatemi",
+      "seat": "Coventry North West",
+      "seatId": 3996,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4777,
+      "name": "Sarah Owen",
+      "seat": "Luton North",
+      "seatId": 4160,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5270,
+      "name": "Darren Paffey",
+      "seat": "Southampton Itchen",
+      "seatId": 4314,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5243,
+      "name": "Andrew Pakes",
+      "seat": "Peterborough",
+      "seatId": 4240,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4066,
+      "name": "Priti Patel",
+      "seat": "Witham",
+      "seatId": 4405,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5162,
+      "name": "Matthew Patrick",
+      "seat": "Wirral West",
+      "seatId": 4404,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5297,
+      "name": "Rebecca Paul",
+      "seat": "Reigate",
+      "seatId": 4257,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5146,
+      "name": "Michael Payne",
+      "seat": "Gedling",
+      "seatId": 4060,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4607,
+      "name": "Stephanie Peacock",
+      "seat": "Barnsley South",
+      "seatId": 3890,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5115,
+      "name": "Jon Pearce",
+      "seat": "High Peak",
+      "seatId": 4102,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4520,
+      "name": "Matthew Pennycook",
+      "seat": "Greenwich and Woolwich",
+      "seatId": 4072,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 3952,
+      "name": "Mr Toby Perkins",
+      "seat": "Chesterfield",
+      "seatId": 3980,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5122,
+      "name": "Manuela Perteghella",
+      "seat": "Stratford-on-Avon",
+      "seatId": 4341,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4370,
+      "name": "Jess Phillips",
+      "seat": "Birmingham Yardley",
+      "seatId": 3915,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4046,
+      "name": "Bridget Phillipson",
+      "seat": "Houghton and Sunderland South",
+      "seatId": 4110,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4503,
+      "name": "Chris Philp",
+      "seat": "Croydon South",
+      "seatId": 4002,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5288,
+      "name": "Dr Al Pinkerton",
+      "seat": "Surrey Heath",
+      "seatId": 4347,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5360,
+      "name": "David Pinto-Duschinsky",
+      "seat": "Hendon",
+      "seatId": 4094,
+      "party": "Labour",
+      "credit": "House of Commons/ Kate Noble"
+    },
+    {
+      "id": 5233,
+      "name": "Lee Pitcher",
+      "seat": "Doncaster East and the Isle of Axholme",
+      "seatId": 4014,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4673,
+      "name": "Jo Platt",
+      "seat": "Leigh and Atherton",
+      "seatId": 4144,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 5403,
+      "name": "Sarah Pochin",
+      "seat": "Runcorn and Helsby",
+      "seatId": 4270,
+      "party": "Reform UK",
+      "credit": null
+    },
+    {
+      "id": 4682,
+      "name": "Luke Pollard",
+      "seat": "Plymouth Sutton and Devonport",
+      "seatId": 4242,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5229,
+      "name": "Joe Powell",
+      "seat": "Kensington and Bayswater",
+      "seatId": 4125,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4263,
+      "name": "Lucy Powell",
+      "seat": "Manchester Central",
+      "seatId": 4167,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5167,
+      "name": "Gregor Poynton",
+      "seat": "Livingston",
+      "seatId": 4484,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5163,
+      "name": "Dr Peter Prinsley",
+      "seat": "Bury St Edmunds and Stowmarket",
+      "seatId": 3961,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 1576,
+      "name": "Mark Pritchard",
+      "seat": "The Wrekin",
+      "seatId": 4358,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5144,
+      "name": "Richard Quigley",
+      "seat": "Isle of Wight West",
+      "seatId": 4119,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 3924,
+      "name": "Yasmin Qureshi",
+      "seat": "Bolton South and Walkden",
+      "seatId": 3926,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5064,
+      "name": "Steve Race",
+      "seat": "Exeter",
+      "seatId": 4046,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5068,
+      "name": "Shivani Raja",
+      "seat": "Leicester East",
+      "seatId": 4141,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5320,
+      "name": "Adrian Ramsay",
+      "seat": "Waveney Valley",
+      "seatId": 4384,
+      "party": "Green Party",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5159,
+      "name": "Mr Connor Rand",
+      "seat": "Altrincham and Sale West",
+      "seatId": 3880,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5046,
+      "name": "Andrew Ranger",
+      "seat": "Wrexham",
+      "seatId": 4526,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5340,
+      "name": "Jack Rankin",
+      "seat": "Windsor",
+      "seatId": 4403,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4356,
+      "name": "Angela Rayner",
+      "seat": "Ashton-under-Lyne",
+      "seatId": 3885,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5316,
+      "name": "Mike Reader",
+      "seat": "Northampton South",
+      "seatId": 4222,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5347,
+      "name": "David Reed",
+      "seat": "Exmouth and Exeter East",
+      "seatId": 4047,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4268,
+      "name": "Steve Reed",
+      "seat": "Streatham and Croydon North",
+      "seatId": 4342,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 4620,
+      "name": "Ellie Reeves",
+      "seat": "Lewisham West and East Dulwich",
+      "seatId": 4148,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4031,
+      "name": "Rachel Reeves",
+      "seat": "Leeds West and Pudsey",
+      "seatId": 4140,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5079,
+      "name": "Joani Reid",
+      "seat": "East Kilbride and Strathaven",
+      "seatId": 4466,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4077,
+      "name": "Emma Reynolds",
+      "seat": "Wycombe",
+      "seatId": 4415,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4119,
+      "name": "Jonathan Reynolds",
+      "seat": "Stalybridge and Hyde",
+      "seatId": 4330,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5343,
+      "name": "Mr Joshua Reynolds",
+      "seat": "Maidenhead",
+      "seatId": 4163,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5251,
+      "name": "Martin Rhodes",
+      "seat": "Glasgow North",
+      "seatId": 4474,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4764,
+      "name": "Bell Ribeiro-Addy",
+      "seat": "Clapham and Brixton Hill",
+      "seatId": 3990,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5082,
+      "name": "Jake Richards",
+      "seat": "Rother Valley",
+      "seatId": 4266,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5160,
+      "name": "Jenny Riddell-Carpenter",
+      "seat": "Suffolk Coastal",
+      "seatId": 4345,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5333,
+      "name": "Lucy Rigby",
+      "seat": "Northampton North",
+      "seatId": 4221,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4457,
+      "name": "Ms Marie Rimmer",
+      "seat": "St Helens South and Whiston",
+      "seatId": 4325,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5126,
+      "name": "Dave Robertson",
+      "seat": "Lichfield",
+      "seatId": 4150,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5255,
+      "name": "Joe Robertson",
+      "seat": "Isle of Wight East",
+      "seatId": 4118,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4360,
+      "name": "Gavin Robinson",
+      "seat": "Belfast East",
+      "seatId": 4421,
+      "party": "Democratic Unionist Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5287,
+      "name": "Tim Roca",
+      "seat": "Macclesfield",
+      "seatId": 4162,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4654,
+      "name": "Matt Rodda",
+      "seat": "Reading Central",
+      "seatId": 4253,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5138,
+      "name": "Ian Roome",
+      "seat": "North Devon",
+      "seatId": 4202,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 1447,
+      "name": "Andrew Rosindell",
+      "seat": "Romford",
+      "seatId": 4263,
+      "party": "Reform UK",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5108,
+      "name": "Dr Sam Rushworth",
+      "seat": "Bishop Auckland",
+      "seatId": 3916,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5324,
+      "name": "Sarah Russell",
+      "seat": "Congleton",
+      "seatId": 3993,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5222,
+      "name": "Tom Rutland",
+      "seat": "East Worthing and Shoreham",
+      "seatId": 4033,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5135,
+      "name": "Oliver Ryan",
+      "seat": "Burnley",
+      "seatId": 3957,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5286,
+      "name": "Anna Sabine",
+      "seat": "Frome and East Somerset",
+      "seatId": 4056,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5204,
+      "name": "Sarah Sackman",
+      "seat": "Finchley and Golders Green",
+      "seatId": 4053,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5259,
+      "name": "Dr Jeevun Sandher",
+      "seat": "Loughborough",
+      "seatId": 4157,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5258,
+      "name": "Louise Sandher-Jones",
+      "seat": "North East Derbyshire",
+      "seatId": 4206,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5352,
+      "name": "Dr Roz Savage",
+      "seat": "South Cotswolds",
+      "seatId": 4297,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 4521,
+      "name": "Liz Saville Roberts",
+      "seat": "Dwyfor Meirionnydd",
+      "seatId": 4511,
+      "party": "Plaid Cymru",
+      "credit": null
+    },
+    {
+      "id": 5049,
+      "name": "Michelle Scrogham",
+      "seat": "Barrow and Furness",
+      "seatId": 3891,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5166,
+      "name": "Mark Sewards",
+      "seat": "Leeds South West and Morley",
+      "seatId": 4139,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4409,
+      "name": "Naz Shah",
+      "seat": "Bradford West",
+      "seatId": 3935,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5176,
+      "name": "Baggy Shanker",
+      "seat": "Derby South",
+      "seatId": 4009,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 4998,
+      "name": "Michael Shanks",
+      "seat": "Rutherglen",
+      "seatId": 4493,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4131,
+      "name": "Jim Shannon",
+      "seat": "Strangford",
+      "seatId": 4436,
+      "party": "Democratic Unionist Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5197,
+      "name": "Dr Neil Shastri-Hurst",
+      "seat": "Solihull West and Shirley",
+      "seatId": 4294,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 3997,
+      "name": "Sir Alec Shelbrooke",
+      "seat": "Wetherby and Easingwold",
+      "seatId": 4397,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4518,
+      "name": "Tulip Siddiq",
+      "seat": "Hampstead and Highgate",
+      "seatId": 4080,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4872,
+      "name": "David Simmonds",
+      "seat": "Ruislip, Northwood and Pinner",
+      "seatId": 4269,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5327,
+      "name": "Vikki Slade",
+      "seat": "Mid Dorset and North Poole",
+      "seatId": 4178,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 1516,
+      "name": "Andy Slaughter",
+      "seat": "Hammersmith and Chiswick",
+      "seatId": 4079,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5127,
+      "name": "John Slinger",
+      "seat": "Rugby",
+      "seatId": 4268,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5070,
+      "name": "Lisa Smart",
+      "seat": "Hazel Grove",
+      "seatId": 4092,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4436,
+      "name": "Cat Smith",
+      "seat": "Lancaster and Wyre",
+      "seatId": 4133,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5218,
+      "name": "David Smith",
+      "seat": "North Northumberland",
+      "seatId": 4212,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4778,
+      "name": "Greg Smith",
+      "seat": "Mid Buckinghamshire",
+      "seatId": 4175,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4456,
+      "name": "Jeff Smith",
+      "seat": "Manchester Withington",
+      "seatId": 4169,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4118,
+      "name": "Sir Julian Smith",
+      "seat": "Skipton and Ripon",
+      "seatId": 4290,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 3928,
+      "name": "Nick Smith",
+      "seat": "Blaenau Gwent and Rhymney",
+      "seatId": 4499,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5301,
+      "name": "Rebecca Smith",
+      "seat": "South West Devon",
+      "seatId": 4310,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5117,
+      "name": "Sarah Smith",
+      "seat": "Hyndburn",
+      "seatId": 4114,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4444,
+      "name": "Karin Smyth",
+      "seat": "Bristol South",
+      "seatId": 3950,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4595,
+      "name": "Gareth Snell",
+      "seat": "Stoke-on-Trent Central",
+      "seatId": 4335,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5072,
+      "name": "Mr Andrew Snowden",
+      "seat": "Fylde",
+      "seatId": 4057,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4658,
+      "name": "Alex Sobel",
+      "seat": "Leeds Central and Headingley",
+      "seatId": 4134,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 5096,
+      "name": "Ian Sollom",
+      "seat": "St Neots and Mid Cambridgeshire",
+      "seatId": 4327,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4785,
+      "name": "Dr Ben Spencer",
+      "seat": "Runnymede and Weybridge",
+      "seatId": 4271,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 5447,
+      "name": "Hannah Spencer",
+      "seat": "Gorton and Denton",
+      "seatId": 4066,
+      "party": "Green Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5303,
+      "name": "Patrick Spencer",
+      "seat": "Central Suffolk and North Ipswich",
+      "seatId": 3971,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5351,
+      "name": "Gregory Stafford",
+      "seat": "Farnham and Bordon",
+      "seatId": 4049,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5110,
+      "name": "Euan Stainbank",
+      "seat": "Falkirk",
+      "seatId": 4472,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5100,
+      "name": "Blake Stephenson",
+      "seat": "Mid Bedfordshire",
+      "seatId": 4174,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4425,
+      "name": "Jo Stevens",
+      "seat": "Cardiff East",
+      "seatId": 4504,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5200,
+      "name": "Kenneth Stevenson",
+      "seat": "Airdrie and Shotts",
+      "seatId": 4452,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5206,
+      "name": "Elaine Stewart",
+      "seat": "Ayr, Carrick and Cumnock",
+      "seatId": 4439,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4612,
+      "name": "Jamie Stone",
+      "seat": "Caithness, Sutherland and Easter Ross",
+      "seatId": 4458,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5035,
+      "name": "Will Stone",
+      "seat": "Swindon North",
+      "seatId": 4351,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5000,
+      "name": "Alistair Strathern",
+      "seat": "Hitchin",
+      "seatId": 4104,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4504,
+      "name": "Wes Streeting",
+      "seat": "Ilford North",
+      "seatId": 4115,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5080,
+      "name": "Alan Strickland",
+      "seat": "Newton Aycliffe and Spennymoor",
+      "seatId": 4197,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 3935,
+      "name": "Sir Mel Stride",
+      "seat": "Central Devon",
+      "seatId": 3970,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 449,
+      "name": "Graham Stringer",
+      "seat": "Blackley and Middleton South",
+      "seatId": 3918,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1482,
+      "name": "Graham Stuart",
+      "seat": "Beverley and Holderness",
+      "seatId": 3902,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5179,
+      "name": "Kirsteen Sullivan",
+      "seat": "Bathgate and Linlithgow",
+      "seatId": 4457,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5269,
+      "name": "Dr Lauren Sullivan",
+      "seat": "Gravesham",
+      "seatId": 4069,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4786,
+      "name": "Zarah Sultana",
+      "seat": "Coventry South",
+      "seatId": 3997,
+      "party": "Your Party",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4483,
+      "name": "Rishi Sunak",
+      "seat": "Richmond and Northallerton",
+      "seatId": 4259,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5165,
+      "name": "Peter Swallow",
+      "seat": "Bracknell",
+      "seatId": 3932,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5319,
+      "name": "Robin Swann",
+      "seat": "South Antrim",
+      "seatId": 4434,
+      "party": "Ulster Unionist Party",
+      "credit": null
+    },
+    {
+      "id": 55,
+      "name": "Sir Desmond Swayne",
+      "seat": "New Forest West",
+      "seatId": 4189,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 1383,
+      "name": "Sir Mark Tami",
+      "seat": "Alyn and Deeside",
+      "seatId": 4497,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5266,
+      "name": "Mike Tapp",
+      "seat": "Dover and Deal",
+      "seatId": 4017,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5093,
+      "name": "Alison Taylor",
+      "seat": "Paisley and Renfrewshire North",
+      "seatId": 4490,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5348,
+      "name": "David Taylor",
+      "seat": "Hemel Hempstead",
+      "seatId": 4093,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5103,
+      "name": "Luke Taylor",
+      "seat": "Sutton and Cheam",
+      "seatId": 4349,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5065,
+      "name": "Rachel Taylor",
+      "seat": "North Warwickshire and Bedworth",
+      "seatId": 4215,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5186,
+      "name": "Bradley Thomas",
+      "seat": "Bromsgrove",
+      "seatId": 3953,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5354,
+      "name": "Cameron Thomas",
+      "seat": "Tewkesbury",
+      "seatId": 4357,
+      "party": "Independent",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5174,
+      "name": "Fred Thomas",
+      "seat": "Plymouth Moor View",
+      "seatId": 4241,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 177,
+      "name": "Gareth Thomas",
+      "seat": "Harrow West",
+      "seatId": 4086,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4479,
+      "name": "Nick Thomas-Symonds",
+      "seat": "Torfaen",
+      "seatId": 4524,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5044,
+      "name": "Adam Thompson",
+      "seat": "Erewash",
+      "seatId": 4043,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 1536,
+      "name": "Emily Thornberry",
+      "seat": "Islington South and Finsbury",
+      "seatId": 4121,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5161,
+      "name": "Richard Tice",
+      "seat": "Boston and Skegness",
+      "seatId": 3929,
+      "party": "Reform UK",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5098,
+      "name": "Dr Marie Tidball",
+      "seat": "Penistone and Stocksbridge",
+      "seatId": 4238,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 163,
+      "name": "Sir Stephen Timms",
+      "seat": "East Ham",
+      "seatId": 4028,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5062,
+      "name": "Nick Timothy",
+      "seat": "West Suffolk",
+      "seatId": 4393,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 5202,
+      "name": "Jessica Toale",
+      "seat": "Bournemouth West",
+      "seatId": 3931,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5282,
+      "name": "Dan Tomlinson",
+      "seat": "Chipping Barnet",
+      "seatId": 3984,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 410,
+      "name": "Jon Trickett",
+      "seat": "Normanton and Hemsworth",
+      "seatId": 4198,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4780,
+      "name": "Laura Trott",
+      "seat": "Sevenoaks",
+      "seatId": 4280,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5121,
+      "name": "Henry Tufnell",
+      "seat": "Mid and South Pembrokeshire",
+      "seatId": 4515,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4462,
+      "name": "Tom Tugendhat",
+      "seat": "Tonbridge",
+      "seatId": 4364,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 4449,
+      "name": "Anna Turley",
+      "seat": "Redcar",
+      "seatId": 4255,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5130,
+      "name": "Matt Turmaine",
+      "seat": "Watford",
+      "seatId": 4383,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4030,
+      "name": "Karl Turner",
+      "seat": "Kingston upon Hull East",
+      "seatId": 4128,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5234,
+      "name": "Laurence Turner",
+      "seat": "Birmingham Northfield",
+      "seatId": 3912,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 429,
+      "name": "Derek Twigg",
+      "seat": "Widnes and Halewood",
+      "seatId": 4399,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4618,
+      "name": "Liz Twist",
+      "seat": "Blaydon and Consett",
+      "seatId": 3921,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5289,
+      "name": "Harpreet Uppal",
+      "seat": "Huddersfield",
+      "seatId": 4112,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5296,
+      "name": "Freddie van Mierlo",
+      "seat": "Henley and Thame",
+      "seatId": 4095,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5067,
+      "name": "Tony Vaughan",
+      "seat": "Folkestone and Hythe",
+      "seatId": 4054,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4076,
+      "name": "Valerie Vaz",
+      "seat": "Walsall and Bloxwich",
+      "seatId": 4377,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 3957,
+      "name": "Martin Vickers",
+      "seat": "Brigg and Immingham",
+      "seatId": 3943,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 4844,
+      "name": "Matt Vickers",
+      "seat": "Stockton West",
+      "seatId": 4334,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 5237,
+      "name": "Chris Vince",
+      "seat": "Harlow",
+      "seatId": 4082,
+      "party": "Labour (Co-op)",
+      "credit": null
+    },
+    {
+      "id": 5216,
+      "name": "Caroline Voaden",
+      "seat": "South Devon",
+      "seatId": 4299,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4871,
+      "name": "Christian Wakeford",
+      "seat": "Bury South",
+      "seatId": 3960,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5136,
+      "name": "Imogen Walker",
+      "seat": "Hamilton and Clyde Valley",
+      "seatId": 4481,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5276,
+      "name": "Chris Ward",
+      "seat": "Brighton Kemptown and Peacehaven",
+      "seatId": 3944,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5240,
+      "name": "Melanie Ward",
+      "seat": "Cowdenbeath and Kirkcaldy",
+      "seatId": 4460,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5071,
+      "name": "Paul Waugh",
+      "seat": "Rochdale",
+      "seatId": 4261,
+      "party": "Labour (Co-op)",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5025,
+      "name": "Chris Webb",
+      "seat": "Blackpool South",
+      "seatId": 3920,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 5226,
+      "name": "Michelle Welsh",
+      "seat": "Sherwood Forest",
+      "seatId": 4286,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4523,
+      "name": "Catherine West",
+      "seat": "Hornsey and Friern Barnet",
+      "seatId": 4108,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4979,
+      "name": "Andrew Western",
+      "seat": "Stretford and Urmston",
+      "seatId": 4343,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4617,
+      "name": "Matt Western",
+      "seat": "Warwick and Leamington",
+      "seatId": 4381,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4527,
+      "name": "Helen Whately",
+      "seat": "Faversham and Mid Kent",
+      "seatId": 4050,
+      "party": "Conservative",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5242,
+      "name": "Michael Wheeler",
+      "seat": "Worsley and Eccles",
+      "seatId": 4413,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5342,
+      "name": "John Whitby",
+      "seat": "Derbyshire Dales",
+      "seatId": 4010,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5105,
+      "name": "Jo White",
+      "seat": "Bassetlaw",
+      "seatId": 3894,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5260,
+      "name": "Katie White",
+      "seat": "Leeds North West",
+      "seatId": 4137,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 39,
+      "name": "Sir John Whittingdale",
+      "seat": "Maldon",
+      "seatId": 4166,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4869,
+      "name": "Nadia Whittome",
+      "seat": "Nottingham East",
+      "seatId": 4225,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4787,
+      "name": "James Wild",
+      "seat": "North West Norfolk",
+      "seatId": 4220,
+      "party": "Conservative",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5055,
+      "name": "Max Wilkinson",
+      "seat": "Cheltenham",
+      "seatId": 3976,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5151,
+      "name": "David Williams",
+      "seat": "Stoke-on-Trent North",
+      "seatId": 4336,
+      "party": "Labour",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4108,
+      "name": "Sir Gavin Williamson",
+      "seat": "Stone, Great Wyrley and Penkridge",
+      "seatId": 4338,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 4776,
+      "name": "Munira Wilson",
+      "seat": "Twickenham",
+      "seatId": 4371,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 1593,
+      "name": "Sammy Wilson",
+      "seat": "East Antrim",
+      "seatId": 4425,
+      "party": "Democratic Unionist Party",
+      "credit": null
+    },
+    {
+      "id": 1440,
+      "name": "Pete Wishart",
+      "seat": "Perth and Kinross-shire",
+      "seatId": 4492,
+      "party": "Scottish National Party",
+      "credit": null
+    },
+    {
+      "id": 5221,
+      "name": "Steve Witherden",
+      "seat": "Montgomeryshire and Glyndŵr",
+      "seatId": 4517,
+      "party": "Labour",
+      "credit": null
+    },
+    {
+      "id": 4384,
+      "name": "Mike Wood",
+      "seat": "Kingswinford and South Staffordshire",
+      "seatId": 4131,
+      "party": "Conservative",
+      "credit": null
+    },
+    {
+      "id": 5328,
+      "name": "Sean Woodcock",
+      "seat": "Banbury",
+      "seatId": 3887,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 1560,
+      "name": "Sir Jeremy Wright",
+      "seat": "Kenilworth and Southam",
+      "seatId": 4124,
+      "party": "Conservative",
+      "credit": "House of Commons/Roger Harris"
+    },
+    {
+      "id": 5331,
+      "name": "Rosie Wrighting",
+      "seat": "Kettering",
+      "seatId": 4126,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5111,
+      "name": "Martin Wrigley",
+      "seat": "Newton Abbot",
+      "seatId": 4196,
+      "party": "Liberal Democrat",
+      "credit": null
+    },
+    {
+      "id": 5267,
+      "name": "Yuan Yang",
+      "seat": "Earley and Woodley",
+      "seatId": 4025,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4598,
+      "name": "Mohammad Yasin",
+      "seat": "Bedford",
+      "seatId": 3899,
+      "party": "Labour",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 5194,
+      "name": "Steve Yemm",
+      "seat": "Mansfield",
+      "seatId": 4170,
+      "party": "Labour",
+      "credit": "House of Commons/Laurie Noble"
+    },
+    {
+      "id": 5140,
+      "name": "Claire Young",
+      "seat": "Thornbury and Yate",
+      "seatId": 4360,
+      "party": "Liberal Democrat",
+      "credit": "House of Commons"
+    },
+    {
+      "id": 4382,
+      "name": "Daniel Zeichner",
+      "seat": "Cambridge",
+      "seatId": 3964,
+      "party": "Labour",
+      "credit": "House of Commons"
+    }
+  ]
+}
