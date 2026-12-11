@@ -1,0 +1,12 @@
+/Users/aryunaferreranakamura/StudioProjects/gov/tools/advent/target/debug/build/serde/33e8ce56a67932cd/out/serde-33e8ce56a67932cd.d: /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /Users/aryunaferreranakamura/StudioProjects/gov/tools/advent/target/debug/build/serde/a4b2dfae0246f0e7/out/private.rs
+
+/Users/aryunaferreranakamura/StudioProjects/gov/tools/advent/target/debug/build/serde/33e8ce56a67932cd/out/libserde-33e8ce56a67932cd.rmeta: /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs /Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs /Users/aryunaferreranakamura/StudioProjects/gov/tools/advent/target/debug/build/serde/a4b2dfae0246f0e7/out/private.rs
+
+/Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/lib.rs:
+/Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/integer128.rs:
+/Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/mod.rs:
+/Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/de.rs:
+/Users/aryunaferreranakamura/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.230/src/private/ser.rs:
+/Users/aryunaferreranakamura/StudioProjects/gov/tools/advent/target/debug/build/serde/a4b2dfae0246f0e7/out/private.rs:
+
+# env-dep:OUT_DIR=/Users/aryunaferreranakamura/StudioProjects/gov/tools/advent/target/debug/build/serde/a4b2dfae0246f0e7/out

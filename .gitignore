@@ -16,6 +16,8 @@
 # next.js
 /.next/
 /out/
+/rate-app/.next/
+/rate-app/out/
 
 # production
 /build

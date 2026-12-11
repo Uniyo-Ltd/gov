@@ -1,0 +1,85 @@
+const assets = new URL('./', import.meta.url);
+const api = 'https://members-api.parliament.uk/api/';
+const textKey = s => s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const pounds = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+const num = new Intl.NumberFormat('en-GB');
+const PAGE = 6;
+const postcode = /^(?:[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}|GIR\s*0AA)$/i;
+function el(tag, text, cls) {const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
+function link(text,url){const a=el('a',text);a.href=url;return a;}
+async function json(url,options){const r=await fetch(url,options);if(!r.ok)throw new Error(String(r.status));return r.json();}
+class MPDirectory extends HTMLElement {
+  async connectedCallback(){
+    if(this.mounted)return;this.mounted=true;
+    this.form=this.querySelector('form');this.input=this.querySelector('input');this.status=this.querySelector('[role=status]');this.results=this.querySelector('.mp-results');this.nav=this.querySelector('nav');this.seq=0;
+    this.form.addEventListener('submit',event=>{event.preventDefault();this.search(true)});
+    this.input.addEventListener('input',()=>{if(this.input.value.trim())this.search(false);else this.clearResults()});
+    this.querySelector('[data-clear]').addEventListener('click',()=>{this.input.value='';this.clearResults();this.input.focus()});
+    this.querySelector('[data-unwrap]').addEventListener('click',()=>this.unwrap());
+    this.querySelector('[data-browse]').addEventListener('click',()=>this.browse());
+    try{
+      const [roster,elections,pack]=await Promise.all(['members.json','elections.json','first-pack.json'].map(file=>json(new URL(file,assets))));
+      this.rows=roster.members.map(m=>({...m,key:textKey(m.name+' '+m.seat)}));this.elections=elections;this.pack=pack;
+      this.close=this.rows.filter(m=>this.elections[m.id]).sort((a,b)=>this.elections[a.id].majority-this.elections[b.id].majority||a.id-b.id);
+      this.querySelector('.roster-info').textContent='Browse election results by winning margin. A close result describes the vote count, not the MP.';
+      const sharedId=new URLSearchParams(location.search).get('mp'),shared=this.rows.find(m=>String(m.id)===sharedId);
+      if(this.input.value.trim())this.search(false);else if(shared){this.filtered=[shared];this.offset=0;this.sortBy='roster';this.render()}else this.browse()
+    }catch{this.status.textContent='The directory could not load. Reload or use Parliament’s official finder.';return}
+    const sources=await Promise.allSettled(['finance.json','staffing.json','office-pound.json'].map(file=>json(new URL(file,assets))));
+    [this.finance,this.staffing,this.office]=sources.map(result=>result.status==='fulfilled'?result.value:null);
+    this.statsReady=true;if(this.filtered)this.render();
+  }
+  clearResults(){if(this.rows)this.browse()}
+  unwrap(){
+    if(!this.rows)return;
+    ++this.seq;this.controller?.abort();this.input.value='';
+    const pool=this.rows.filter(m=>m.id!==this.lastRandom);const m=pool[Math.floor(Math.random()*pool.length)];
+    this.lastRandom=m.id;this.filtered=[m];this.offset=0;this.sortBy='roster';this.status.textContent='A member selected at random.';this.render();
+  }
+  browse(){
+    if(!this.close)return;
+    ++this.seq;this.controller?.abort();this.input.value='';this.filtered=this.close;this.offset=0;this.sortBy='margin';this.render();
+  }
+  async search(submit){
+    const seq=++this.seq;this.controller?.abort();if(!this.rows)return;
+    const q=this.input.value.trim();this.offset=0;
+    if(!q){this.clearResults();return}
+    if(postcode.test(q)){
+      this.filtered=null;this.results.replaceChildren();this.nav.replaceChildren();if(!submit){this.status.textContent='Press Find MP to look up this postcode with UK Parliament.';return}
+      this.status.textContent='Looking up constituency…';this.controller=new AbortController();
+      try{const url=new URL('Location/Constituency/Search',api);url.searchParams.set('searchText',q.toUpperCase());const r=await json(url,{signal:this.controller.signal,referrerPolicy:'no-referrer'});if(seq!==this.seq)return;const seats=new Set(r.items.filter(x=>!x.value.endDate).map(x=>x.value.id));this.filtered=this.rows.filter(m=>seats.has(m.seatId));this.empty='No sitting MP matched this postcode in the directory. Check the postcode or search by constituency.'}catch{if(seq!==this.seq)return;this.status.textContent='Parliament’s postcode lookup is unavailable. Search by constituency name instead.';return}
+    }else{const words=textKey(q).split(' ').filter(Boolean);this.filtered=this.rows.filter(m=>words.every(w=>m.key.includes(w)));this.empty='No matching MP or constituency. Try a surname, constituency or full UK postcode.'}
+    this.sortBy='roster';this.render();
+  }
+  render(){
+    const rows=this.filtered;
+    this.results.replaceChildren();this.nav.replaceChildren();if(!rows.length){this.status.textContent=this.empty||'No matching card.';return}
+    this.status.textContent=this.sortBy==='margin'?`Smallest winning margins first · cards ${this.offset+1}–${Math.min(this.offset+PAGE,rows.length)} of ${rows.length}`:`Showing ${this.offset+1}–${Math.min(this.offset+PAGE,rows.length)} of ${rows.length} ${rows.length===1?'MP':'MPs'}`;
+    for(const m of rows.slice(this.offset,this.offset+PAGE))this.results.append(this.card(m));
+    if(rows.length<=PAGE)return;
+    for(const [name,delta,disabled] of [['Previous',-PAGE,this.offset===0],['Next',PAGE,this.offset+PAGE>=rows.length]]){const btn=el('button',name);btn.type='button';btn.disabled=disabled;btn.addEventListener('click',()=>{this.offset+=delta;this.render();this.status.scrollIntoView({block:'nearest'});this.nav.querySelector(`button:${delta>0?'last':'first'}-child:not(:disabled)`)?.focus()});this.nav.append(btn)}
+  }
+  card(m){
+    const e=this.elections[m.id],card=el('article',undefined,'mp-match'),profile=`https://members.parliament.uk/member/${m.id}/`;
+    card.append(el('span',`UK Parliament member   •   № ${m.id}`,'card-serial'),el('h3',m.name,'card-name'));
+    const frame=el('figure',undefined,'portrait-stage'),local=this.pack[m.id],credit=local?.credit||m.credit;
+    if(credit){const photo=el('img',undefined,'mp-photo');photo.src=local?new URL(local.file,assets):api+`Members/${m.id}/Thumbnail`;photo.alt=`Portrait of ${m.name}`;photo.referrerPolicy='no-referrer';const caption=el('figcaption',undefined,'photo-credit');caption.append(link(credit,local?.source||profile+'career'));frame.append(photo,caption)}
+    else{frame.classList.add('no-photo');frame.append(link('Official portrait ↗',api+`Members/${m.id}/Portrait`))}
+    card.append(frame,el('div',`${m.seat}  ·  ${m.party}`,'party-strip'));
+    const note=`Winning margin: ${num.format(e.majority)} ${e.majority===1?'vote':'votes'}.`;
+    card.append(el('p',note,'civic-note'));
+    const annual=this.office?.members[m.id];
+    if(annual?.total>0 && annual.staff!==null){const p=Math.round(100*annual.staff/annual.total);const visual=el('div',undefined,'staff-share');visual.setAttribute('role','img');visual.setAttribute('aria-label',`About ${p} per cent of recorded parliamentary work costs paid for staff in ${this.office.year}`);const track=el('span',undefined,'staff-share-track');track.append(el('span',undefined,'staff-share-fill'));track.firstChild.style.width=`${p}%`;visual.append(track);const note=el('p',`About ${p}p of every £1 spent on recorded parliamentary work costs went to staff in ${this.office.year}.`,'pound-note');card.append(note,visual)}
+    const back=el('details',undefined,'card-back');back.append(el('summary','Turn over: check the numbers'),el('p',`${e.title} (${e.date}): ${num.format(e.winnerVotes)} votes for ${m.name}; ${num.format(e.runnerVotes)} for ${e.runnerName}. Turnout: ${(100*e.turnout).toFixed(1)}%.`),link('Official election count ↗',profile+'electionresult'));
+    if(annual)back.append(el('p',`${this.office.year} recorded parliamentary work costs: ${pounds.format(annual.total/100)}. Staffing: ${annual.staff===null?'not stated':pounds.format(annual.staff/100)}. The total includes staff, accommodation, travel and subsistence, winding-up and other costs; it is not the MP’s personal salary or just constituency office or rent costs.`),link('IPSA annual spending return ↗',this.office.source));
+    if(this.finance){
+      const f=this.finance,c=f.spend[m.id],s=f.support[m.id],detail=el('details');
+      detail.append(el('summary',c?`${f.period} office costs: ${pounds.format(c.totalPence/100)}`:`No ${f.period} IPSA spending row for this MP`));
+      if(c){const ul=el('ul',undefined,'tree-leaves');for(const v of c.categories){const li=el('li');li.append(el('span',v.name),el('b',v.pence===null?'N/A':pounds.format(v.pence/100)));if(v.remainingPence!=null)li.append(el('span',`${pounds.format(Math.abs(v.remainingPence)/100)} ${v.remainingPence<0?'over budget':'remaining'}`));ul.append(li)}detail.append(ul);if(this.staffing?.[m.id]){const roles=Object.entries(this.staffing[m.id]);detail.append(el('p','Reported staff role entries: '+(roles.length?roles.map(([role,n])=>`${role} × ${n}`).join('; '):'None listed in the “Other staff job title” field.')),link('IPSA staffing return ↗','https://www.theipsa.org.uk/api/download?type=otherInfo&year=24_25'))}}
+      detail.append(link('IPSA annual ledger ↗',f.spendUrl));back.append(detail);
+      const support=el('details');support.append(el('summary',s?`Registered support: ${pounds.format(s.grossPence/100)}`:'No donation entry in this edition'));support.append(el('p','Category 2, '+f.registerDate+'. Gross before returns, including indirect and in-kind support. Missing entries are not lifetime totals.'));if(s?.entries){const list=el('ul');for(const entry of s.entries)list.append(el('li',`${entry.donor} · ${entry.valuePence==null?'Value not stated':pounds.format(entry.valuePence/100)}${entry.type?' · '+entry.type:''}`));support.append(list)}support.append(link('View the register edition ↗',f.registerUrl));back.append(support)
+    }else back.append(el('p',this.statsReady?'Finance snapshot unavailable. Consult the official sources.':'Loading finance snapshot…'));
+    const foot=el('div',undefined,'mp-links');foot.append(link('Parliament profile ↗',profile+'career'),link('Election result ↗',profile+'electionresult'),link('Interests ↗',profile+'registeredinterests'));back.append(foot);card.append(back);const share=new URL(location.href);share.search='';share.searchParams.set('mp',String(m.id));share.hash='find-mp';const permalink=link('Share this card ↗',share.href);permalink.className='card-share';card.append(permalink);return card;
+  }
+}
+if(!customElements.get('mp-directory'))customElements.define('mp-directory',MPDirectory);

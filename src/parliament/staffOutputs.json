@@ -1,0 +1,370 @@
+[
+  {
+    "id": 5097,
+    "roles": [
+      {
+        "title": "Caseworker",
+        "count": 2
+      },
+      {
+        "title": "Communications Officer",
+        "count": 1
+      },
+      {
+        "title": "Constituency Support Officer",
+        "count": 1
+      },
+      {
+        "title": "Office Manager/Senior Parl Assistant",
+        "count": 1
+      },
+      {
+        "title": "Researcher",
+        "count": 1
+      },
+      {
+        "title": "Senior Communications Advisor",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5172,
+    "roles": [
+      {
+        "title": "Caseworker",
+        "count": 2
+      },
+      {
+        "title": "Chief of Staff",
+        "count": 1
+      },
+      {
+        "title": "Communications Officer",
+        "count": 1
+      },
+      {
+        "title": "Constituency Support Officer",
+        "count": 2
+      },
+      {
+        "title": "Intern",
+        "count": 1
+      },
+      {
+        "title": "Parliamentary Assistant",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4212,
+    "roles": [
+      {
+        "title": "Caseworker",
+        "count": 3
+      },
+      {
+        "title": "Chief of Staff",
+        "count": 2
+      },
+      {
+        "title": "Office Manager",
+        "count": 2
+      },
+      {
+        "title": "Research Officer",
+        "count": 1
+      },
+      {
+        "title": "Senior Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Senior Executive Officer",
+        "count": 1
+      },
+      {
+        "title": "Senior Parliamentary Assistant",
+        "count": 1
+      },
+      {
+        "title": "Senior Researcher",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "roles": [
+      {
+        "title": "Communications Officer",
+        "count": 1
+      },
+      {
+        "title": "Parliamentary Assistant",
+        "count": 3
+      },
+      {
+        "title": "Senior Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Senior Parliamentary Assistant",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "id": 5250,
+    "roles": [
+      {
+        "title": "Caseworker",
+        "count": 3
+      },
+      {
+        "title": "Chief of Staff",
+        "count": 2
+      },
+      {
+        "title": "Communications Officer",
+        "count": 1
+      },
+      {
+        "title": "Intern",
+        "count": 3
+      },
+      {
+        "title": "Personal Assistant",
+        "count": 1
+      },
+      {
+        "title": "Researcher",
+        "count": 1
+      },
+      {
+        "title": "Senior Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Senior Executive Officer",
+        "count": 1
+      },
+      {
+        "title": "Senior Press Officer",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4038,
+    "roles": [
+      {
+        "title": "Administrative Officer",
+        "count": 1
+      },
+      {
+        "title": "Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Office Manager",
+        "count": 1
+      },
+      {
+        "title": "Parliamentary Assistant",
+        "count": 1
+      },
+      {
+        "title": "Senior Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Senior Communication Officer",
+        "count": 1
+      },
+      {
+        "title": "Senior Policy Researcher",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5131,
+    "roles": [
+      {
+        "title": "Caseworker",
+        "count": 3
+      },
+      {
+        "title": "Chief of Staff",
+        "count": 1
+      },
+      {
+        "title": "Constituency Assistant",
+        "count": 2
+      },
+      {
+        "title": "Intern",
+        "count": 1
+      },
+      {
+        "title": "Researcher",
+        "count": 1
+      },
+      {
+        "title": "Senior Caseworker",
+        "count": 2
+      },
+      {
+        "title": "Senior Parliamentary Assistant",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5356,
+    "roles": [
+      {
+        "title": "Administrative Officer",
+        "count": 2
+      },
+      {
+        "title": "Researcher",
+        "count": 1
+      },
+      {
+        "title": "Senior Casework Team Leader/Manager",
+        "count": 1
+      },
+      {
+        "title": "Senior Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Senior Policy Researcher",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4743,
+    "roles": [
+      {
+        "title": "Administrative Officer",
+        "count": 1
+      },
+      {
+        "title": "Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Chief of Staff",
+        "count": 1
+      },
+      {
+        "title": "Communications Officer",
+        "count": 1
+      },
+      {
+        "title": "Executive Office Manager",
+        "count": 1
+      },
+      {
+        "title": "Office Manager",
+        "count": 2
+      },
+      {
+        "title": "Parliamentary Assistant",
+        "count": 1
+      },
+      {
+        "title": "Senior Casework Team Leader/Manager",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5112,
+    "roles": [
+      {
+        "title": "Administrative Officer",
+        "count": 1
+      },
+      {
+        "title": "Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Chief of Staff",
+        "count": 1
+      },
+      {
+        "title": "Communications Officer",
+        "count": 1
+      },
+      {
+        "title": "Senior Casework Team Leader/Manager",
+        "count": 1
+      },
+      {
+        "title": "Senior Parliamentary Assistant",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5120,
+    "roles": [
+      {
+        "title": "Caseworker",
+        "count": 2
+      },
+      {
+        "title": "Chief of Staff",
+        "count": 1
+      },
+      {
+        "title": "Parliamentary Assistant",
+        "count": 1
+      },
+      {
+        "title": "Personal Assistant",
+        "count": 1
+      },
+      {
+        "title": "Senior Casework Team Leader/Manager",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5213,
+    "roles": [
+      {
+        "title": "Caseworker",
+        "count": 3
+      },
+      {
+        "title": "Chief of Staff",
+        "count": 1
+      },
+      {
+        "title": "Constituency Assistant",
+        "count": 1
+      },
+      {
+        "title": "Parliamentary Assistant",
+        "count": 1
+      },
+      {
+        "title": "Senior Caseworker",
+        "count": 1
+      },
+      {
+        "title": "Senior Parliamentary Assistant",
+        "count": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+import { execFileSync } from 'node:child_process';
+import { mkdir, mkdtemp, cp, rm, readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { resolve, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+// Publish the public demo, never the private repository or the Next.js dev server.
+const root = fileURLToPath(new URL('../', import.meta.url));
+const out = resolve(process.argv[2] ?? join(root, 'out'));
+const compiled = await mkdtemp(join(root, 'node_modules/.commons-build-'));
+try {
+  execFileSync('cargo',['run','--locked','--quiet','--manifest-path','tools/advent/Cargo.toml'],{cwd:root,stdio:'inherit'});
+  await writeFile(join(compiled, 'package.json'), '{"type":"commonjs"}');
+  execFileSync(join(root,'node_modules/.bin/tsc'), ['--strict','--skipLibCheck','--target','es2020','--module','commonjs','--jsx','react-jsx','--esModuleInterop','--resolveJsonModule','--outDir',compiled,'src/app/page.tsx'], {cwd:root,stdio:'inherit'});
+  const page = createRequire(import.meta.url)(join(compiled,'app/page.js'));
+  const body = renderToStaticMarkup(page.default());
+  const {title,description}=page.metadata;
+  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10372e"><title>${title}</title><meta name="description" content="${description}"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta name="twitter:card" content="summary"><link rel="icon" href="./mp-directory/art/civic-mark.svg" type="image/svg+xml"></head><body>${body}</body></html>`;
+  await mkdir(out, {recursive:true});
+  const dataDir = join(root,'public/mp-directory');
+  const {members} = JSON.parse(await readFile(join(dataDir,'members.json'),'utf8'));
+  const byId = new Map(members.map(m=>[m.id,m]));
+  const scored = JSON.parse(await readFile(join(root,'src/parliament/impactCases.json'),'utf8'));
+  for (const row of scored) {
+    const member = byId.get(row.id);
+    if (!member || member.seat!==row.seat || !row.cases.length) throw Error(`Unmatched impact case: ${row.name}`);
+    row.credit = member.credit || null;
+  }
+  await writeFile(join(dataDir,'scored-cases.json'),JSON.stringify(scored));
+  for (const dir of ['commons-portraits','mp-directory']) await cp(join(root,'public',dir),join(out,dir),{recursive:true});
+  await writeFile(join(out,'index.html'),html);
+  execFileSync(join(root,'node_modules/.bin/next'),['build',join(root,'rate-app')],{cwd:root,stdio:'inherit'});
+  await cp(join(root,'rate-app/out'),join(out,'rate-study'),{recursive:true});
+  console.log(`Built public site in ${out}`);
+} finally {
+  await rm(compiled,{recursive:true,force:true});
+}

@@ -1,0 +1,9 @@
+/* The wrapper covers only the illustration: controls and evidence are usable throughout. */
+.winter-tear{position:absolute;inset:0;z-index:4;pointer-events:none;animation:release-seal 900ms both}
+.winter-tear::before,.winter-tear::after{content:'F R O S T W I N G';display:grid;place-items:center;position:absolute;inset:0;color:#fff3cd;text-shadow:0 1px #482d27;font:italic 700 clamp(18px,5vw,38px)/1 Georgia,serif;letter-spacing:.12em;background:linear-gradient(117deg,transparent 24%,#f5f2c757 33%,transparent 43%,#4c071856 58%,#b7eed638 64%,transparent 73%),repeating-linear-gradient(90deg,#ffd78c11 0 1px,transparent 1px 5px),linear-gradient(155deg,#591838 4%,#152b36 24%,#266052 51%,#142e36 76%,#9e2644);box-shadow:inset 0 5px 1px #b4a991,inset 0 7px 1px #eadbb2,inset 0 -6px 2px #d0c8ac;animation:tear-west 580ms 185ms cubic-bezier(.48,.02,.2,1) both;clip-path:polygon(0 0,52% 0,49% 14%,55% 26%,49% 37%,52% 49%,46% 60%,50% 69%,45% 83%,49% 100%,0 100%)}
+.winter-tear::after{clip-path:polygon(52% 0,100% 0,100% 100%,49% 100%,45% 83%,50% 69%,46% 60%,52% 49%,49% 37%,55% 26%,49% 14%);animation-name:tear-east}
+@keyframes tear-west{0%{transform:none}100%{transform:translate(-73%,12%) rotate(-14deg)}}
+@keyframes tear-east{0%{transform:none}100%{transform:translate(73%,-17%) rotate(12deg)}}
+@keyframes release-seal{0%,85%{opacity:1}100%{opacity:0;visibility:hidden}}
+#civic-advent[data-motion=off] .winter-tear{display:none}
+@media(prefers-reduced-motion:reduce){.winter-tear{display:none}}

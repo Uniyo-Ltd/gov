@@ -1,0 +1,74 @@
+[
+  {
+    "id": 172,
+    "amount": 270312.39,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 5131,
+    "amount": 181221.31,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 4212,
+    "amount": 290168.59,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 5120,
+    "amount": 231211.94,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 5213,
+    "amount": 243911.08,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 5112,
+    "amount": 202750.08,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 5097,
+    "amount": 178644.20,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 5172,
+    "amount": 178250.27,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 4038,
+    "amount": 178829.58,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 5356,
+    "amount": 209116.28,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 5250,
+    "amount": 230302.69,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  },
+  {
+    "id": 4743,
+    "amount": 264074.38,
+    "period": "2024-25",
+    "url": "https://theipsa.org.uk/api/download?type=totalSpend&year=24_25"
+  }
+]

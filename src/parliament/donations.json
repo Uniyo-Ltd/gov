@@ -1,0 +1,84 @@
+[
+  {"id":172,"asOf":"2025-02-03","entries":[
+    {"donor":"London TULO","amount":4000,"description":"Monetary; Category 2(b). Registered 2024-08-02; published 2024-08-04."},
+    {"donor":"FBU","amount":2000,"description":"Monetary; Category 2(b). Registered and published 2024-07-22."},
+    {"donor":"Unite the Union","amount":4000,"description":"Monetary; Category 2(b). Registered and published 2024-07-22."},
+    {"donor":"CWU","amount":3000,"description":"Monetary; Category 2(b). Registered and published 2024-07-22."},
+    {"donor":"RMT Union","amount":5000,"description":"Monetary; Category 2(b). Registered and published 2024-07-22."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=172&ExcludeExpired=false&Take=100"},
+  {"id":5131,"asOf":"2025-02-03","entries":[
+    {"donor":"EDF Energy Ltd","amount":2000,"description":"Monetary; Category 2(a); event sponsorship. Registered 2024-08-19; published 2024-09-02."},
+    {"donor":"Kevin Craig","amount":10000,"description":"Monetary; Category 2(a). Registered and published 2024-08-02."},
+    {"donor":"Kevin Craig","amount":5124,"description":"In-kind provision of telemarketing; Category 2(a). Registered and published 2024-08-02."},
+    {"donor":"PLMR Ltd","amount":2355,"description":"Monetary; Category 2(a); event sponsorship. Registered and published 2024-08-02."},
+    {"donor":"GMB","amount":10000,"description":"Monetary; Category 2(a). Registered and published 2024-08-02."},
+    {"donor":"Precision Print Management Services Ltd","amount":5000,"description":"Monetary; Category 2(a). Registered and published 2024-08-02."},
+    {"donor":"PLMR Ltd","amount":5248.30,"description":"Monetary; Category 2(a); event sponsorship. Registered and published 2024-08-02."},
+    {"donor":"Gary Lubner","amount":15000,"description":"Monetary; Category 2(a). Registered and published 2024-08-02."},
+    {"donor":"CWU","amount":2000,"description":"Monetary; Category 2(a); for General Election campaign. Registered and published 2024-08-02."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=5131&ExcludeExpired=false&Take=100"},
+  {"id":4212,"asOf":"2025-02-03","entries":[
+    {"donor":"DCD Properties Ltd","amount":1950,"description":"Monetary; Category 2(a); campaign donation. Registered 2024-08-20; published 2024-09-02."},
+    {"donor":"Euro Packaging UK Limited","amount":1950,"description":"Monetary; Category 2(a); campaign donation, returned to donor on 2024-09-09. Registered 2024-08-20; published 2024-09-02."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=4212&ExcludeExpired=false&Take=100"},
+  {"id":5120,"asOf":"2025-02-03","entries":[
+    {"donor":"Mustafa Ismail","amount":2000,"description":"Monetary; Category 2(b). Registered 2024-08-03; published 2024-08-04."},
+    {"donor":"Muhammed Juneid Ibrahim","amount":5000,"description":"Monetary; Category 2(b). Registered 2024-08-02; published 2024-08-04."},
+    {"donor":"Farooq Patel","amount":5000,"description":"Monetary; Category 2(b). Registered 2024-08-02; published 2024-08-04."},
+    {"donor":"Mustafa Ismail","amount":2000,"description":"Monetary; Category 2(b). Registered 2024-08-02; published 2024-08-04."},
+    {"donor":"Farooq Patel","amount":5000,"description":"Monetary; Category 2(b). Registered and published 2024-08-02."},
+    {"donor":"Sabiya Piranie","amount":7000,"description":"Monetary; Category 2(b). Registered and published 2024-07-31."},
+    {"donor":"Syon Tax","amount":2485,"description":"Monetary; Category 2(b). Registered 2024-07-30; published 2024-07-31."},
+    {"donor":"Stainton March Ltd","amount":5000,"description":"Monetary; Category 2(b); for campaigning. Registered 2024-07-31; published 2024-07-31."},
+    {"donor":"SPS Consult Ltd","amount":5000,"description":"Monetary; Category 2(b); Election Campaign. Registered and published 2024-07-30."},
+    {"donor":"Smart Strategies Ltd","amount":5000,"description":"Monetary; Category 2(b). Registered and published 2024-07-30."},
+    {"donor":"Euronat International","amount":5000,"description":"Monetary; Category 2(b). Registered and published 2024-07-30."},
+    {"donor":"Rakhila Parveen","amount":5000,"description":"Monetary; Category 2(b). Registered and published 2024-07-30."},
+    {"donor":"Obsidian Tax","amount":5000,"description":"Monetary; Category 2(b). Registered and published 2024-07-30."},
+    {"donor":"Humberstone Investment Ltd","amount":5000,"description":"Monetary; Category 2(b). Registered and published 2024-07-30."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=5120&ExcludeExpired=false&Take=100"},
+  {"id":5213,"asOf":"2025-02-03","entries":[
+    {"donor":"Labour Together Limited","amount":10000,"description":"Monetary; Category 2(a). Registered and published 2024-08-04."},
+    {"donor":"Francesca Sainsbury Perrin","amount":20000,"description":"Monetary; Category 2(b). Registered and published 2024-08-04."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=5213&ExcludeExpired=false&Take=100"},
+  {"id":5112,"asOf":"2025-02-03","entries":[
+    {"donor":"Joelle Fuss","amount":2000,"description":"Monetary; Category 2(a); for election campaigning. Registered and published 2024-08-02."},
+    {"donor":"Daniel Neidle","amount":2500,"description":"Monetary; Category 2(a); for election campaigning. Registered and published 2024-07-23."},
+    {"donor":"Stuart Roden","amount":5000,"description":"Monetary; Category 2(a); for election campaigning. Registered and published 2024-07-22."},
+    {"donor":"Francesca Perrin","amount":10000,"description":"Monetary; Category 2(a); for the election campaign. Registered and published 2024-07-22."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=5112&ExcludeExpired=false&Take=100"},
+  {"id":5097,"asOf":"2025-02-03","entries":[
+    {"donor":"Community Union","amount":5000,"description":"Monetary; Category 2(a); campaign support. Registered and published 2024-08-04."},
+    {"donor":"Ruth Driscoll","amount":3000,"description":"Monetary; Category 2(a); campaign support. Registered and published 2024-08-04."},
+    {"donor":"CWU Eastern Region","amount":2000,"description":"Monetary; Category 2(a); support for campaign. Registered and published 2024-08-04."},
+    {"donor":"Unison","amount":6133.53,"description":"Monetary; Category 2(a); campaign support. Registered and published 2024-08-04."},
+    {"donor":"Community Union","amount":5000,"description":"Monetary; Category 2(a); campaign support. Registered and published 2024-08-04."},
+    {"donor":"GMB Union","amount":5000,"description":"Monetary; Category 2(a); campaign donation. Registered and published 2024-08-04."},
+    {"donor":"Labour Together Ltd","amount":10000,"description":"Monetary; Category 2(a); campaign donation. Registered and published 2024-08-04."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=5097&ExcludeExpired=false&Take=100"},
+  {"id":5172,"asOf":"2025-02-03","entries":[
+    {"donor":"The Communication Workers Union","amount":2100,"description":"Monetary; Category 2(a); for general election campaign. Registered and published 2024-08-01."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=5172&ExcludeExpired=false&Take=100"},
+  {"id":4038,"asOf":"2025-02-03","entries":[
+    {"donor":"OPD Group Ltd","amount":15000,"description":"Monetary; Category 2(a); for local campaigning. Registered 2024-07-26; published 2024-07-30."},
+    {"donor":"Angeline Tyler","amount":7000,"description":"Monetary; Category 2(a); for general election campaign. Registered 2024-07-25; published 2024-07-30."},
+    {"donor":"David Mason","amount":2000,"description":"Monetary; Category 2(a); for local campaigning. Registered and published 2024-07-25."},
+    {"donor":"Labour Together Limited","amount":5000,"description":"Monetary; Category 2(a); for local campaigning. Registered and published 2024-07-25."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=4038&ExcludeExpired=false&Take=100"},
+  {"id":5356,"asOf":"2025-02-03","entries":[
+    {"donor":"Centre for Brexit Policy Ltd","amount":1478,"description":"In-kind PR promotional work (£1,250) and Parliamentary reception (£228) in support of Private Member’s Bill; Category 2(b). Registered 2024-12-23; published 2024-12-27."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=5356&ExcludeExpired=false&Take=100"},
+  {"id":5250,"asOf":"2025-02-03","entries":[
+    {"donor":"John Wakefield","amount":2000,"description":"Monetary; Category 2(a). Registered 2024-08-20; published 2024-09-02."},
+    {"donor":"John Clothier","amount":3000,"description":"Monetary; Category 2(a). Registered 2024-08-07; published 2024-09-02."},
+    {"donor":"Mark Petterson","amount":6204,"description":"Monetary; Category 2(a). Registered 2024-08-01; published 2024-08-04."},
+    {"donor":"Sarah Wakefield","amount":2150,"description":"Monetary; Category 2(a). Registered 2024-07-31; published 2024-08-04."},
+    {"donor":"Lucy Paisley","amount":3000,"description":"Monetary; Category 2(a). Registered 2024-07-31; published 2024-08-04."},
+    {"donor":"Jane Lindstrand","amount":4500,"description":"Monetary; Category 2(a). Registered 2024-07-31; published 2024-08-04."},
+    {"donor":"Jefferson Horsley","amount":12500,"description":"Monetary; Category 2(a). Registered 2024-07-31; published 2024-08-04."},
+    {"donor":"Strongvox Ltd","amount":5000,"description":"Monetary; Category 2(a). Registered 2024-07-31; published 2024-08-01."},
+    {"donor":"Amos Ellis Consulting Ltd","amount":10000,"description":"Monetary; Category 2(a). Registered 2024-07-31; published 2024-08-01."},
+    {"donor":"D P Energy Ltd","amount":2000,"description":"Monetary; Category 2(a). Registered and published 2024-07-31."}
+  ],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=5250&ExcludeExpired=false&Take=100"},
+  {"id":4743,"asOf":"2025-02-03","entries":[],"url":"https://interests-api.parliament.uk/api/v2/Interests?RegisterId=760&MemberId=4743&ExcludeExpired=false&Take=100"}
+]

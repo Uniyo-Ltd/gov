@@ -1,0 +1,88 @@
+[
+  {
+    "id": 5123,
+    "name": "Ms Polly Billington",
+    "seat": "East Thanet",
+    "cases": [
+      {
+        "title": "Canterbury–South Thanet bus link restored",
+        "before": "The direct bus link between Ramsgate and Canterbury had been lost, making travel to work and training harder for some residents.",
+        "after": "Stagecoach's timetable effective 20 September 2026 lists service 44 linking Canterbury with Wingham, Sandwich, Cliffsend, Ramsgate and Westwood Cross.",
+        "role": "Billington campaigned for more than two years and backed a petition signed by more than 800 constituents. Stagecoach's managing director said the connection followed route and timetable work with Kent County Council and local representatives; the report does not attribute the decision solely to the MP.",
+        "date": "2026-08-29",
+        "source": "https://www.bbc.co.uk/news/articles/cx2z520yxp4o",
+        "sourceLabel": "BBC News: Bus route to restore link between city and towns",
+        "proof": "https://tiscon-maps-stagecoachbus.s3.amazonaws.com/Timetables/South%20East/Kent/Thanet%20%26%20Dover%20September%202026/43%20as%20at%20Sep%202026.pdf",
+        "proofLabel": "Stagecoach South East timetable effective 20 September 2026, listing service 44"
+      }
+    ]
+  },
+  {
+    "id": 4391,
+    "name": "Judith Cummins",
+    "seat": "Bradford South",
+    "cases": [
+      {
+        "title": "Tong Street Post Office reopened",
+        "before": "The Tong Street branch closed in October 2025, leaving local residents without the service for nine months.",
+        "after": "The branch reopened in July 2026 with a new postmaster and was operating again by the time of the reopening ceremony reported in August.",
+        "role": "Cummins said she campaigned to get the branch reopened and attended its reopening. The Post Office separately said it had identified the area as needing a branch; reporting does not establish that her campaign alone caused the reopening.",
+        "date": "2026-08-22",
+        "source": "https://www.thetelegraphandargus.co.uk/news/26486231.tong-street-post-office-reopens-questions-remain/",
+        "sourceLabel": "Bradford Telegraph and Argus: Tong Street Post Office reopens but questions remain"
+      }
+    ]
+  },
+  {
+    "id": 4654,
+    "name": "Matt Rodda",
+    "seat": "Reading Central",
+    "cases": [
+      {
+        "title": "Reading bus route 22 saved from closure",
+        "before": "Reading Buses' route 22 was at risk of closure after passenger numbers fell.",
+        "after": "The route was saved, with a new electric bus also due to be introduced to help reduce running costs.",
+        "role": "Rodda campaigned with residents, surveyed and wrote to them, raised the issue with the operator and council, and organised a public meeting attended by more than 140 people. He credited Reading Borough Council's transport lead with intervening and finding a way to make the route viable; the outcome was collaborative, not his alone.",
+        "date": "2026-07-16",
+        "source": "https://www.readingchronicle.co.uk/news/26284217.reading-mps-campaign-help-save-reading-bus-service/",
+        "sourceLabel": "Reading Chronicle: Reading MP's campaign to help save Reading bus service"
+      }
+    ]
+  },
+  {
+    "id": 5000,
+    "name": "Alistair Strathern",
+    "seat": "Hitchin",
+    "cases": [
+      {
+        "title": "Great Ashby kept its half-hourly SB7 bus service",
+        "before": "Arriva planned to cut the SB7 serving Great Ashby from every 30 minutes to hourly.",
+        "after": "Arriva and Hertfordshire County Council agreed to find funding to maintain buses every 30 minutes; an Intalink timetable effective 1 November 2026 lists SB7 departures from Great Ashby every 30 minutes during much of the weekday daytime. The service's future remains under monitoring.",
+        "role": "Strathern joined local councillors in urging the council and Arriva to work together and helped secure hundreds of residents' backing for the campaign. The report describes a community effort and notes the service will continue to be monitored.",
+        "date": "2026-09-18",
+        "source": "https://www.thecomet.net/news/26561160.great-ashby-keep-30-minute-sb7-bus-services-running/",
+        "sourceLabel": "The Comet: Great Ashby to keep 30-minute SB7 bus services running",
+        "proof": "https://passenger-line-assets.s3.eu-west-1.amazonaws.com/intalink/service/edd7da97-093b-49b5-936b-a16ba15e3134-timetable-20261101-d32753e5.pdf",
+        "proofLabel": "Intalink SB7 timetable effective 1 November 2026, listing Great Ashby departures"
+      }
+    ]
+  },
+  {
+    "id": 1482,
+    "name": "Graham Stuart",
+    "seat": "Beverley and Holderness",
+    "cases": [
+      {
+        "title": "Lloyds cheque deposits returned at Post Offices and Banking Hubs",
+        "before": "Lloyds customers could no longer deposit cheques at Post Offices and Banking Hubs after the bank ended the service.",
+        "after": "Lloyds restored cheque deposits at Post Offices and Banking Hubs from September 2026; Devon County Council confirmed the service was available again to residents and businesses.",
+        "role": "Stuart's account says he took up the issue after constituents raised it, wrote to Lloyds, raised it in Parliament and coordinated a letter backed by 121 MPs. This attribution is his own account; Devon County Council independently confirms the service's return and says concerns from councils, MPs and community groups contributed, but does not single him out.",
+        "date": "2026-09-02",
+        "source": "https://www.grahamstuart.com/news/withernsea-westminster-graham-delivers-cheque-victory-local-residents",
+        "sourceLabel": "Graham Stuart MP: From Withernsea to Westminster (MP account)",
+        "proof": "https://www.devon.gov.uk/news/lloyds-cheque-deposit-service-returns-post-offices-across-devon/",
+        "proofLabel": "Devon County Council: Lloyds cheque deposit service returns to Post Offices across Devon"
+      }
+    ]
+  }
+]
