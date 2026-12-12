@@ -25,7 +25,7 @@ async function loadCalendar() {
       button.type = 'button';
       button.dataset.day = String(row.day);
       button.className = `advent-door door-tone-${tones[row.day - 1]}`;
-      button.setAttribute('aria-label', `Open day ${row.day}: ${story.title}`);
+      button.setAttribute('aria-label', `Open window ${row.day}: ${story.title}`);
       if (row.day === today) button.classList.add('is-today');
       const number = document.createElement('span');
       number.className = 'door-number';
@@ -54,7 +54,7 @@ async function loadCalendar() {
       }
     });
   } catch {
-    doors.textContent = 'The doors are resting just now. Please refresh to try again.';
+    doors.textContent = 'The windows are resting just now. Please refresh to try again.';
   }
 }
 loadCalendar();

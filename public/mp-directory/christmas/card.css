@@ -78,3 +78,26 @@
   #story .collectible-flipper { transition: none; }
 }
 #story.collectible-dialog{height:min(540px,calc(100dvh - 20px));width:min(388px,calc(100vw - 20px))}#story .collectible-face{justify-content:safe center}#story .collectible-front{gap:clamp(4px,1.2svh,10px)}#story .collectible-art{max-height:40%}#story .collectible-lines p{font-size:clamp(13px,4vw,16px);overflow:visible;text-overflow:clip;white-space:normal}#story .collectible-title{font-size:clamp(21px,6.5vw,28px)}#story .collectible-back-title{font-size:clamp(19px,6vw,24px)}
+#story .collectible-front { justify-content: flex-start; gap: 5px; padding: 28px 18px 14px; }
+#story .collectible-portraits { position: relative; z-index: 1; display: flex; flex: none; align-items: center; justify-content: center; width: 100%; height: 154px; margin: 0 auto; }
+#story .collectible-portrait { display: block; flex: none; width: clamp(130px, 40vw, 150px); height: clamp(130px, 40vw, 150px); border: 5px double #e5c87e; border-radius: 50%; object-fit: cover; object-position: center; box-shadow: 0 0 0 3px #3c321d, 0 7px 18px #0008; }
+#story .collectible-art { position: absolute; right: max(0px, calc(50% - 115px)); bottom: 0; width: 58px; height: 58px; max-height: none; margin: 0; padding: 3px; border: 1px solid #e5c87e; border-radius: 50%; background: #09273a; object-fit: contain; filter: drop-shadow(0 4px 5px #0008); }
+#story .collectible-mp-title { flex: none; margin: 0; color: #fff4dc; font-size: clamp(20px, 6vw, 27px); line-height: 1.05; }
+#story .collectible-topic { z-index: 1; flex: none; max-width: 100%; margin: 0; color: #f0d38c; text-align: center; text-wrap: balance; font: 700 clamp(16px, 4.8vw, 20px)/1.15 Georgia,'Times New Roman',serif; }
+#story .collectible-lines { flex: none; margin: 0; }
+#story .collectible-lines p { margin: 1px 0; font-size: clamp(13px, 3.8vw, 15px); line-height: 1.2; white-space: normal; overflow-wrap: anywhere; }
+#story .collectible-photo-credit { z-index: 1; flex: none; width: 100%; margin: 0 0 5px; color: #e2ce9f; text-align: center; font: .75rem/1.45 system-ui,sans-serif; overflow-wrap: anywhere; }
+#story .collectible-photo-credit .collectible-source { display: inline; margin: 0; font: inherit; }
+#story .collectible-back { justify-content: flex-start; }
+#story .collectible-front .collectible-flip-button { margin-top: auto; }
+@media (max-width: 380px) {
+  #story .collectible-front { padding: 26px 12px 12px; gap: 4px; }
+  #story .collectible-portraits { height: 138px; }
+  #story .collectible-portrait { width: 130px; height: 130px; }
+  #story .collectible-art { right: calc(50% - 105px); width: 52px; height: 52px; }
+  #story .collectible-mp-title { font-size: 20px; }
+  #story .collectible-lines p { font-size: 13px; }
+}
+#story .collectible-front{justify-content:safe center;gap:clamp(7px,1.6svh,13px)}
+#story .collectible-front .collectible-flip-button{margin-top:10px}
+#story .collectible-back{justify-content:safe center}
