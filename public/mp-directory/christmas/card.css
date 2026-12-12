@@ -34,6 +34,8 @@
   border-radius: 15px; content: "✦"; color: #e5c878; font-size: 17px; line-height: 1;
   padding: 6px; text-align: right; pointer-events: none;
 }
+/* perspective must sit on the flipper's direct parent; on the dialog (a grandparent) the flip rendered flat */
+#story .collectible { perspective: 1400px; }
 #story .collectible-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 720ms cubic-bezier(.2,.72,.18,1); }
 #story .collectible.is-flipped .collectible-flipper { transform: rotateY(180deg); }
 #story .collectible-face {
