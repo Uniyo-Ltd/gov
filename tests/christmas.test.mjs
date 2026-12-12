@@ -35,6 +35,27 @@ test('Christmas calendar has 24 matching, distinct stories with concise fronts a
   }
 });
 
+test('every calendar row has a distinct local JPEG portrait', async () => {
+  const rows = await loadJson('public/mp-directory/advent.json');
+  const ids = rows.map(row => row.id);
+  assert.equal(new Set(ids).size, ids.length, 'portrait member IDs are distinct');
+
+  for (const row of rows) {
+    assert.ok(Number.isInteger(row.id) && row.id > 0, `day ${row.day} has a valid member ID`);
+    const portrait = await readFile(path.join(root, `public/mp-directory/christmas/portraits/${row.id}.jpg`));
+    assert.ok(portrait.length >= 3, `day ${row.day} portrait is not empty`);
+    assert.deepEqual(portrait.subarray(0, 3), Buffer.from([0xff, 0xd8, 0xff]), `day ${row.day} portrait has JPEG magic`);
+  }
+});
+
+test('page headline matches the requested wording', async () => {
+  const page = await readFile(path.join(root, 'src/app/page.tsx'), 'utf8');
+  const heading = page.match(/<h1>([\s\S]*?)<\/h1>/)?.[1];
+  assert.ok(heading, 'page has an H1');
+  const normalized = heading.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  assert.equal(normalized, 'open a window to celebrate a public servant of the year');
+});
+
 test('all calendar and scene artwork is present', async () => {
   const assets = [
     ...Array.from({ length: 12 }, (_, i) => `ornament-${i + 1}.webp`),

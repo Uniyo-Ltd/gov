@@ -45,14 +45,21 @@ export function openCard(row, story, trigger) {
   ornament.setAttribute('aria-hidden', 'true');
   const day = Number(story?.day ?? row.day);
   const top = node('div', 'collectible-topline', `${day} December`);
+  const portraitRow = node('div', 'collectible-portraits');
+  const portrait = node('img', 'collectible-portrait');
+  portrait.src = new URL(`portraits/${Number(row.id)}.jpg`, import.meta.url).href;
+  portrait.alt = `Official portrait of ${row.name}, MP`;
+  portrait.draggable = false;
   const art = node('img', 'collectible-art');
   art.src = new URL(`story-${Number(row.day)}.webp`, import.meta.url).href;
   art.alt = '';
   art.draggable = false;
-  const heading = node('h2', 'collectible-title', story?.title || row.topic);
+  portraitRow.append(portrait, art);
+  const heading = node('h2', 'collectible-title collectible-mp-title', `${row.name} MP`);
   heading.id = 'collectible-title';
+  const topic = node('h3', 'collectible-topic', row.day === 1 ? 'Backing Firefighters' : (story?.title || row.topic));
   const copy = node('div', 'collectible-lines');
-  for (const line of lines) copy.append(node('p', '', String(line).slice(0, 27)));
+  for (const line of lines) copy.append(node('p', '', String(line)));
   const flip = node('button', 'collectible-flip-button');
   flip.type = 'button';
   flip.setAttribute('aria-label', 'Flip card for details');
@@ -66,6 +73,8 @@ export function openCard(row, story, trigger) {
   const date = node('time', 'collectible-date', dateText);
   if (dateText) date.dateTime = row.date;
   const source = sourceLink('Read Parliament’s answer ↗', row.source);
+  const photoCredit = node('p', 'collectible-photo-credit');
+  photoCredit.append(document.createTextNode('Photo © '), document.createTextNode(row.credit || 'House of Commons'), document.createTextNode(' · '), sourceLink('portrait source', `https://members.parliament.uk/member/${encodeURIComponent(row.id)}/portrait`), document.createTextNode(' · '), sourceLink('CC BY 3.0', 'https://creativecommons.org/licenses/by/3.0/'), document.createTextNode(' · circular crop.'));
   const flipBack = node('button', 'collectible-flip-button collectible-flip-back');
   flipBack.type = 'button';
   flipBack.append(node('span', 'collectible-flip-icon', '↻'), node('span', '', 'Flip back'));
@@ -80,8 +89,8 @@ export function openCard(row, story, trigger) {
   flip.addEventListener('click', () => { setFlipped(true); flipBack.focus(); });
   flipBack.addEventListener('click', () => { setFlipped(false); flip.focus(); });
 
-  front.append(ornament, top, art, heading, copy, flip);
-  back.append(backTop, backTitle, seat, detail, date, source, flipBack);
+  front.append(ornament, top, portraitRow, heading, topic, copy, flip);
+  back.append(backTop, backTitle, seat, detail, date, source, photoCredit, flipBack);
   flipper.append(front, back);
   card.append(flipper, close);
   dialog.replaceChildren(card);
@@ -93,6 +102,7 @@ export function openCard(row, story, trigger) {
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      if (dialog.open || (document.activeElement !== document.body && !dialog.contains(document.activeElement))) return;
       if (dialog.dataset.collectibleReturnFocus === 'true') {
         dialog.dataset.collectibleReturnFocus = 'false';
         if (dialog._cardTrigger?.isConnected) dialog._cardTrigger.focus({ preventScroll: true });
