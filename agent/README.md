@@ -77,6 +77,22 @@ Set `CIVIC_LIVE_PARLIAMENT=1` to add each MP's latest written questions, fetched
 - Start it with `python -m agent.evidence_agent`, then connect its own mailbox through its Inspector link, the same way as the chat agent.
 - Tests: `python3 -m unittest tests.test_evidence_agent`.
 
+## Westminster Watch Agent (third agent)
+
+`agent/watch_agent.py` lets people follow MPs and receive Westminster Unwrapped doors in ASI:One. The chat agent forwards watch commands to it over the `WestminsterWatch` protocol (`agent/watch_protocol.py`) and credits it ("Handled by Westminster Watch Agent"); people can also message it directly.
+
+| Command | What happens |
+|---|---|
+| `watch Rachel Blake` | Follow an MP. A live baseline is taken; you are messaged when they table a new written question (UK Parliament API). |
+| `advent` / `daily door` | One Westminster Unwrapped door per day, 1-24 December, from the same `advent.json` the website uses. `stop advent` to stop. |
+| `what's new` | Check now for questions since you last looked. |
+| `my watches`, `unwatch <MP>`, `unwatch all` | Manage the list (up to 5 MPs each). |
+
+- Settings: `WATCH_AGENT_SEED` (required, distinct), `WATCH_AGENT_PORT` (8003), `WATCH_ALLOWED_SENDERS` (the chat agent address; forwarded requests from anyone else are refused), `WATCH_INTERVAL_S` (default 3600, minimum 300), `WATCH_STORAGE_DIR` (default `~/.ask-westminster`, outside the repo). On the chat agent: `WATCH_AGENT_ADDRESS`.
+- Stored: agent addresses and member ids only. Sent out: only numeric member ids, to the UK Parliament API.
+- Not yet verified: whether ASI:One shows messages an agent sends later (push notifications) in the user's chat. `what's new` works either way.
+- Tests: `python3 -m unittest tests.test_watch_agent`.
+
 ## Nebius Token Factory and Tavily (optional)
 
 - **Nebius Token Factory** (`NEBIUS_API_KEY`, optional `NEBIUS_MODEL`, default `Qwen/Qwen3-30B-A3B-Instruct-2507`, `NEBIUS_TIMEOUT_S`, default 8): general MP questions get a short answer written by an open model from numbered evidence (reviewed records plus live written questions when `CIVIC_LIVE_PARLIAMENT=1`). The model may cite only the evidence ids it was given; unknown ids, timeouts or malformed output fall back to the dated answer, and links always come from the evidence, never from the model. The reply says which model wrote it. **Claim verdicts never go to the model**: they stay with the reviewed checker. Note: the web handler's default model (`deepseek-ai/DeepSeek-R1-0528`) is not offered by Token Factory at the time of writing; set `NEBIUS_MODEL` wherever `NEBIUS_API_KEY` is set.

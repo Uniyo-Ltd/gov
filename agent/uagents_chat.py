@@ -157,6 +157,39 @@ def evidence_attribution(address: str) -> str:
     return f"\n\nChecked by Westminster Evidence Agent ({address[:12]}…{address[-6:]})"
 
 
+WATCH_TIMEOUT = 10
+
+
+def watch_agent_address() -> str:
+    """Address of the Westminster Watch Agent, if configured (WATCH_AGENT_ADDRESS)."""
+    value = os.environ.get("WATCH_AGENT_ADDRESS", "").strip()
+    return value if re.fullmatch(r"agent1[0-9a-z]{20,90}", value) else ""
+
+
+def is_watch_request(text: str) -> bool:
+    package = "" if __package__ is None else "agent."
+    try:
+        return importlib.import_module(f"{package}watch_protocol").is_watch_command(text)
+    except ModuleNotFoundError:
+        return False
+
+
+async def forward_watch(ctx: Context, subscriber: str, text: str) -> str:
+    """Hand a watch command to the Watch Agent on behalf of the user and return its reply."""
+    package = "" if __package__ is None else "agent."
+    try:
+        proto = importlib.import_module(f"{package}watch_protocol")
+        request_id = str(uuid4())
+        response, _status = await ctx.send_and_receive(
+            watch_agent_address(), proto.WatchRequest(request_id=request_id, subscriber=subscriber, text=text),
+            response_type=proto.WatchResponse, timeout=WATCH_TIMEOUT)
+        if response is not None and response.request_id == request_id and not response.error and response.text:
+            return response.text[:MAX_REPLY - 60] + "\n\nHandled by Westminster Watch Agent."
+    except Exception:
+        pass
+    return "The watch service isn't reachable right now. Please try again later; claim checks still work."
+
+
 def pending_key(sender: str, session: object) -> tuple[str, str]:
     return sender, str(session)
 
@@ -500,6 +533,12 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                         raise ValueError("invalid audit response")
                 except Exception:
                     answer = "The edition audit could not be completed safely. Check startup, Luxor configuration, network availability, and the operator-approved one-shot setting; review local logs without sharing secrets."
+            contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
+            await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+            return
+        elif watch_agent_address() and is_watch_request(question):
+            pending.pop(key, None)
+            answer = await forward_watch(ctx, sender, question)
             contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
             await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
             return
