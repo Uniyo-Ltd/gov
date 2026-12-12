@@ -34,19 +34,26 @@
   border-radius: 15px; content: "✦"; color: #e5c878; font-size: 17px; line-height: 1;
   padding: 6px; text-align: right; pointer-events: none;
 }
-/* perspective must sit on the flipper's direct parent; on the dialog (a grandparent) the flip rendered flat */
+/* Keep perspective on the card while painting only the active face for iOS. */
 #story .collectible { perspective: 1400px; }
-#story .collectible-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 720ms cubic-bezier(.2,.72,.18,1); }
-#story .collectible.is-flipped .collectible-flipper { transform: rotateY(180deg); }
+#story .collectible-flipper { position: relative; width: 100%; height: 100%; }
 #story .collectible-face {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
   min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
   padding: 27px 22px 18px; border-radius: 15px; border: 1px solid rgb(239 218 166 / 25%);
   background: radial-gradient(ellipse at 50% 12%, #1a5360 0, #103c50 31%, #0b2942 72%, #071b32 100%);
-  backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 #story .collectible-face::after { position: absolute; inset: 7px; border: 1px solid rgb(218 184 105 / 38%); border-radius: 11px; content: ""; pointer-events: none; }
-#story .collectible-back { transform: rotateY(180deg); padding-top: 38px; }
+#story .collectible-back { padding-top: 38px; }
+#story .collectible:not(.is-flipped) .collectible-back { display: none !important; }
+#story .collectible.is-flipped .collectible-front { display: none !important; }
+#story .collectible.is-flipped .collectible-back { display: flex !important; }
+@media (prefers-reduced-motion: no-preference) {
+  #story .collectible.is-flipped .collectible-back { animation: collectible-turn-in 280ms ease-out both; }
+  #story .collectible:not(.is-flipped) .collectible-front { animation: collectible-turn-out 280ms ease-out both; }
+}
+@keyframes collectible-turn-in { from { transform: rotateY(-65deg); } to { transform: rotateY(0); } }
+@keyframes collectible-turn-out { from { transform: rotateY(65deg); } to { transform: rotateY(0); } }
 #story .collectible-topline { z-index: 1; width: 100%; flex: none; color: #e5cb8d; text-align: center; font: 600 .78rem/1.35 system-ui,sans-serif; letter-spacing: .12em; }
 #story .collectible-star { z-index: 1; position: absolute; top: 58px; right: 23px; color: #f4d987; text-shadow: 0 0 12px #f4d98799; }
 #story .collectible-close { position: absolute; z-index: 4; top: 21px; right: 21px; width: 38px; height: 38px; border: 1px solid #dfc47f; border-radius: 50%; background: #09273a; color: #fff2cf; font: 26px/1 Georgia,serif; cursor: pointer; }
@@ -75,9 +82,6 @@
   #story .collectible-close { top: 17px; right: 17px; }
   #story .collectible-back-title { margin-top: 14px; }
   #story .collectible-seat { margin-bottom: 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #story .collectible-flipper { transition: none; }
 }
 #story.collectible-dialog{height:min(540px,calc(100dvh - 20px));width:min(388px,calc(100vw - 20px))}#story .collectible-face{justify-content:safe center}#story .collectible-front{gap:clamp(4px,1.2svh,10px)}#story .collectible-art{max-height:40%}#story .collectible-lines p{font-size:clamp(13px,4vw,16px);overflow:visible;text-overflow:clip;white-space:normal}#story .collectible-title{font-size:clamp(21px,6.5vw,28px)}#story .collectible-back-title{font-size:clamp(19px,6vw,24px)}
 #story .collectible-front { justify-content: flex-start; gap: 5px; padding: 28px 18px 14px; }
