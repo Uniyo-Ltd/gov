@@ -4,7 +4,7 @@
 
 **Profile description:** Ask Westminster helps editors check public claims about local services against dated public evidence, clarify the place when needed, and draft cautious corrected wording. It is an evidence aid, not a live timetable or publishing service.
 
-**Agentverse public address:** pending owner connection and independent verification. Do not publish or imply an address until the authorised owner has connected the profile and another person has verified it.
+**Agentverse addresses:** chat `agent1q2ct2tzrjh36k9ytj8m0gnj3xqcnmej7twd3wf46zhvqge0gmh2gv2zhu7k`, evidence `agent1qgserfrjje0aevc7t5a0cq30a6702qdl65sleh8t5wa6srnslv4a6cjmt2l`, watch `agent1q2cyp9t8xvnwzkdj2w0lssk7wm6m6d50t8x5dslc3rlapnphh3fzg2jrnxx`. All three are registered with mailboxes and run on Fly.io. Discovery and a full conversation from an independent ASI:One account are still to be verified.
 
 ## Sprint onboarding and submission
 
@@ -54,9 +54,21 @@ python -m agent.uagents_chat
 
 Use the project's Python 3.12 environment with the pinned requirements. Do not start the process before the authorised operator has completed mailbox registration. This local launch is not proof of public discovery or a completed conversation.
 
-The direct judge URL is [Ask Westminster](https://commons-critter-christmas.vercel.app/?check=1). The public Agentverse address remains pending owner connection and independent verification. Add a real address only after that verification, then test discovery and a complete conversation from an independent account. Do not simulate discovery or claim a successful test from a local run.
+The direct judge URL is [Ask Westminster](https://commons-critter-christmas.vercel.app/?check=1). The agents are registered (addresses at the top of this file) and run on Fly.io. Independent verification is still pending: test discovery and a complete conversation from an independent account before claiming it. Do not simulate discovery or claim a successful test from a local run.
 
 A configured `CIVIC_ASK_ENDPOINT` must be an approved `/api/ask` URL. `UAGENT_PORT` defaults to 8001. Server-only inference settings are `NEBIUS_API_KEY`, `NEBIUS_MODEL` and `NEBIUS_BASE_URL`. No paid inference is needed for offline development. Never share or expose credentials.
+
+## Deployment (Fly.io)
+
+All three agents run in one container on Fly.io (`Dockerfile`, `fly.toml`, `deploy/run_agents.py`). The launcher starts the evidence and watch agents first, then the chat agent, and restarts any that exit.
+
+- **No public IP and no open ports.** Mailbox agents only make outbound connections to Agentverse, so nothing listens on the internet.
+- **Secrets** (`UAGENT_SEED`, `EVIDENCE_AGENT_SEED`, `WATCH_AGENT_SEED`, `NEBIUS_API_KEY`, `TAVILY_API_KEY`) are set with `fly secrets` and never stored in the image or repository. Non-secret settings and the public agent addresses are in `fly.toml`.
+- **Cost is capped by design:** one `shared-cpu-1x` 512 MB machine and a 1 GB volume (`/data`, watch subscriptions), roughly $3.50 a month. Delete the app after judging.
+- **One copy per seed.** Never run an agent locally while the Fly copy is running: two processes with the same seed split one mailbox. Stop locally first, or `fly scale count 0` before local testing.
+- Deploy: `fly deploy --remote-only --no-public-ips --ha=false`. Logs: `fly logs -a ask-westminster-agents`.
+
+The mailboxes did not change when the agents moved from a laptop to Fly: a mailbox is tied to the agent address, which comes from the seed.
 
 ## Privacy and evidence limits
 

@@ -61,9 +61,45 @@ The strict Hackpack check is expected to exit nonzero at present; it reports out
 
 Open `http://127.0.0.1:4173/`. Add `?mp=5123` to select East Thanet. Add `?check=1` to open the claim checker automatically for a local preview. The static server only serves built files; it does not run the API or Python ACP process. Stop it with Ctrl+C. `node scripts/evaluate-claims.mjs` exercises offline acceptance cases using local records and Node built-ins; it does not prove live inference, deployment, ACP interoperability or independent discovery.
 
-## Chat and agent
+## Chat and agents
 
-The Python ACP adapter is `agent/uagents_chat.py`; local setup and operator boundaries are in [agent/README.md](agent/README.md). Its features run locally in Python chat; public ACP use awaits authorised Agentverse registration. The public address remains pending owner connection and independent verification. A local Python test does not establish live ACP operation.
+Three Fetch.ai agents run the chat side. All use the Agent Chat Protocol and are registered on Agentverse through mailboxes; they run on one small Fly.io machine (London, no public IP), so they do not depend on anyone's laptop.
+
+| Agent | Address | Job |
+|---|---|---|
+| **Westminster Public Records Agent** | `agent1q2ct2tzrjh36k9ytj8m0gnj3xqcnmej7twd3wf46zhvqge0gmh2gv2zhu7k` | The one people talk to in ASI:One. Answers MP questions, hands claims to the Evidence Agent and watch commands to the Watch Agent. |
+| **Westminster Evidence Agent** | `agent1qgserfrjje0aevc7t5a0cq30a6702qdl65sleh8t5wa6srnslv4a6cjmt2l` | Checks claims with the reviewed checker and rechecks the source pages through Tavily. Answers only the chat agent. |
+| **Westminster Watch Agent** | `agent1q2cyp9t8xvnwzkdj2w0lssk7wm6m6d50t8x5dslc3rlapnphh3fzg2jrnxx` | `watch <MP>` alerts for new written questions; `advent` sends one Westminster Unwrapped door a day. |
+
+```mermaid
+flowchart LR
+    person(["Person in ASI:One"]) --> asi["ASI:One"]
+    visitor(["Website visitor"]) --> site["Westminster Unwrapped<br/>Vercel site + /api/ask"]
+    asi -->|"Agent Chat Protocol"| mailbox[("Agentverse<br/>mailboxes")]
+
+    subgraph fly["Fly.io machine · London · no public IP"]
+        chat["Public Records Agent<br/>(chat)"]
+        evidence["Evidence Agent"]
+        watch["Watch Agent"]
+    end
+
+    mailbox <-->|"agents poll outbound"| chat
+    chat -->|"WestminsterEvidence<br/>via Agentverse"| evidence
+    chat -->|"WestminsterWatch<br/>via Agentverse"| watch
+
+    evidence --> checker["Reviewed claim checker<br/>claim-cli.mjs + dated snapshots"]
+    evidence --> tavily["Tavily Extract<br/>4 allowlisted source pages"]
+    chat --> nebius["Nebius Token Factory<br/>open model, general MP questions"]
+    chat --> parliament["UK Parliament APIs<br/>written questions"]
+    watch --> parliament
+    watch --> advent["advent.json<br/>24 Unwrapped doors"]
+    site --> checker
+```
+
+- **Claims** are always decided by the reviewed checker, never by a model. **Nebius** only writes short answers to general MP questions from numbered evidence it cannot add to.
+- **Mailboxes** belong to each agent's address (derived from its private seed), not to a machine, so the agents can move hosts without re-registering.
+- Setup, settings, tests and deployment: [agent/README.md](agent/README.md).
+- Not yet verified: discovery and a complete conversation from an independent ASI:One account.
 
 ## Privacy and limits
 

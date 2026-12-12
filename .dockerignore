@@ -1,0 +1,8 @@
+*
+!agent/
+!public/mp-directory/
+!deploy/
+agent/**/__pycache__
+agent/vercel/
+**/*_data.json
+**/.env*
