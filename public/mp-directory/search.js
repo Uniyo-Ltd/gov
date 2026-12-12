@@ -1,7 +1,9 @@
 const assets = new URL('./', import.meta.url);
 const api = 'https://members-api.parliament.uk/api/';
+const postcodeApi = 'https://api.postcodes.io/postcodes/';
 const textKey = s => s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 import { rankMembers } from './search-filter.js';
+import { appendReceiptActions } from './receipt.js';
 const pounds = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
 const num = new Intl.NumberFormat('en-GB');
 const PAGE = 6;
@@ -13,23 +15,32 @@ class MPDirectory extends HTMLElement {
   async connectedCallback(){
     if(this.mounted)return;this.mounted=true;
     if(typeof WebAssembly==='object')this.loadWasm();
-    this.form=this.querySelector('form');this.input=this.querySelector('input');this.status=this.querySelector('[role=status]');this.results=this.querySelector('.mp-results');this.nav=this.querySelector('nav');this.seq=0;
-    this.form.addEventListener('submit',event=>{event.preventDefault();this.search(true)});
-    this.input.addEventListener('input',()=>{if(this.input.value.trim())this.search(false);else this.clearResults()});
-    this.querySelector('[data-clear]').addEventListener('click',()=>{this.input.value='';this.clearResults();this.input.focus()});
+    this.form=this.querySelector('[data-name-search]');this.input=this.form.querySelector('input');this.postcodeForm=this.querySelector('[data-postcode-search]');this.postcodeInput=this.postcodeForm.querySelector('input');this.status=this.querySelector('[role=status]');this.results=this.querySelector('.mp-results');this.nav=this.querySelector('nav');this.seq=0;
+    this.form.addEventListener('submit',event=>{event.preventDefault();this.search(true,this.input.value,false)});
+    this.postcodeForm.addEventListener('submit',event=>{event.preventDefault();this.search(true,this.postcodeInput.value,true)});
+    this.input.addEventListener('input',()=>{if(this.input.value.trim())this.search(false,this.input.value,false);else this.clearResults()});
+    this.querySelector('[data-clear]').addEventListener('click',()=>{this.input.value='';this.postcodeInput.value='';this.clearResults();this.input.focus()});
     this.querySelector('[data-unwrap]').addEventListener('click',()=>this.unwrap());
     this.querySelector('[data-browse]').addEventListener('click',()=>this.browse());
     try{
       const [roster,elections,pack]=await Promise.all(['members.json','elections.json','first-pack.json'].map(file=>json(new URL(file,assets))));
       this.rows=roster.members.map(m=>({...m,key:textKey(m.name+' '+m.seat)}));this.elections=elections;this.pack=pack;
+      const records=await Promise.allSettled(['scored-cases.json','everyday.json','advent.json'].map(file=>json(new URL(file,assets))));
+      this.scored=records[0].status==='fulfilled'?records[0].value:[];
+      this.everyday=records[1].status==='fulfilled'?records[1].value:{};
+      this.advent=records[2].status==='fulfilled'?records[2].value:[];
       this.close=this.rows.filter(m=>this.elections[m.id]).sort((a,b)=>this.elections[a.id].majority-this.elections[b.id].majority||a.id-b.id);
       this.querySelector('.roster-info').textContent='Browse election results by winning margin. A close result describes the vote count, not the MP.';
       const sharedId=new URLSearchParams(location.search).get('mp'),shared=this.rows.find(m=>String(m.id)===sharedId);
-      if(this.input.value.trim())this.search(false);else if(shared){this.filtered=[shared];this.offset=0;this.sortBy='roster';this.render()}else this.browse()
+      if(this.input.value.trim())this.search(false);else if(shared){this.filtered=[shared];this.offset=0;this.sortBy='roster';this.render();this.focusRecord()}else this.browse()
     }catch{this.status.textContent='The directory could not load. Reload or use Parliament’s official finder.';return}
     const sources=await Promise.allSettled(['finance.json','staffing.json','office-pound.json'].map(file=>json(new URL(file,assets))));
     [this.finance,this.staffing,this.office]=sources.map(result=>result.status==='fulfilled'?result.value:null);
-    this.statsReady=true;if(this.filtered)this.render();
+    this.statsReady=true;if(this.filtered){const restore=this.results.contains(document.activeElement)&&document.activeElement.matches('.card-name');this.render();if(restore)this.focusRecord()}
+  }
+  focusRecord(){
+    const heading=this.results.querySelector('.card-name');if(!heading)return;
+    heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'center'});
   }
   async loadWasm(){
     try{
@@ -50,16 +61,29 @@ class MPDirectory extends HTMLElement {
     if(!this.close)return;
     ++this.seq;this.controller?.abort();this.input.value='';this.filtered=this.close;this.offset=0;this.sortBy='margin';this.render();
   }
-  async search(submit){
+  async search(submit,value=this.input.value,isPostcode=false){
     const seq=++this.seq;this.controller?.abort();if(!this.rows)return;
-    const q=this.input.value.trim();this.offset=0;
+    const q=value.trim();this.offset=0;
     if(!q){this.clearResults();return}
-    if(postcode.test(q)){
-      this.filtered=null;this.results.replaceChildren();this.nav.replaceChildren();if(!submit){this.status.textContent='Press Find MP to look up this postcode with UK Parliament.';return}
+    if(isPostcode){
+      if(!postcode.test(q)){this.status.textContent='Enter a complete UK postcode, such as SW1A 0AA.';this.postcodeInput.focus();return}
       this.status.textContent='Looking up constituency…';this.controller=new AbortController();
-      try{const url=new URL('Location/Constituency/Search',api);url.searchParams.set('searchText',q.toUpperCase());const r=await json(url,{signal:this.controller.signal,referrerPolicy:'no-referrer'});if(seq!==this.seq)return;const seats=new Set(r.items.filter(x=>!x.value.endDate).map(x=>x.value.id));this.filtered=this.rows.filter(m=>seats.has(m.seatId));this.empty='No sitting MP matched this postcode in the directory. Check the postcode or search by constituency.'}catch{if(seq!==this.seq)return;this.status.textContent='Parliament’s postcode lookup is unavailable. Search by constituency name instead.';return}
-    }else{const ids=this.wasmRank?JSON.parse(this.wasmRank(q,this.rows.length)):null;const found=ids&&new Set(ids);this.filtered=found?this.rows.filter(m=>found.has(m.id)):rankMembers(this.rows,q);this.empty='No matching MP or constituency. Try a surname, constituency or full UK postcode.'}
+      try {
+        const url=new URL(encodeURIComponent(q.toUpperCase().replace(/\s+/g,'')),postcodeApi);
+        const response=await fetch(url,{signal:this.controller.signal,referrerPolicy:'no-referrer'});
+        if(seq!==this.seq)return;
+        if(response.status===404){this.status.textContent='That postcode was not found. Check it and try again.';return}
+        if(!response.ok)throw new Error('service');
+        const result=await response.json();
+        if(seq!==this.seq)return;
+        if(result.status!==200||!result.result){this.status.textContent='No constituency was returned for that postcode. Check it or search by constituency.';return}
+        const seat=textKey(result.result.parliamentary_constituency_2024||result.result.parliamentary_constituency||'');
+        this.filtered=this.rows.filter(m=>textKey(m.seat)===seat);
+        this.empty='The constituency was found, but no sitting MP matched it in this directory.';
+      }catch(error){if(seq!==this.seq||error.name==='AbortError')return;this.status.textContent=navigator.onLine===false?'You appear to be offline. Reconnect to look up a postcode, or search a constituency already loaded.':'Postcode lookup is temporarily unavailable. Search by constituency instead.';return}
+    }else{const ids=this.wasmRank?JSON.parse(this.wasmRank(q,this.rows.length)):null;const found=ids&&new Set(ids);this.filtered=found?this.rows.filter(m=>found.has(m.id)):rankMembers(this.rows,q);this.empty='No matching MP or constituency. Try a surname or constituency.'}
     this.sortBy='roster';this.render();
+    if(isPostcode&&this.filtered.length)this.focusRecord();
   }
   render(){
     const rows=this.filtered;
@@ -89,7 +113,11 @@ class MPDirectory extends HTMLElement {
       detail.append(link('IPSA annual ledger ↗',f.spendUrl));back.append(detail);
       const support=el('details');support.append(el('summary',s?`Registered support: ${pounds.format(s.grossPence/100)}`:'No donation entry in this edition'));support.append(el('p','Category 2, '+f.registerDate+'. Gross before returns, including indirect and in-kind support. Missing entries are not lifetime totals.'));if(s?.entries){const list=el('ul');for(const entry of s.entries)list.append(el('li',`${entry.donor} · ${entry.valuePence==null?'Value not stated':pounds.format(entry.valuePence/100)}${entry.type?' · '+entry.type:''}`));support.append(list)}support.append(link('View the register edition ↗',f.registerUrl));back.append(support)
     }else back.append(el('p',this.statsReady?'Finance snapshot unavailable. Consult the official sources.':'Loading finance snapshot…'));
-    const foot=el('div',undefined,'mp-links');foot.append(link('Parliament profile ↗',profile+'career'),link('Election result ↗',profile+'electionresult'),link('Interests ↗',profile+'registeredinterests'));back.append(foot);card.append(back);const share=new URL(location.href);share.search='';share.searchParams.set('mp',String(m.id));share.hash='find-mp';const permalink=link('Share this card ↗',share.href);permalink.className='card-share';card.append(permalink);return card;
+    const foot=el('div',undefined,'mp-links');foot.append(link('Parliament profile ↗',profile+'career'),link('Election result ↗',profile+'electionresult'),link('Interests ↗',profile+'registeredinterests'));back.append(foot);card.append(back);
+    const scored=this.scored?.find(row=>row.id===m.id),reviewed=scored?.cases?.[0],everyday=this.everyday?.[m.id],door=this.advent?.find(row=>row.id===m.id);
+    const outcome=reviewed?{title:reviewed.title,change:reviewed.after,limit:reviewed.role,sourceLabel:reviewed.sourceLabel,source:reviewed.source,date:reviewed.date}:everyday&&door?{title:everyday.headline,change:everyday.change,limit:everyday.limit,sourceLabel:'UK Parliament written question',source:door.source,date:door.date}:null;
+    appendReceiptActions(card,{kind:'mp',id:m.id,title:outcome?.title||m.name,seat:outcome?`${m.name} · ${m.seat}`:m.seat,change:outcome?.change||'No reviewed outcome in this edition. This is not zero impact.',limit:outcome?.limit||'The election result identifies the winner. It does not measure their impact on people’s lives.',sourceLabel:outcome?.sourceLabel||'UK Parliament · member profile',source:outcome?.source||profile,date:outcome?.date});
+    return card;
   }
 }
 if(!customElements.get('mp-directory'))customElements.define('mp-directory',MPDirectory);

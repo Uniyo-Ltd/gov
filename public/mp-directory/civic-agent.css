@@ -1,0 +1,26 @@
+#open-civic-agent{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:calc(100% - 24px);margin:18px auto 30px;padding:11px 17px;border:1px solid #9e8759;border-radius:999px;background:#f6efdf;color:#173a34;font:700 14px/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;box-shadow:0 3px 12px #173a3412;cursor:pointer}
+#open-civic-agent:hover{background:#eee2c8}
+#open-civic-agent:focus-visible,.civic-agent-dialog button:focus-visible,.civic-agent-dialog textarea:focus-visible{outline:3px solid #386d72;outline-offset:3px}
+#open-civic-agent small{color:#55665e;font-size:11px;font-weight:600}
+.civic-agent-dialog{position:fixed;inset:0;width:min(640px,calc(100% - 32px));max-width:none;max-height:min(760px,calc(100dvh - 32px));margin:auto;padding:0;overflow:auto;border:1px solid #d4c6a6;border-radius:20px;background:#fffdf7;color:#20383b;box-shadow:0 24px 90px #10231f66;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.civic-agent-dialog::backdrop{background:#0d211d9c;backdrop-filter:blur(3px)}
+.civic-agent-panel{padding:clamp(20px,5vw,34px)}
+.civic-agent-panel header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;padding-bottom:18px;border-bottom:1px solid #e6ddcc}
+.civic-agent-eyebrow{margin:0 0 8px;color:#637369;font-size:10px;font-weight:800;letter-spacing:.11em}
+.civic-agent-panel h2{margin:0;color:#173a34;font:700 clamp(26px,6vw,36px)/1.05 Georgia,serif}
+.civic-agent-close{flex:none;width:38px;height:38px;border:1px solid #c9c1b2;border-radius:50%;background:#fffdf7;color:#243d3a;font-size:24px;line-height:1;cursor:pointer}
+.civic-agent-intro{margin:16px 0;color:#495b58;font-size:14px;line-height:1.55}
+.civic-agent-form{display:grid;gap:9px}
+.civic-agent-form label{font-size:13px;font-weight:750}
+.civic-agent-form textarea{box-sizing:border-box;width:100%;min-height:92px;resize:vertical;padding:12px;border:1px solid #b7b4a8;border-radius:10px;background:#fff;color:#20383b;font:inherit;font-size:15px;line-height:1.45}
+.civic-agent-form button{justify-self:start;min-height:42px;padding:9px 16px;border:1px solid #153b34;border-radius:999px;background:#173a34;color:white;font:700 14px/1.2 system-ui,-apple-system,sans-serif;cursor:pointer}
+.civic-agent-form button:hover{background:#285d4d}
+.civic-agent-form button:disabled{opacity:.55;cursor:wait}
+.civic-agent-status{min-height:1.4em;margin:13px 0 0;color:#52635d;font-size:13px;line-height:1.45}
+.civic-agent-answer{margin-top:10px;padding:15px;border:1px solid #d9d2c3;border-radius:12px;background:#f8f5ed;color:#283f40;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.civic-agent-answer[hidden]{display:none}
+.civic-agent-sources{margin:12px 0 0;padding-top:10px;border-top:1px solid #ded7c8;font-size:12px}
+.civic-agent-dialog a{color:#245d68;font-weight:700;text-underline-offset:2px}
+.civic-agent-panel footer{margin-top:18px;color:#66736c;font-size:11px;line-height:1.45}
+@media(max-width:520px){.civic-agent-dialog{inset:auto 0 0;width:100%;max-height:min(88dvh,780px);margin:0;border-right:0;border-bottom:0;border-left:0;border-radius:18px 18px 0 0}.civic-agent-panel{padding:20px 17px max(22px,env(safe-area-inset-bottom))}#open-civic-agent{flex-wrap:wrap;gap:4px 7px;margin:14px auto 24px}}
+@media(prefers-reduced-motion:reduce){.civic-agent-dialog::backdrop{backdrop-filter:none}}

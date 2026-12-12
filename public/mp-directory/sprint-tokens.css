@@ -105,3 +105,12 @@ body #civic-advent dialog .impact-feature .impact-change{color:#28282b}
 body #civic-advent dialog .impact-feature .impact-limit{color:#3c342e;background:#e9e4d9;border-color:#84542c}
 body #civic-advent dialog .impact-evidence summary{min-height:44px}
 body #civic-advent,body #civic-advent dialog{font-variant-numeric:tabular-nums}
+.receipt-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-block:12px}
+.receipt-actions button{min-height:44px;cursor:pointer;font:700 13px system-ui;border:1px solid #56b9cc;border-radius:8px;padding:9px 12px;color:white;background:#075d78}
+.receipt-actions input{max-width:100%;box-sizing:border-box}
+.receipt-actions [hidden]{display:none}
+.receipt-actions [role=status]{font:13px/1.4 system-ui}
+#find-mp #open-civic-agent small{color:inherit}
+/* Reserve both counters before reading the visitor's saved Advent progress. */
+#civic-advent .cabinet-label .advent-progress{flex:0 1 12.5em;text-align:start}
+#civic-advent .scene-actions .unwrap-next{width:13.8em;justify-content:space-between;text-align:start;font-variant-numeric:tabular-nums}
