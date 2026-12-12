@@ -23,6 +23,7 @@ Settings (environment):
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import importlib
 import os
 import re
@@ -299,6 +300,9 @@ def create_agent() -> Agent:
         if not re.fullmatch(r"agent1[0-9a-z]{20,90}", request.subscriber or ""):
             await ctx.send(sender, WatchResponse(request_id=request.request_id, text="", error="bad subscriber"))
             return
+        ctx.logger.info("watch command (forwarded): action=%s subscriber=%s",
+                        (request.text.split() or ["?"])[0].lower()[:12],
+                        hashlib.sha256(request.subscriber.encode()).hexdigest()[:8])
         text = await handle_command(store, request.subscriber, request.text)
         await ctx.send(sender, WatchResponse(request_id=request.request_id, text=text))
 
@@ -307,6 +311,8 @@ def create_agent() -> Agent:
         await ctx.send(sender, ChatAcknowledgement(timestamp=datetime.now(timezone.utc), acknowledged_msg_id=msg.msg_id))
         text = " ".join(item.text for item in msg.content if isinstance(item, TextContent)).strip()
         if text:
+            ctx.logger.info("watch command (direct chat): action=%s subscriber=%s",
+                            (text.split() or ["?"])[0].lower()[:12], hashlib.sha256(sender.encode()).hexdigest()[:8])
             await ctx.send(sender, chat_reply(await handle_command(store, sender, text)))
 
     @chat_proto.on_message(ChatAcknowledgement)

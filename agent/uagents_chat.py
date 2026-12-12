@@ -7,6 +7,8 @@ online record selection; it falls back to local exact catalogue facts on failure
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import logging
 import json
 import importlib
 import os
@@ -188,6 +190,23 @@ async def forward_watch(ctx: Context, subscriber: str, text: str) -> str:
     except Exception:
         pass
     return "The watch service isn't reachable right now. Please try again later; claim checks still work."
+
+
+def log_info(ctx: object, message: str, *args) -> None:
+    """Log through the agent's logger when there is one (tests may pass a bare context)."""
+    (getattr(ctx, "logger", None) or logging.getLogger("westminster.chat")).info(message, *args)
+
+
+def sender_tag(sender: str) -> str:
+    """Short one-way tag for logs: counts unique senders without recording who they are."""
+    return hashlib.sha256(sender.encode()).hexdigest()[:8]
+
+
+async def send_chat_reply(ctx: Context, sender: str, contents: list, started: float) -> None:
+    message = ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents)
+    await ctx.send(sender, message)
+    log_info(ctx, "chat reply sent: sender=%s chars=%d latency=%.1fs",
+                    sender_tag(sender), len(message.text()), time.monotonic() - started)
 
 
 def pending_key(sender: str, session: object) -> tuple[str, str]:
@@ -493,6 +512,9 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
         if len(replied) > MAX_PENDING:
             replied.pop(next(iter(replied)))
         await ctx.send(sender, ChatAcknowledgement(timestamp=datetime.now(timezone.utc), acknowledged_msg_id=msg.msg_id))
+        started = time.monotonic()
+        log_info(ctx, "chat message received: sender=%s chars=%d", sender_tag(sender),
+                        sum(len(item.text) for item in msg.content if isinstance(item, TextContent)))
         for old_key, (_, expires) in list(pending.items()):
             if expires <= now:
                 del pending[old_key]
@@ -534,13 +556,13 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                 except Exception:
                     answer = "The edition audit could not be completed safely. Check startup, Luxor configuration, network availability, and the operator-approved one-shot setting; review local logs without sharing secrets."
             contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
-            await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+            await send_chat_reply(ctx, sender, contents, started)
             return
         elif watch_agent_address() and is_watch_request(question):
             pending.pop(key, None)
             answer = await forward_watch(ctx, sender, question)
             contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
-            await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+            await send_chat_reply(ctx, sender, contents, started)
             return
         elif question.casefold() == "payment demo":
             pending.pop(key, None)
@@ -554,7 +576,7 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
             except Exception:
                 answer = "The offline payment simulation could not be completed."
             contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
-            await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+            await send_chat_reply(ctx, sender, contents, started)
             return
         else:
             # Edition choices are opt-in and isolated from the public-record flow.
@@ -570,7 +592,7 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                 pending.pop(key, None)
                 if choice == "menu":
                     contents = options.menu_content()
-                    await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+                    await send_chat_reply(ctx, sender, contents, started)
                     return
                 try:
                     desk = importlib.import_module(f"{package}editor_desk")
@@ -582,7 +604,7 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                 except Exception:
                     answer = "I couldn’t prepare that edition. Please try again; regular public-record checks remain free."
                 contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
-                await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+                await send_chat_reply(ctx, sender, contents, started)
                 return
             pending_case = pending.get(key)
             selected_id = None
@@ -639,9 +661,9 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                             asyncio.to_thread(nebius.compose, question, member, evidence),
                             float(os.environ.get("NEBIUS_TIMEOUT_S", "8")) + 1)
                         composed = composed_answer(member, body, evidence, question)
-                        ctx.logger.info("nebius composed reply: model=%s latency=%ss", body["model"], body["latency_s"])
+                        log_info(ctx, "nebius composed reply: model=%s latency=%ss", body["model"], body["latency_s"])
                     except Exception as exc:  # timeout, bad JSON, unknown evidence ids: use the dated answer
-                        ctx.logger.info("nebius fallback: %s", type(exc).__name__)
+                        log_info(ctx, "nebius fallback: %s", type(exc).__name__)
                 if composed:
                     answer = composed
                 else:
@@ -659,7 +681,7 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
         contents = [TextContent(type="text", text=answer)]
         if not clarify:
             contents.append(EndSessionContent(type="end-session"))
-        await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+        await send_chat_reply(ctx, sender, contents, started)
 
     agent.include(protocol, publish_manifest=True)
     return agent
