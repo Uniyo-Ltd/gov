@@ -65,3 +65,14 @@ Do not submit personal or confidential information. A configured remote service 
 The records are dated snapshots. They do not prove live service, punctuality, sole credit or future continuation. Clarify ambiguous identity or location rather than transferring a story between places. An MCP connection cannot complete an official submission; an authorised human must follow current instructions and verify submission directly.
 
 Set `CIVIC_VERIFY_SOURCES=1` to enable optional public source rechecks; by default, the agent uses its dated snapshot.
+
+Set `CIVIC_LIVE_PARLIAMENT=1` to add each MP's latest written questions, fetched live from the [UK Parliament Written Questions API](https://questions-statements-api.parliament.uk/index.html) (4 s timeout, 15-minute cache, only the numeric member id is sent). It applies to general MP questions, not claim checks; if the API is unavailable the dated answer is returned unchanged. Asking a question shows parliamentary activity, not an outcome.
+
+## Westminster Evidence Agent (second agent)
+
+`agent/evidence_agent.py` is a separate agent, **Westminster Evidence Agent**, with its own seed and port (8002). The chat agent sends it each claim using the `WestminsterEvidence` protocol (`agent/evidence_protocol.py`). The evidence agent runs the same reviewed checker (`agent/claim-cli.mjs`) and, if asked, the member's live written questions, then returns the result. It never sees who the end user is: only the question text and an optional member id.
+
+- Chat agent setting: `EVIDENCE_AGENT_ADDRESS=agent1…`. When it is set, verified replies end with "Checked by Westminster Evidence Agent". If the evidence agent is unset, slow (8 s) or replies to a different request, the chat agent checks locally, exactly as before.
+- Evidence agent settings: `EVIDENCE_AGENT_SEED` (required, different from the chat agent's), `EVIDENCE_AGENT_PORT` (default 8002), `EVIDENCE_ALLOWED_SENDERS` (comma-separated chat agent address(es); recommended).
+- Start it with `python -m agent.evidence_agent`, then connect its own mailbox through its Inspector link, the same way as the chat agent.
+- Tests: `python3 -m unittest tests.test_evidence_agent`.

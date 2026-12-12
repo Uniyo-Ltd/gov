@@ -17,6 +17,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import URLError
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from uuid import uuid4
 from uagents import Agent, Context, Protocol
@@ -103,6 +104,44 @@ def checked_answer(result: dict) -> tuple[str, list[dict]]:
     formatted = re.sub(r"[ \t]+", " ", "\n\n".join(sections))
     formatted = re.sub(r"\n{3,}", "\n\n", formatted).strip()
     return formatted[:MAX_REPLY], []
+
+EVIDENCE_TIMEOUT = 8
+
+
+def evidence_agent_address() -> str:
+    """Address of the Westminster Evidence Agent, if configured (EVIDENCE_AGENT_ADDRESS)."""
+    value = os.environ.get("EVIDENCE_AGENT_ADDRESS", "").strip()
+    return value if re.fullmatch(r"agent1[0-9a-z]{20,90}", value) else ""
+
+
+async def run_claim_check(ctx: Context, question: str, member_id: int | None) -> tuple[dict | None, str | None]:
+    """Ask the Evidence Agent when configured; otherwise, or if it fails, check locally.
+
+    Returns (result, evidence_agent_address_or_None).
+    """
+    address = evidence_agent_address()
+    if address:
+        package = "" if __package__ is None else "agent."
+        try:
+            proto = importlib.import_module(f"{package}evidence_protocol")
+            request_id = str(uuid4())
+            response, _status = await ctx.send_and_receive(
+                address,
+                proto.EvidenceRequest(request_id=request_id, question=question, member_id=member_id),
+                response_type=proto.EvidenceResponse,
+                timeout=EVIDENCE_TIMEOUT,
+            )
+            if response is not None and response.request_id == request_id and not response.error:
+                result = response.result
+                return (result if isinstance(result, dict) else None), address
+        except Exception:
+            pass  # fall back to the local checker below
+    return await asyncio.to_thread(check_claim, question, member_id), None
+
+
+def evidence_attribution(address: str) -> str:
+    return f"\n\nChecked by Westminster Evidence Agent ({address[:12]}…{address[-6:]})"
+
 
 def pending_key(sender: str, session: object) -> tuple[str, str]:
     return sender, str(session)
@@ -213,6 +252,67 @@ def ask_web_endpoint(question: str, member_id: int) -> tuple[str, list[dict]]:
     valid_sources = [s for s in sources[:6] if isinstance(s, dict) and isinstance(s.get("url"), str)
                      and s["url"].startswith("https://")]
     return answer, valid_sources
+
+
+LIVE_QUESTIONS_URL = "https://questions-statements-api.parliament.uk/api/writtenquestions/questions"
+LIVE_TIMEOUT = 4
+PARLIAMENT_START = "2024-07-04"  # the API defaults to a recent window; ask for this Parliament
+LIVE_CACHE_TTL = 900
+_live_cache: dict[int, tuple[float, list[dict]]] = {}
+
+
+def live_parliament_enabled() -> bool:
+    return os.environ.get("CIVIC_LIVE_PARLIAMENT") == "1"
+
+
+def live_written_questions(member_id: int, limit: int = 3) -> list[dict]:
+    """The member's latest written questions from the UK Parliament API, newest first.
+
+    Raises on network or format errors; callers treat that as "no live data". Only the
+    numeric member id is sent. Results are cached for 15 minutes per member.
+    """
+    member_id = int(member_id)
+    hit = _live_cache.get(member_id)
+    if hit and time.monotonic() - hit[0] < LIVE_CACHE_TTL:
+        return hit[1][:limit]
+    query = urlencode({"askingMemberId": member_id, "tabledWhenFrom": PARLIAMENT_START, "take": 20})
+    request = Request(f"{LIVE_QUESTIONS_URL}?{query}",
+                      headers={"Accept": "application/json", "User-Agent": "ask-westminster-agent/1.0"})
+    with urlopen(request, timeout=LIVE_TIMEOUT) as response:
+        payload = json.loads(response.read(400_000))
+    rows = []
+    for item in payload.get("results") or []:
+        value = item.get("value") if isinstance(item, dict) else None
+        if not isinstance(value, dict) or value.get("askingMemberId") != member_id:
+            continue
+        tabled, uin = str(value.get("dateTabled") or "")[:10], str(value.get("uin") or "")
+        if not (re.fullmatch(r"\d{4}-\d{2}-\d{2}", tabled) and re.fullmatch(r"[0-9A-Za-z]{1,12}", uin)):
+            continue
+        answered = str(value.get("dateAnswered") or "")[:10]
+        rows.append({
+            "date": tabled,
+            "heading": clean(str(value.get("heading") or "Written question"), 120),
+            "department": clean(str(value.get("answeringBodyName") or ""), 80),
+            "answered": answered if re.fullmatch(r"\d{4}-\d{2}-\d{2}", answered) else None,
+            "url": f"https://questions-statements.parliament.uk/written-questions/detail/{tabled}/{uin}",
+        })
+    rows.sort(key=lambda row: row["date"], reverse=True)
+    if len(_live_cache) >= MAX_SENDERS_TRACKED:
+        _live_cache.pop(next(iter(_live_cache)))
+    _live_cache[member_id] = (time.monotonic(), rows)
+    return rows[:limit]
+
+
+def live_questions_text(rows: list[dict]) -> str:
+    if not rows:
+        return ""
+    checked = datetime.now(timezone.utc).strftime("%d %b %Y %H:%M UTC")
+    items = " · ".join(
+        f"{row['date']} {row['heading']}" + (f" ({row['department']}" if row["department"] else " (")
+        + (f", answered {row['answered']})" if row["answered"] else ", awaiting answer)") + f" {row['url']}"
+        for row in rows)
+    return (f"Latest written questions, live from the UK Parliament API (checked {checked}): {items}. "
+            "Asking a question shows parliamentary activity, not an outcome.")
 
 
 class LocalQuota:
@@ -379,10 +479,13 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                     selected_id = CLAIM_MEMBER_IDS[case_id]
             member = find_member(question)
             member_id = selected_id if selected_id is not None else (member["id"] if member else None)
-            checked = await asyncio.to_thread(check_claim, question, member_id)
+            checked, via = await run_claim_check(ctx, question, member_id)
             if checked is not None:
                 status = checked.get("status", "unsupported")
                 answer, _ = checked_answer(checked)
+                if via and status == "checked" and answer.startswith("Verdict"):
+                    note = evidence_attribution(via)
+                    answer = answer[:MAX_REPLY - len(note)] + note
                 clarify = status == "clarify"
                 case_id = checked.get("caseId")
                 if clarify and not case_id and ROUTE_FREQUENCY.search(question):
@@ -406,6 +509,14 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                     answer, links = await asyncio.to_thread(ask_web_endpoint, question, member["id"])
                 except (KeyError, OSError, URLError, TimeoutError, ValueError, RuntimeError, json.JSONDecodeError):
                     pass
+                if live_parliament_enabled():
+                    try:
+                        rows = await asyncio.wait_for(
+                            asyncio.to_thread(live_written_questions, member["id"]), LIVE_TIMEOUT + 1)
+                    except Exception:
+                        rows = []  # live data is optional; the dated answer still stands
+                    if rows:
+                        answer = clean(answer + " " + live_questions_text(rows), MAX_REPLY)
                 if links:
                     answer = clean(answer + "\n\nSources: " + " · ".join(f"{row.get('label', 'Public record')}: {row['url']}" for row in links), MAX_REPLY)
                 clarify = False
