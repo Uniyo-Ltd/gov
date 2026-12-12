@@ -1,166 +1,62 @@
-# Lithuanian Tax Transparency Portal
+# Ask Westminster
 
-A visually stunning, interactive web application to explore Lithuanian government spending with full transparency, down to a €0.50 pencil. This project aims to make government spending transparent and accessible to all Lithuanian citizens.
+**[Open the public demo](https://commons-critter-christmas.vercel.app/?check=1)**
 
-## 🌟 Features
+Help a newsletter editor check a public claim before publishing. Ask Westminster compares a question with dated public evidence, clarifies when place or identity is unclear, and can draft cautious wording for you to review. It does not publish anything.
 
-- **Interactive Hierarchical Visualization**: A tree-based visualization showing flow from taxpayers through the President Gitanas Nausėda and 141 MPs to companies.
-- **Money Flow Animation**: Animated visualization of how tax money flows through the system.
-- **Comprehensive Data Analysis**: Charts and graphs showing spending by sector, timeline analysis, and MP/company rankings.
-- **Advanced Corruption Detection**: Algorithmic identification of suspicious spending patterns:
-  - High-value transactions
-  - Frequent interactions between MPs and specific companies
-  - Unusual spending patterns based on statistical analysis
-  - Suspicious relationships across committees
-- **Detailed Filtering**: Filter data by MP, sector, date range, and amount.
-- **Responsive Design**: Works on all devices from mobile to desktop.
-- **Educational Context**: Learn about how taxes work and how spending is distributed.
+![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3) ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
 
-## 🖥️ Tech Stack
+Ask Westminster is a civic evidence prototype built for Merry Shipmas London, December 2026. Reviewed example cases cover East Thanet's 44 bus link and Reading Central's Pink 22. The records are dated snapshots, not live timetables.
 
-- **Next.js with TypeScript**: For a modern, type-safe frontend
-- **SQLite via sql.js**: Client-side database for offline capabilities
-- **Recharts / Chart.js**: For beautiful data visualizations
-- **Framer Motion**: For smooth animations and transitions
-- **Tailwind CSS**: For responsive, glass-morphism UI design
+## Try the demo
 
-## 🚀 Deployment
+Open the demo link with `?check=1` to open **Check a claim** automatically. The landing page CTA is also **Check a claim**. Enter a complete question, including the place and service. For example:
 
-### Prerequisites
+- “In September 2026, did Stagecoach's hourly 44 link Ramsgate and Canterbury, and what did Polly Billington's campaign contribute?”
+- “Did Reading Buses cancel the Reading Pink 22 in July 2026, and what did Reading Borough Council and the operator say about its continuation?”
 
-- Node.js (v16 or higher)
-- npm or yarn
+To see ambiguity handled safely, select East Thanet (MP 5123) and ask: “Did the Pink 22 in Reading get cancelled?” The expected response is a clarification about whether to switch to Reading or stay with East Thanet. It should not return an East Thanet answer as if it were about Reading.
 
-### Local Development
+Review the answer, limitations and linked sources before using any suggested copy. The historical records cannot establish live punctuality, sole causation or long-term viability. A clarification or abstention is appropriate when the identity is unclear or evidence is insufficient. The demo is not evidence of independent live-agent discovery or real-user activity.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/gov.git
-   cd gov
-   ```
+## Clone and run locally
 
-2. Install dependencies:
-   ```bash
-   npm install
-   # or
-   yarn
-   ```
+Requirements: Node.js 22 or newer, npm, Rust/Cargo for Rust search development, and Python 3.12 for the separate ACP adapter. The static build uses the checked-in search package and does not require Rust. Offline claim checks use reviewed local source snapshots and need no provider key. The versions tested for this checkout are Node.js 25.2.1, npm 11.6.2, rustc 1.100.1 and Python 3.12.5.
 
-3. Start the development server:
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
+```sh
+git clone --branch westminster-unwrapped --single-branch https://github.com/Uniyo-Ltd/gov.git gov-westminster
+cd gov-westminster
+npm ci --no-fund --no-audit --ignore-scripts --prefer-offline
+node --test tests/*.test.mjs
+node scripts/evaluate-claims.mjs
+python3 -m venv /tmp/ask-westminster-venv
+. /tmp/ask-westminster-venv/bin/activate
+python3 -m pip install -r agent/requirements.txt
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
 
-4. Open your browser and navigate to [http://localhost:3000](http://localhost:3000)
+`agent/claim-cli.mjs` accepts one JSON object on stdin (for example `{"question":"Did the Pink 22 in Reading get cancelled?","memberId":4654}`) and writes a JSON result to stdout. The web handler is `agent/vercel/ask.mjs`; it serves `/api/ask` and supports allowlisted public-passage checks when `verifySources: true` is requested. Passage checks are bounded by a timeout and disagreements are treated cautiously. Without provider credentials the handler uses reviewed local source snapshots; no-key mode is not live-source verification.
 
-### Building for Production
+Open `http://127.0.0.1:4173/`. Add `?mp=5123` to select East Thanet. Add `?check=1` to open the claim checker automatically for a local preview. The static server only serves built files; it does not run the API or Python ACP process. Stop it with Ctrl+C. `node scripts/evaluate-claims.mjs` exercises offline acceptance cases using local records and Node built-ins; it does not prove live inference, deployment, ACP interoperability or independent discovery.
 
-1. Create a production build:
-   ```bash
-   npm run build
-   # or
-   yarn build
-   ```
+## Chat and agent
 
-2. The static site will be generated in the `out` directory.
+The Python ACP adapter is `agent/uagents_chat.py`; local setup and operator boundaries are in [agent/README.md](agent/README.md). Its public Agentverse address remains pending owner connection and independent verification. A local Python test does not establish live ACP operation.
 
-### Deploying to GitHub Pages
+## Privacy and limits
 
-1. Add the GitHub Pages configuration to `next.config.js`:
-   ```javascript
-   /** @type {import('next').NextConfig} */
-   const nextConfig = {
-     output: 'export',
-     basePath: process.env.NODE_ENV === 'production' ? '/gov' : '',
-     images: { unoptimized: true },
-     // Replace '/gov' with your repository name
-   };
+Use synthetic public-claim examples. Do not enter personal, sensitive or confidential information. Questions may be sent to a configured server when that integration is enabled. Do not assume a chat is private or that deleting a local draft removes a server copy. Never put keys in the browser, repository, URLs, screenshots or chat.
 
-   module.exports = nextConfig;
-   ```
+No official submissions, verified real users or viewer count are asserted here. Live inference, registration and measured outcomes are also not asserted.
 
-2. Add deployment scripts to `package.json`:
-   ```json
-   "scripts": {
-     "dev": "next dev",
-     "build": "next build",
-     "start": "next start",
-     "deploy": "npm run build && touch out/.nojekyll && gh-pages -d out"
-   }
-   ```
+## Project history and attribution
 
-3. Install the gh-pages package:
-   ```bash
-   npm install --save-dev gh-pages
-   # or
-   yarn add --dev gh-pages
-   ```
+The Winter Drop interface, directory, search, civic receipts, question drawer, source data and several reviewed case records pre-date the December 2026 sprint. Later claim-checking work adds place-aware clarification, dated case evidence, cautious corrected wording and offline acceptance probes. Represent only changes present in the checkout as shipped. See [the sprint handoff](AGENTS.md) for the baseline, source notes and remaining proof requirements.
 
-4. Deploy to GitHub Pages:
-   ```bash
-   npm run deploy
-   # or
-   yarn deploy
-   ```
+AI coding assistance: OpenAI Codex and omp/Astra were used during development. Preserve the original MIT licence in [LICENSE](LICENSE). Directory portraits, public records and case sources have their own credits and terms. Consult credits and citations alongside the relevant data.
 
-## 📊 Data Sources
+## Development
 
-The application uses data from various Lithuanian government sources:
+The public site is generated by `scripts/build-public-site.mjs`. Reviewed parliamentary case inputs and public directory data live under `src/parliament/` and `public/mp-directory/`. The application uses Next.js 14, React 18, TypeScript, esbuild, browser JavaScript and a separate Python ACP adapter. Rust/WASM supports search generation. See `package.json` for available scripts. There is no general `npm test` script at this revision.
 
-- [LietuvosFinansai.lt](https://lietuvosfinansai.lt) - Budget data
-- [www.lrs.lt](https://www.lrs.lt) - MP details (names, photos, committees)
-- [data.gov.lt](https://data.gov.lt) - Open government data
-- [finmin.lrv.lt](https://finmin.lrv.lt) - Ministry of Finance data
-- [valstybeskontrole.lt](https://valstybeskontrole.lt) - National Audit Office
-- [stat.gov.lt](https://stat.gov.lt) - Statistics Lithuania
-- [vpt.lrv.lt](https://vpt.lrv.lt) - Public Procurement Office
-
-If real data is unavailable, the application uses mock data to demonstrate functionality.
-
-## 📁 Project Structure
-
-- `src/app/*` - Next.js app routes and layout
-- `src/components/*` - React components for visualization and UI
-- `src/lib/*` - Utility functions and database logic
-- `public/*` - Static assets (including SQLite database file)
-- `scripts/*` - Data processing scripts (Python, Node.js)
-
-## 🔍 Corruption Detection Methodology
-
-The application uses several methods to detect potential corruption:
-
-1. **High-Value Transactions**: Identifies transactions in the top 5% by amount
-2. **Frequent Company Interactions**: Flags MPs with multiple transactions to the same company
-3. **Unusual Spending Patterns**: Uses statistical methods (z-score) to identify outliers
-4. **Committee Connections**: Identifies companies receiving funds from multiple MPs in the same committee
-
-## 👩‍💻 Development
-
-### Adding New Features
-
-1. Create a new component in `src/components/`
-2. Import and use it in the relevant page
-3. Update the database queries if needed
-
-### Data Processing
-
-Raw data is processed using Python scripts:
-
-- `scripts/scrape-mps.py` - Scrapes MP data from www.lrs.lt
-- `scripts/scrape-budget.py` - Scrapes budget data from LietuvosFinansai.lt
-- `scripts/detect-corruption.py` - Uses scikit-learn to detect corruption patterns
-- `scripts/generate-db.ts` - Converts processed data to SQLite format
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
----
-
-Made with ❤️ for transparency in Lithuania
+Contributions should keep citations traceable, preserve accessible keyboard behaviour and the static fallback, and avoid unsupported claims. A local build does not imply deployment, agent registration or sponsor submission.

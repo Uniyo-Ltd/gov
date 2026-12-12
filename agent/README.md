@@ -1,0 +1,41 @@
+# Ask Westminster ACP adapter
+
+![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3) ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
+
+**Profile description:** Ask Westminster helps editors check public claims about local services against dated public evidence, clarify the place when needed, and draft cautious corrected wording. It is an evidence aid, not a live timetable or publishing service.
+
+**Agentverse public address:** pending owner connection and independent verification. Do not publish or imply an address until the authorised owner has connected the profile and another person has verified it.
+
+## Local setup and checks
+
+Requires Python 3.12 and an isolated virtual environment. From the repository root:
+
+```sh
+python3 -m venv /tmp/ask-westminster-venv
+. /tmp/ask-westminster-venv/bin/activate
+python3 -m pip install -r agent/requirements.txt
+python3 -c 'from uagents_core.contrib.protocols.chat import chat_protocol_spec as spec; print(spec.name, spec.version)'
+node --test tests/*.test.mjs
+node scripts/evaluate-claims.mjs
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+The stdin JSON interface is `agent/claim-cli.mjs`; it accepts a request such as `{"question":"Did the Pink 22 in Reading get cancelled?","memberId":4654}` and prints a JSON response. The web handler `agent/vercel/ask.mjs` serves `/api/ask`. Its offline path uses reviewed local source snapshots and does not need a provider key. Optional `verifySources: true` checks allowlisted public passages with a timeout; source disagreement or unavailable verification should not be presented as certainty. This is not unrestricted web search.
+
+ACP is a separate chat transport. The adapter may use local evidence selection or an optional approved `CIVIC_ASK_ENDPOINT`; neither local tests nor this documentation establish live ACP operation.
+
+## Operator startup and profile
+
+Starting `agent/uagents_chat.py` can publish agent details and contact Agentverse. Only the authorised owner should do this after checking approval, intended identity and process ownership. Use the approved secret manager for `UAGENT_SEED`; never place it in shell history, commands, checkout files, logs or screenshots. Run only one process for that identity.
+
+The direct judge URL is [Ask Westminster](https://commons-critter-christmas.vercel.app/?check=1). The public Agentverse address remains pending owner connection and independent verification. Add a real address only after that verification, then test discovery and a complete conversation from an independent account. Do not simulate discovery or claim a successful test from a local run.
+
+A configured `CIVIC_ASK_ENDPOINT` must be an approved `/api/ask` URL. `UAGENT_PORT` defaults to 8001. Server-only inference settings are `NEBIUS_API_KEY`, `NEBIUS_MODEL` and `NEBIUS_BASE_URL`. No paid inference is needed for offline development. Never share or expose credentials.
+
+## Privacy and evidence limits
+
+Do not submit personal or confidential information. A configured remote service may receive questions. Do not promise confidentiality or retention behaviour that has not been independently verified. Keep keys, raw chat transcripts and private team details out of source control and public recordings.
+
+The records are dated snapshots. They do not prove live service, punctuality, sole credit or future continuation. Clarify ambiguous identity or location rather than transferring a story between places. An MCP connection cannot complete an official submission; an authorised human must follow current instructions and verify submission directly.
+
+Set `CIVIC_VERIFY_SOURCES=1` to enable optional public source rechecks; by default, the agent uses its dated snapshot.

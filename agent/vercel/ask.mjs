@@ -3,7 +3,9 @@ import elections from '../../public/mp-directory/elections.json' with { type: 'j
 import scoredCases from '../../public/mp-directory/scored-cases.json' with { type: 'json' };
 import everyday from '../../public/mp-directory/everyday.json' with { type: 'json' };
 import advent from '../../public/mp-directory/advent.json' with { type: 'json' };
+import checkClaim from '../../public/mp-directory/claim-checker.js';
 
+import { verifySources } from '../verify-sources.mjs';
 const WINDOW_MS = 60_000;
 const HOUR_MS = 60 * 60_000;
 const MAX_PER_IP_MINUTE = 8;
@@ -123,10 +125,15 @@ export default async function handler(req, res) {
   if (Buffer.byteLength(typeof body === 'string' ? body : JSON.stringify(body ?? null)) > MAX_REQUEST_BYTES) return reply(res, 413, { error: 'Request too large.' });
   const question = cleanText(body?.question, MAX_QUESTION);
   const member = memberForId(body?.memberId);
-  if (!question || !member) return reply(res, 400, { error: 'A question and valid current-member id are required.' });
-  if (postcode.test(question)) return reply(res, 200, {
-    answer: 'This service does not need or use postcodes. Please ask about an MP by name or constituency instead.', mode: 'offline', sources: [],
-  });
+  if (!question) return reply(res, 400, { error: 'A question is required.' });
+  const claim = checkClaim({ question, memberId: body?.memberId });
+  if (claim) {
+    const result = body?.verifySources === true && claim.status === 'checked'
+      ? await verifySources(claim)
+      : claim;
+    return reply(res, 200, result);
+  }
+  if (!member) return reply(res, 400, { error: 'A valid current-member id is required for general MP questions.' });
 
   const facts = factsFor(member);
   const offline = () => makeResponse(facts, defaultFactIds(facts, question), 'offline');

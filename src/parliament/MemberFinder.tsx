@@ -27,7 +27,7 @@ export function MemberFinder() {
     {createElement('mp-directory',null,<><p className="roster-info">Find your MP by name, constituency or postcode. Browse election results by winning margin; cards show public voting and spending records.</p>
       <form data-name-search=""><label>Search by MP or constituency<input type="search" autoComplete="off" placeholder="Name or constituency" /></label><button type="submit">Search</button><button data-clear="" type="button">Reset</button></form>
       <form data-postcode-search=""><label>Enter UK Postcode<input type="search" autoComplete="postal-code" placeholder="e.g. SW1A 0AA" /></label><button type="submit">Find MP</button></form>
-      <button type="button" id="open-civic-agent" aria-haspopup="dialog">Ask Westminster Agent <small>(ASI:One Ready)</small></button>
+      <button type="button" id="open-civic-agent">Ask Westminster Agent</button>
       <p role="status" aria-live="polite" aria-atomic="true">Loading members…</p><div className="mp-results"/><nav aria-label="MP result pages"/>
       <div className="mp-actions"><button data-unwrap="" type="button">Choose a member at random</button><button data-browse="" type="button">Browse closest results</button></div><p className="privacy">Postcodes are sent only to postcodes.io to identify a constituency; they are not saved or included in share links. Name and constituency searches stay on this device. <a href="https://www.postcodes.io/">Postcodes.io ↗</a></p></>)}
     <script type="module" src="./mp-directory/search.js"/>

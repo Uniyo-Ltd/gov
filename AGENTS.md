@@ -4,9 +4,9 @@
 
 [Working branch](https://github.com/Uniyo-Ltd/gov/tree/westminster-unwrapped) · [Public demo](https://commons-critter-christmas.vercel.app/) · [Starting code](https://github.com/Uniyo-Ltd/gov/tree/09ea0b7f5f60057983b5dd4e60c4cb5d8925289f) · [Event app](https://app.merryshipmas.com/) · [Builder Rules](https://merryshipmas.com/rules) · [Fetch brief](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack)
 
-**Sunil, start here.** Use `westminster-unwrapped` for this project. A Reading question can silently return an East Thanet story. Reproduce it without credentials, then agree the file split before editing.
+This handoff preserves useful baseline and event context, but its early warnings are historical. The documented T04 defect was confirmed on starting revision `09ea0b7` (12 Dec 2026): with member 5123 selected, a Reading Pink 22 question could produce an unrelated East Thanet answer. Current checkout adds regression coverage and identity/context guards; run the local probes below to establish current behaviour. Do not treat the old observation as a current failure or as proof of a live release.
 
-[Team split](#team-split) · [Run locally](#run-locally) · [First regression](#first-regression) · [Code map](#code-map) · [MCPs and skills](#mcps-and-skills) · [Build plan](#build-plan) · [Test matrix](#test-matrix) · [Event rules](#event-rules) · [Submission](#submission)
+[Team split](#team-split) · [Run locally](#run-locally) · [Offline regression checks](#offline-regression-checks) · [Code map](#code-map) · [MCPs and skills](#mcps-and-skills) · [Build plan](#build-plan) · [Test matrix](#test-matrix) · [Event rules](#event-rules) · [Submission](#submission)
 
 ## Starter prompt for a fresh coding agent
 
@@ -33,10 +33,10 @@ Proposed split. Check for newer agreements and merged work first.
 | State | Evidence or limitation |
 |---|---|
 | Starting point | [09ea0b7](https://github.com/Uniyo-Ltd/gov/tree/09ea0b7f5f60057983b5dd4e60c4cb5d8925289f), 12 Dec 00:14 UTC, predates the 03:00 sprint start. At that point the Winter Drop interface, 24 stories, 650 directory entries, 650 election records, five reviewed MP case records, search, civic receipts, question drawer, server handler and Python adapter already existed. Preserve the original licence and data/portrait credits. |
-| Confusing history | The remote `main` at the time of handoff was `f3148d3`. The older `pre-sprint-baseline` branch has a divergent snapshot. Publishing existing code later does not turn it into sprint work. The legacy [README](README.md) introduces a Lithuanian project, [the previous handoff](PROJECT_HANDOFF.md) describes an earlier local branch, and [the screenshot log](docs/sprint-proof/CHANGELOG.md) records pre-event work, including the retired Rate Study. Keep Rate Study out of the entry. |
-| Verified on 12 Dec | An anonymous clone worked. The public page returned 200 and its browser agent file matched the baseline. A separate clean checkout built the public site. Local static requests for the homepage, drawer script, reviewed cases and WASM returned 200. Syntax and search checks passed. The third offline probe below reproduced a real error. |
+| Historical T04 failure | The original offline probe reproduced a wrong-town answer on `09ea0b7`; this is a baseline observation, not a current checkout result. Current regression tests cover case controls and mismatched place/member context. Re-run them after changes and record observed output. |
+| Verified baseline | An anonymous clone worked. The public page returned 200 and its browser agent file matched the baseline. A separate clean checkout built the public site. Local static requests for the homepage, drawer script, reviewed cases and WASM returned 200. Baseline syntax and search checks passed. These checks do not establish current deployment or backend revision. |
 | Still unverified | Exact deployed backend revision, live Agentverse registration, independent ASI:One discovery, live Nebius inference, official check-in, signed-in challenge details, team status, feedback gate, external user count and either submission. A badge or a 200 response cannot establish those facts. Recheck after each release. |
-| Sprint proposal | A sentence checker for local editors and residents. It should resolve a claim, compare multiple dated sources and supply corrected wording inside a conversation. The detailed behaviour below is a target until tested and shipped. |
+| Sprint proposal | A sentence checker for local editors and residents. It should resolve a claim, compare multiple dated sources and supply corrected wording inside a conversation. Treat the detailed behaviour below as acceptance goals, not live or independently validated outcomes. |
 
 ## Run locally
 
@@ -57,7 +57,7 @@ git fetch origin refs/heads/westminster-unwrapped:refs/remotes/origin/westminste
 git switch -c sunil/reading-context origin/westminster-unwrapped
 ~~~
 
-**Tested environment.** Node 25.2.1, npm 11.6.2, Rust and Cargo 1.100.1, Python 3.12.5. Other versions may work. The server bundle targets Node 22. Use Node with JSON import attributes. Stack — Next 14, React 18, TypeScript, esbuild, Rust and browser modules. Check [package.json](package.json) and the lockfiles. Use the repository root for every command below.
+**Tested environment.** Node 25.2.1, npm 11.6.2, rustc 1.100.1, Python 3.12.5. These are local tool versions, not a deployment or ACP verification.
 
 ~~~sh
 node --version
@@ -78,49 +78,30 @@ Open [the local site](http://127.0.0.1:4173/) and [the East Thanet context](http
 - Cargo needs its crates. [build-search.sh](tools/advent/build-search.sh) can reuse the checked-in WASM package and JavaScript fallback without `wasm-pack`. This was the tested path. If changing Rust search code, rebuild with the WASM tools and check that both engines reflect the change.
 - If installation fails, check the checkout, lockfiles, toolchain and registry access first. Avoid unrelated dependency upgrades. The offline handler probe below uses checked-in data and Node built-ins, so it can be tried before the full build.
 
-## First regression
+## Offline regression checks
 
-Run this read-only probe from the root. The environment for the child contains no provider credentials. It calls the local module directly. No network deployment or Python agent is involved.
+The baseline reproduction used the local handler with no provider credentials. The three controls were 5123 asking about East Thanet, 4654 asking about Reading Pink 22, and 5123 asking about Reading Pink 22. The first two identified their local records; the third returned an unrelated East Thanet answer on `09ea0b7`. That historical result remains a regression target, not a claim about this checkout.
+
+Run the current offline acceptance coverage with:
 
 ~~~sh
-env -i PATH="$PATH" node --input-type=module - <<'JS'
-import ask from './agent/vercel/ask.mjs';
-for (const [memberId, question] of [
-  [5123, 'What changed for people in East Thanet?'],
-  [4654, 'Did the Pink 22 in Reading get cancelled?'],
-  [5123, 'Did the Pink 22 in Reading get cancelled?']
-]) {
-  const req = {method: 'POST', headers: {}, body: {memberId, question}};
-  const res = {setHeader() {}, end(raw) {
-    const r = JSON.parse(raw);
-    console.log(memberId, this.statusCode, r.mode, r.answer?.slice(0, 150), r.error ?? '');
-  }};
-  await ask(req, res);
-}
-JS
+node --test tests/*.test.mjs
+node scripts/evaluate-claims.mjs
 ~~~
 
-| Input | Observed on 09ea0b7 | Acceptance condition |
-|---|---|---|
-| 5123, East Thanet | 200, offline, Polly Billington and Canterbury–South Thanet | Correct local record with clear limits on attribution. |
-| 4654, Reading Pink 22 | 200, offline, Matt Rodda and Reading bus 22 | Correct local record. Include the council and operator evidence when added. |
-| 5123, Reading Pink 22 | 200, offline, unrelated East Thanet answer | Detect the conflict before replying. Ask whether to switch to Reading or stay with East Thanet. No unrelated result, source or copy action. |
-
-**Browser reproduction to try.** Start at `/?mp=5123`, open Ask Westminster Agent and type the third question exactly. The browser matches full seat or member names, then may fall back to the URL selection. “Reading” alone is different from “Reading Central”. Test both, with and without the URL selection. Only the direct handler failure above was confirmed here. Record browser behaviour separately.
-
-**First PR.** Add a test that fails on the third case, retaining the first two as controls. If no suite exists, a scoped Node test using `node:test` and `node:assert/strict` can reuse the request/response pattern. Confirm file ownership before adding it. Fix the browser selection and stale response behaviour in one change, the server guard in a coordinated change. Guard the server even if the browser prevents the request. Retest the Python fallback independently. A fix limited to the wording of this example will miss other towns.
+Expected: both matching-place controls resolve their local case; a place/member conflict asks for clarification rather than returning unrelated evidence. These checks use local data and do not establish a deployed fix. Browser behavior and delayed response handling require browser testing separately; Python adapter tests do not prove live ACP.
 
 ## Code map
 
 | Area | Start here | Behaviour to preserve |
 |---|---|---|
-| Page composition | [page.tsx](src/app/page.tsx) → [AwardExplorer](src/procurement/adapters/AwardExplorer.tsx) → [CivicAdvent](src/parliament/CivicAdvent.tsx), [ResultsBoard](src/parliament/ResultsBoard.tsx), [MemberFinder](src/parliament/MemberFinder.tsx) | The historical procurement naming is still in the render path. The drawer trigger is `#open-civic-agent` in MemberFinder. |
-| Browser | [civic-agent.js](public/mp-directory/civic-agent.js), [styles](public/mp-directory/civic-agent.css), [receipts](public/mp-directory/receipt.js) | The dialog loads five catalogues, uses the question and `?mp=` context, builds a local result first, then tries the configured endpoint. Preserve keyboard focus, safe source links and a usable fallback. |
-| Search and visual experience | [search.js](public/mp-directory/search.js), [search-filter.ts](public/mp-directory/search-filter.ts), [advent.js](public/mp-directory/advent.js), [pack-motion.js](public/mp-directory/pack-motion.js), [foil-object.js](public/mp-directory/foil-object.js) | Typo and accent handling, constituency lookup, mobile taps vs drags, motion preferences, source drawers, credits and the illustrated fallback. The dedicated postcode search uses Postcodes.io. The agent should reject postcodes before sending questions. |
-| Data | [impactCases.json](src/parliament/impactCases.json), [adventCandidates.json](src/parliament/adventCandidates.json), [public directory](public/mp-directory/) | Edit reviewed inputs with evidence. The builder validates ID and seat, adds credit and writes `scored-cases.json`. Rust derives `advent.json` using members, elections and story candidates. Changing just generated outputs loses work on rebuild. |
-| Build | [public builder](scripts/build-public-site.mjs), [story generator](tools/advent/src/main.rs), [search index](tools/advent/src/bin/search_index.rs), [WASM](tools/advent/search-wasm/src/lib.rs) | The build renders static HTML, copies portraits and directory assets and bundles a Node function. The current generated page sets `window.CIVIC_AGENT_ENDPOINT` on `.vercel.app` hosts. Recheck custom domains separately. |
-| Server | [ask.mjs](agent/vercel/ask.mjs) | POST `/api/ask` with `{question, memberId}`. The server resolves records itself. Responses use `answer`, `sources` and `mode`. `offline` is local evidence selection. In `ai` mode a model helps choose bounded fact IDs and the server renders the wording. Browser timeout is 9 seconds. |
-| Chat | [uagents_chat.py](agent/uagents_chat.py), [requirements](agent/requirements.txt), [sponsor notes](docs/sprint-proof/SPONSOR_PROOF.md) | A separate Python process implements the Agent Chat Protocol (ACP), local retrieval and an optional call to the web service. It acknowledges incoming messages, then ends the session with the answer. Test any clarification flow across turns. |
+| Page composition | [page.tsx](src/app/page.tsx) → [AwardExplorer](src/procurement/adapters/AwardExplorer.tsx) → [CivicAdvent](src/parliament/CivicAdvent.tsx), [ResultsBoard](src/parliament/ResultsBoard.tsx), [MemberFinder](src/parliament/MemberFinder.tsx) | Historical procurement naming remains in the render path; the drawer trigger is `#open-civic-agent`. |
+| Browser claim checker | [civic-agent.js](public/mp-directory/civic-agent.js), [claim-checker.js](public/mp-directory/claim-checker.js), [styles](public/mp-directory/civic-agent.css), [receipts](public/mp-directory/receipt.js) | Local evidence-first answers with place-aware clarification, plus optional API verification. Preserve keyboard focus, safe source links, timeout/error restraint and a usable static fallback. `?check=1` opens the checker for demonstration. |
+| Search and visual experience | [search.js](public/mp-directory/search.js), [search-filter.ts](public/mp-directory/search-filter.ts), [advent.js](public/mp-directory/advent.js), [pack-motion.js](public/mp-directory/pack-motion.js), [foil-object.js](public/mp-directory/foil-object.js) | Typo/accent handling, constituency lookup, mobile taps vs drags, motion preferences, source drawers, credits and the illustrated fallback. Postcodes belong in postcode search, not claim questions. |
+| Data | [impactCases.json](src/parliament/impactCases.json), [adventCandidates.json](src/parliament/adventCandidates.json), [public directory](public/mp-directory/) | Edit reviewed inputs with evidence. The builder validates ID and seat, adds credit and writes `scored-cases.json`. Rust derives `advent.json`; changing only generated outputs loses work on rebuild. |
+| Build | [public builder](scripts/build-public-site.mjs), [story generator](tools/advent/src/main.rs), [search index](tools/advent/src/bin/search_index.rs), [WASM](tools/advent/search-wasm/src/lib.rs) | Renders static HTML, copies assets and bundles the API function. |
+| Claim handlers | [Web API](agent/vercel/ask.mjs), [stdin CLI](agent/claim-cli.mjs), [source verification](agent/verify-sources.mjs) | `/api/ask` accepts `{question, memberId}`. No-key mode selects reviewed local source snapshots. An explicit `verifySources: true` enables checks only against allowlisted public passages; checks have a timeout and disagreement restrains claims. This is not unrestricted browsing or a guarantee of source availability. |
+| Python chat adapter | [uagents_chat.py](agent/uagents_chat.py), [requirements](agent/requirements.txt) | Separate ACP adapter may use local retrieval and an optional approved web endpoint. Its presence and local tests do not prove live ACP, registration or independent discovery. |
 
 ### Python and sponsor boundaries
 

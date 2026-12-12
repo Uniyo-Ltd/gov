@@ -15,24 +15,51 @@ function sourceLink(label, href) {
   const link = document.createElement('a'); link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = label; return link;
 }
 function mount() {
-  const trigger = document.getElementById('open-civic-agent');
+  const triggers = [...document.querySelectorAll('#open-civic-agent, [data-open-civic-agent]')];
+  const trigger = triggers[0];
   if (!trigger || trigger.dataset.civicAgentReady) return;
-  trigger.dataset.civicAgentReady = 'true'; trigger.setAttribute('aria-haspopup', 'dialog');
+  for (const button of triggers) { button.dataset.civicAgentReady = 'true'; button.setAttribute('aria-haspopup', 'dialog'); }
+  let activeTrigger = trigger;
   const dialog = document.createElement('dialog'); dialog.className = 'civic-agent-dialog'; dialog.setAttribute('aria-labelledby', 'civic-agent-title');
-  dialog.innerHTML = `<section class="civic-agent-panel"><header><div><p class="civic-agent-eyebrow">PUBLIC RECORDS · NOT A POLITICAL ENDORSEMENT</p><h2 id="civic-agent-title">Ask Westminster Agent</h2></div><button type="button" class="civic-agent-close" aria-label="Close dialog">×</button></header><p class="civic-agent-intro">Ask about a current MP, recorded case studies or election results. A recorded result is not evidence of an MP’s impact; an unreviewed MP is not evidence of no public impact.</p><form class="civic-agent-form"><label for="civic-agent-question">Your question</label><textarea id="civic-agent-question" maxlength="600" required placeholder="For example: What public record is there about Polly Billington?"></textarea><button type="submit">Ask the agent</button></form><p class="civic-agent-status" role="status" aria-live="polite"></p><section class="civic-agent-answer" aria-label="Answer" hidden></section><footer>Offline answers use the local public catalogue. No postcode is needed or sent.</footer></section>`;
+  dialog.innerHTML = `<section class="civic-agent-panel"><header><div><p class="civic-agent-eyebrow">PUBLIC RECORDS · NOT A POLITICAL ENDORSEMENT</p><h2 id="civic-agent-title">Check a claim</h2></div><button type="button" class="civic-agent-close" aria-label="Close dialog">×</button></header><p class="civic-agent-intro">Check a public claim against dated evidence. Start with an example or describe the claim in your own words.</p><div class="civic-agent-examples" aria-label="Example claims"><button type="button" data-example="Did the 44 run every 30 minutes from Ramsgate to Canterbury in September 2026?">Ramsgate 44 · 30 minutes · Sept 2026</button><button type="button" data-example="Was Reading’s Pink 22 cancelled?">Pink 22 cancelled?</button></div><form class="civic-agent-form"><label for="civic-agent-question">Claim to check</label><textarea id="civic-agent-question" maxlength="600" required placeholder="For example: The Pink 22 was cancelled in July."></textarea><button type="submit">Check this claim</button></form><p class="civic-agent-status" role="status" aria-live="polite"></p><section class="civic-agent-answer" aria-label="Claim check" aria-live="polite" hidden></section><footer>Checks use a reviewed local evidence snapshot. A historical record cannot establish live service or long-term outcomes.</footer></section>`;
   document.body.append(dialog);
   const form = dialog.querySelector('form'), input = dialog.querySelector('textarea');
   const status = dialog.querySelector('[role=status]'), answer = dialog.querySelector('.civic-agent-answer'), close = dialog.querySelector('.civic-agent-close');
-  trigger.addEventListener('click', () => { dialog.showModal(); input.focus(); });
+  const selection = document.createElement('p'); selection.className = 'civic-agent-selection'; selection.setAttribute('aria-live', 'polite');
+  form.before(selection);
+  const updateSelection = () => { const id = new URL(location.href).searchParams.get('mp'); selection.textContent = id === '5123' ? 'Selected MP: Polly Billington · East Thanet.' : id === '4654' ? 'Selected MP: Matt Rodda · Reading Central.' : ''; selection.hidden = !selection.textContent; };
+  updateSelection();
+  let requestId = 0;
+  const clearResult = () => { requestId++; answer.hidden = true; answer.replaceChildren(); status.textContent = ''; form.querySelector('button[type=submit]').disabled = false; };
+  triggers.forEach(button => button.addEventListener('click', () => { activeTrigger = button; dialog.showModal(); input.focus(); }));
   close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => trigger.focus());
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog) dialog.close();
+    const example = e.target.closest('[data-example]');
+    if (example) { input.value = example.dataset.example; clearResult(); form.requestSubmit(); }
+  });
+  dialog.addEventListener('close', () => { clearResult(); activeTrigger.focus(); });
+  if (new URL(location.href).searchParams.get('check') === '1') trigger.click();
+  input.addEventListener('input', clearResult);
+  window.addEventListener('popstate', clearResult);
+  window.addEventListener('hashchange', () => { clearResult(); updateSelection(); });
+  window.addEventListener('popstate', updateSelection);
   form.addEventListener('submit', async event => {
     event.preventDefault(); const question = input.value.trim().slice(0, 600); if (!question) return;
-    const submit = form.querySelector('button[type=submit]'); submit.disabled = true; status.textContent = 'Checking the published record…'; answer.hidden = true; answer.replaceChildren();
+    const id = ++requestId, submit = form.querySelector('button[type=submit]');
+    submit.disabled = true; status.textContent = 'Checking the published record…'; answer.hidden = true; answer.replaceChildren();
+    const requestUrl = location.href;
+    const current = () => id === requestId && dialog.open && location.href === requestUrl && input.value.trim().slice(0, 600) === question;
     try {
+      const selected = new URL(location.href).searchParams.get('mp');
+      const memberId = selected && /^\d{1,8}$/.test(selected) && Number(selected) > 0 ? Number(selected) : null;
+      const { checkClaim } = await import('./claim-checker.js');
+      const checked = checkClaim({ question, memberId });
+      if (!current()) return;
+      if (checked !== null) { renderClaimResult(checked, answer, { input, form, status }); status.textContent = checked.status === 'checked' ? 'Checked against the dated public record.' : 'This claim needs clarification or cannot be checked from this record.'; answer.hidden = false; answer.scrollIntoView({ block: 'nearest' }); return; }
       if (postcode.test(question)) { status.textContent = 'This agent does not need or use postcodes. Ask by MP name or constituency instead.'; return; }
       const data = await catalogue;
+      if (!current()) return;
       if (!data) throw Error('The offline catalogue could not be loaded. Please reload while connected.');
       const query = normalize(question);
       const matches = data.members.filter(m => {
@@ -57,6 +84,7 @@ function mount() {
           result = payload;
         } catch { /* Keep the already-computed grounded local answer. */ }
       }
+      if (!current()) return;
       answer.append(document.createTextNode(result.answer));
       const validSources = Array.isArray(result.sources) ? result.sources : [];
       if (validSources.length) {
@@ -69,10 +97,62 @@ function mount() {
         }
         if (links.childNodes.length) answer.append(links);
       }
-      answer.hidden = false; status.textContent = result.mode === 'ai' ? 'Record-based answer.' : 'Offline answer · based on the public record.';
-    } catch (error) { status.textContent = error.message || 'The public catalogue is unavailable.'; }
-    finally { submit.disabled = false; }
+      answer.hidden = false; answer.scrollIntoView({ block: 'nearest' }); status.textContent = result.mode === 'ai' ? 'Record-based answer.' : 'Offline answer · based on the public record.';
+    } catch (error) { if (current()) status.textContent = error.message || 'The public catalogue is unavailable.'; }
+    finally { if (id === requestId) submit.disabled = false; }
   });
+}
+function renderClaimResult(result, answer, { input, form, status }) {
+  const title = document.createElement('h3'); title.textContent = result.status === 'clarify' ? 'First, let’s pin down the place' : result.status === 'private' ? 'Keep personal details private' : result.status === 'unsupported' ? 'Not established by this snapshot' : 'What the record says'; answer.append(title);
+  const repeatsFindings = result.status === 'checked' && result.findings?.length && result.findings.every(finding => result.answer.includes(finding.phrase) && result.answer.includes(finding.reason));
+  if (!repeatsFindings) { const summary = document.createElement('p'); summary.textContent = result.answer; answer.append(summary); }
+  if (result.findings?.length) {
+    const list = document.createElement('ul'); list.className = 'civic-agent-findings';
+    for (const finding of result.findings) { const item = document.createElement('li'); const phrase = document.createElement('strong'); phrase.textContent = `${finding.phrase} — ${finding.verdict}`; const reason = document.createElement('p'); reason.textContent = finding.reason; item.append(phrase, reason); list.append(item); }
+    answer.append(list);
+  }
+  if (result.sources?.length) {
+    const sources = document.createElement('ul'); sources.className = 'civic-agent-sources';
+    for (const source of result.sources) { const item = document.createElement('li'), link = sourceLink(source.label, source.url); if (link) { item.append(link, document.createTextNode(` · ${source.date}`)); sources.append(item); } }
+    if (sources.childNodes.length) answer.append(sources);
+  }
+  if (result.status === 'checked' && window.CIVIC_AGENT_ENDPOINT === '/api/ask') {
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'civic-agent-copy'; button.textContent = 'Recheck sources';
+    const notice = document.createElement('span'); notice.setAttribute('role', 'status');
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      try {
+        const response = await fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verifySources: true, question: result.caseId === 'reading-22' ? 'Was the Pink 22 cancelled in Reading?' : 'Did Billington campaign for the hourly 44 from Ramsgate to Canterbury?' }) });
+        const verified = await response.json();
+        if (!button.isConnected || verified.caseId !== result.caseId) return;
+        notice.textContent = `Sources ${verified.sourceStatus === 'verified' ? 'verified' : verified.sourceStatus === 'partial' ? 'partially verified' : 'snapshot only'} · dated evidence only.`;
+        if (verified.sourceOutcomes?.some(source => source.outcome === 'conflict')) answer.textContent = 'Source conflict detected. The dated evidence does not agree; treat this answer as unverified.';
+      } catch { if (button.isConnected) notice.textContent = 'Recheck unavailable; keeping the dated snapshot.'; }
+      finally { if (button.isConnected) button.disabled = false; }
+    });
+    answer.append(button, notice);
+  }
+  if (result.limitations?.length) { const note = document.createElement('p'); note.className = 'civic-agent-caveat'; note.textContent = `Dated snapshot · ${result.limitations.join(' ')}`; answer.append(note); }
+  if (result.status === 'clarify') {
+    const actions = document.createElement('div'); actions.className = 'civic-agent-clarify-actions';
+    const reset = document.createElement('button'); reset.type = 'button'; reset.textContent = 'Reset MP selection';
+    const retry = document.createElement('button'); retry.type = 'button'; retry.textContent = 'Retry without selected MP';
+    const retryWithoutMp = () => { const url = new URL(location.href); url.searchParams.delete('mp'); history.replaceState(null, '', url); document.querySelector('#find-mp')?.scrollIntoView({ block: 'nearest' }); input.value && input.dispatchEvent(new Event('input')); };
+    reset.addEventListener('click', () => { retryWithoutMp(); answer.replaceChildren(); status.textContent = 'Selection cleared. Check the claim again.'; input.focus(); });
+    retry.addEventListener('click', () => { retryWithoutMp(); answer.replaceChildren(); form.requestSubmit(); });
+    actions.append(reset, retry); answer.append(actions);
+  }
+  if (result.status === 'checked' && result.correctedCopy) {
+    const label = document.createElement('label'); label.className = 'civic-agent-copy-label'; label.textContent = 'Suggested corrected copy';
+    const copy = document.createElement('textarea'); copy.readOnly = true; copy.value = [result.correctedCopy, ...(result.sources || []).map(source => `${source.label || 'Source'} · ${source.date || 'Undated'}\n${source.url}`).filter(source => /https:\/\//i.test(source))].join('\n\n'); copy.setAttribute('aria-label', 'Suggested corrected copy');
+    const button = document.createElement('button'); button.type = 'button'; button.className = 'civic-agent-copy'; button.textContent = 'Copy corrected copy';
+    const notice = document.createElement('span'); notice.className = 'civic-agent-copy-status'; notice.setAttribute('role', 'status');
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(copy.value); notice.textContent = 'Copied.'; }
+      catch { copy.focus(); copy.select(); notice.textContent = 'Clipboard unavailable. Text selected — copy it with your keyboard.'; }
+    });
+    answer.append(label, copy, button, notice);
+  }
 }
 function offlineAnswer(member, election, reviewed, story, written, question) {
   const result = [`${member.name} is listed in the current Parliament directory for ${member.seat}; party: ${member.party || 'not listed'}.`];

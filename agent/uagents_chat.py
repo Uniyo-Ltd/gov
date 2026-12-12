@@ -10,21 +10,89 @@ import asyncio
 import json
 import os
 import re
+import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 from uuid import uuid4
-
 from uagents import Agent, Context, Protocol
 from uagents_core.contrib.protocols.chat import (
     ChatAcknowledgement,
     ChatMessage,
     EndSessionContent,
+    StartSessionContent,
     TextContent,
     chat_protocol_spec,
 )
+POSTCODE = re.compile(r"\b(?:[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}|GIR\s*0AA)\b", re.I)
+CLAIM_CLI = Path(__file__).resolve().with_name("claim-cli.mjs")
+PENDING_TTL = 300
+MAX_PENDING = 256
+CLAIM_CASES = {
+    "thanet-44": "the Ramsgate–Canterbury 44 bus service",
+    "reading-22": "the Reading Pink 22 bus service",
+}
+CLAIM_MEMBER_IDS = {"thanet-44": 5123, "reading-22": 4654}
+ROUTE_FREQUENCY = re.compile(
+    r"(?=.*\b44\b)(?=.*\b(?:half\s+hour|30\s+minutes?)\b)", re.I
+)
+ROUTE_FREQUENCY_TAG = "route-frequency"
+
+
+def check_claim(question: str, member_id: int | None) -> dict | None:
+    try:
+        verify_sources = os.getenv("CIVIC_VERIFY_SOURCES") == "1"
+        payload = {"question": question, "memberId": member_id}
+        if verify_sources:
+            payload["verifySources"] = True
+        result = subprocess.run(
+            ["node", str(CLAIM_CLI)],
+            input=json.dumps(payload),
+            capture_output=True, text=True, timeout=6 if verify_sources else 2, check=True,
+            cwd=CLAIM_CLI.parent.parent,
+            env={"PATH": os.environ.get("PATH", "")},
+        )
+        value = json.loads(result.stdout)
+        return value if isinstance(value, dict) else None
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+        return None
+
+
+def checked_answer(result: dict) -> tuple[str, list[dict]]:
+    rows = result.get("sources", [])
+    valid = [row for row in rows if isinstance(row, dict)
+             and isinstance(row.get("url"), str)
+             and re.match(r"^https://[A-Za-z0-9.-]+(?::\d+)?(?:/|$)", row["url"])
+             and isinstance(row.get("date"), str) and row["date"]]
+    source_status = result.get("sourceStatus")
+    if result.get("status") == "checked" and (
+            source_status not in {"verified", "snapshot"} or not valid):
+        return "I can’t verify the dated sources right now, so I’m withholding a correction.", []
+    if result.get("status") in {"partial", "unsupported"}:
+        return "I can’t verify this claim from the available sources, so I’m withholding a correction.", []
+    text = result.get("answer", "")
+    if valid:
+        text += "\n\nSources: " + " · ".join(
+            f"{row.get('label', row.get('id', 'Public record'))} ({row.get('date', 'date not stated')}): {row['url']}"
+            for row in valid
+        )
+    for finding in result.get("findings", []):
+        if isinstance(finding, dict):
+            phrase = finding.get("phrase", "Claim")
+            verdict = finding.get("verdict", "reviewed")
+            reason = finding.get("reason", "")
+            detail = f" — {reason}" if reason and reason.casefold() not in text.casefold() else ""
+            text += f"\n\n{phrase}: {verdict}{detail}"
+    corrected = result.get("correctedCopy")
+    if isinstance(corrected, str) and corrected.strip():
+        text += "\n\nCorrected copy: " + corrected
+    return clean(text, MAX_REPLY), []
+
+
+def pending_key(sender: str, session: object) -> tuple[str, str]:
+    return sender, str(session)
 
 MAX_TEXT = 600
 MAX_REPLY = 3_200
@@ -32,7 +100,6 @@ MAX_PER_SENDER_PER_MINUTE = 5
 MAX_TOTAL_PER_HOUR = 60
 MAX_SENDERS_TRACKED = 256
 DATA_DIR = Path(__file__).resolve().parents[1] / "public" / "mp-directory"
-POSTCODE = re.compile(r"\b(?:[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}|GIR\s*0AA)\b", re.I)
 
 
 def load_records() -> tuple[list[dict], dict, list[dict], dict, list[dict]]:
@@ -169,33 +236,96 @@ def create_agent() -> Agent:
 
     @protocol.on_message(ChatAcknowledgement)
     async def handle_acknowledgement(ctx: Context, sender: str, msg: ChatAcknowledgement):
-        ctx.logger.debug("Chat acknowledgement received from %s", sender)
+        return
+
+    pending: dict[tuple[str, str], tuple[str, float]] = {}
+    replied: dict[tuple[str, str], float] = {}
 
     @protocol.on_message(ChatMessage)
     async def handle_message(ctx: Context, sender: str, msg: ChatMessage):
+        key = pending_key(sender, getattr(ctx, "session", ""))
+        now = time.monotonic()
+        for old_key, expires in list(replied.items()):
+            if expires <= now:
+                del replied[old_key]
+        reply_key = (sender, str(msg.msg_id))
+        if reply_key in replied:
+            await ctx.send(sender, ChatAcknowledgement(timestamp=datetime.now(timezone.utc), acknowledged_msg_id=msg.msg_id))
+            return
+        replied[reply_key] = now + PENDING_TTL
+        if len(replied) > MAX_PENDING:
+            replied.pop(next(iter(replied)))
         await ctx.send(sender, ChatAcknowledgement(timestamp=datetime.now(timezone.utc), acknowledged_msg_id=msg.msg_id))
-        question = clean(" ".join(item.text for item in msg.content if isinstance(item, TextContent)), MAX_TEXT)
+        for old_key, (_, expires) in list(pending.items()):
+            if expires <= now:
+                del pending[old_key]
+        text_parts = [item.text for item in msg.content if isinstance(item, TextContent)]
+        has_lifecycle = any(isinstance(item, (StartSessionContent, EndSessionContent)) for item in msg.content)
+        if any(isinstance(item, StartSessionContent) for item in msg.content):
+            pending.pop(key, None)
+        if has_lifecycle and not text_parts:
+            pending.pop(key, None)
+            return
+        question = clean(" ".join(text_parts), MAX_TEXT)
         if not question:
-            answer = "Please ask a short question about a named current MP or constituency in the public record."
-            links = []
-        elif not quota.allow(sender, time.monotonic()):
-            answer, links = "This public agent has reached its request limit. Please try again later.", []
+            pending.pop(key, None)
+            return
+        if not quota.allow(sender, now):
+            answer, clarify = "This public agent has reached its request limit. Please try again later.", False
+            status = "unsupported"
         elif POSTCODE.search(question):
-            answer, links = "This agent does not need or use postcodes. Ask by MP name or constituency instead.", []
+            answer, clarify = "This agent does not need or use postcodes. Ask by MP name or constituency instead.", False
+            status = "private"
         else:
+            pending_case = pending.get(key)
+            selected_id = None
+            if pending_case:
+                case_id, _ = pending_case
+                if case_id == ROUTE_FREQUENCY_TAG:
+                    if re.search(r"\b(?:ramsgate|canterbury|thanet)\b", question, re.I):
+                        question = f"Did the 44 run every 30 minutes? {question}"
+                    else:
+                        pending.pop(key, None)
+                else:
+                    question = f"{CLAIM_CASES[case_id]}; {question}"
+                    selected_id = CLAIM_MEMBER_IDS[case_id]
             member = find_member(question)
-            if not member:
-                answer, links = "I can answer about a named current MP or constituency in the local catalogue. No postcode is needed; this agent does not infer impact or policy positions.", []
+            member_id = selected_id if selected_id is not None else (member["id"] if member else None)
+            checked = await asyncio.to_thread(check_claim, question, member_id)
+            if checked is not None:
+                status = checked.get("status", "unsupported")
+                answer, _ = checked_answer(checked)
+                clarify = status == "clarify"
+                case_id = checked.get("caseId")
+                if clarify and not case_id and ROUTE_FREQUENCY.search(question):
+                    case_id = ROUTE_FREQUENCY_TAG
+                if clarify and case_id in (*CLAIM_CASES, ROUTE_FREQUENCY_TAG):
+                    if len(pending) >= MAX_PENDING and key not in pending:
+                        pending.pop(next(iter(pending)))
+                    pending[key] = (case_id, now + PENDING_TTL)
+                else:
+                    pending.pop(key, None)
+            elif re.search(r"\b(?:pink\s*22|bus\s*22|bus\s*44|pink\s+22)\b", question, re.I):
+                answer, clarify = "I can’t verify the dated sources right now, so I’m withholding a correction. Please try again later.", False
+                status = "unsupported"
+                pending.pop(key, None)
+            elif not member:
+                answer, clarify = "I can answer about a named current MP or constituency in the local catalogue. No postcode is needed; this agent does not infer impact or policy positions.", False
+                status = "unsupported"
             else:
                 answer, links = offline_response(member, question)
                 try:
                     answer, links = await asyncio.to_thread(ask_web_endpoint, question, member["id"])
                 except (KeyError, OSError, URLError, TimeoutError, ValueError, RuntimeError, json.JSONDecodeError):
                     pass
-        if links:
-            answer = clean(answer + "\n\nSources: " + " · ".join(f"{row.get('label', 'Public record')}: {row['url']}" for row in links), MAX_REPLY)
-        await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(),
-                                           content=[TextContent(type="text", text=answer), EndSessionContent(type="end-session")]))
+                if links:
+                    answer = clean(answer + "\n\nSources: " + " · ".join(f"{row.get('label', 'Public record')}: {row['url']}" for row in links), MAX_REPLY)
+                clarify = False
+                status = "legacy"
+        contents = [TextContent(type="text", text=answer)]
+        if not clarify:
+            contents.append(EndSessionContent(type="end-session"))
+        await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
 
     agent.include(protocol, publish_manifest=True)
     return agent
