@@ -48,7 +48,7 @@ class ClaimChatTests(unittest.TestCase):
             {"label": "Unsafe", "date": "today", "url": "http://invalid.example/"}],
             "findings": [{"phrase": "cancelled", "verdict": "contradicted", "reason": "Route continued"}]}
         answer, links = chat.checked_answer(result)
-        self.assertIn("Council (2026-07-20): https://council.example/", answer)
+        self.assertIn("Council (2026-07-20)\nhttps://council.example/", answer)
         self.assertNotIn("invalid.example", answer)
         self.assertIn("cancelled: contradicted", answer)
         self.assertEqual(links, [])
@@ -106,7 +106,7 @@ class ClaimChatTests(unittest.TestCase):
         self.assertIn("Ramsgate–Canterbury 44 bus service", checker.call_args_list[1].args[0])
         self.assertEqual(checker.call_args_list[1].args[1], 5123)
         final_reply = context.send.await_args_list[3].args[1]
-        self.assertIn("Operator (2026-09-20): https://operator.example/", final_reply.text())
+        self.assertIn("Operator (2026-09-20)\nhttps://operator.example/", final_reply.text())
         self.assertTrue(any(isinstance(item, EndSessionContent) for item in final_reply.content))
 
     def test_t18_real_claim_roundtrip_and_pending_context_isolation(self):
@@ -168,7 +168,28 @@ class ClaimChatTests(unittest.TestCase):
         self.assertTrue(any(isinstance(item, EndSessionContent) for item in final_reply.content))
         self.assertIn("contradicted", final_reply.text().lower())
         self.assertIn("https://www.stagecoachbus.com/news/south-east/2026/august/thanet-and-dover-network-changes-from-20-september-2026", final_reply.text())
-        self.assertIn("Corrected copy:", final_reply.text())
+        self.assertIn("Corrected copy\n", final_reply.text())
+        reply_text = final_reply.text()
+        self.assertIn("Verdict\n", reply_text)
+        self.assertIn("Corrected copy\n", reply_text)
+        self.assertIn("Sources\n", reply_text)
+        self.assertRegex(reply_text, r"Stagecoach.*\(2026")
+        self.assertRegex(reply_text, r"\(2026[^)]*\)\nhttps://")
+
+    def test_both_offline_claim_cases_have_readable_sections_and_sources(self):
+        for question, member_id, expected_name in (
+            ("Did Polly Billington campaign for the 44?", 5123, "Polly Billington"),
+            ("What happened to the Pink 22?", 4654, "Reading"),
+        ):
+            with self.subTest(case=expected_name):
+                result = chat.check_claim(question, member_id)
+                self.assertIsNotNone(result)
+                answer, _ = chat.checked_answer(result)
+                self.assertIn("Verdict\n", answer)
+                self.assertIn("Corrected copy\n", answer)
+                self.assertIn("Sources\n", answer)
+                self.assertIn(expected_name, answer)
+                self.assertRegex(answer, r"\nhttps://")
 
 
 if __name__ == "__main__":

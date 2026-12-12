@@ -10,10 +10,12 @@ Ask Westminster is a civic evidence prototype built for Merry Shipmas London, De
 
 ## Sprint onboarding and submission
 
-- [Hackpack notes](docs/sprint-proof/HACKPACK.md)
+**[Two-person live submission checklist (12 Dec)](docs/sprint-proof/SUBMIT.md)** · [Hackpack notes](docs/sprint-proof/HACKPACK.md)
+
 - [Submission write-up](https://github.com/Uniyo-Ltd/gov/blob/westminster-unwrapped/docs/sprint-proof/WRITEUP.md) ([working copy](docs/sprint-proof/WRITEUP.md))
 - [Public repository](https://github.com/Uniyo-Ltd/gov/tree/westminster-unwrapped)
 - Project name: Ask Westminster. Agent name in code: **Westminster Public Records Agent**. Public Agentverse address: **pending** owner connection and independent verification.
+
 
 The core checks are free and use dated public records by default. An opt-in fictional ad edition (`edition`, `plain edition`, or `sponsored edition`) is separate from the explicit `payment demo` chat command: that command runs a simulated £1 newsroom batch without charging anyone. Run the same local simulation with `python -m agent.payment_demo`. There are no live ads or payments.
 

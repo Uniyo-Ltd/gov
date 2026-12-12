@@ -73,24 +73,35 @@ def checked_answer(result: dict) -> tuple[str, list[dict]]:
         return "I can’t verify the dated sources right now, so I’m withholding a correction.", []
     if result.get("status") in {"partial", "unsupported"}:
         return "I can’t verify this claim from the available sources, so I’m withholding a correction.", []
-    text = result.get("answer", "")
-    if valid:
-        text += "\n\nSources: " + " · ".join(
-            f"{row.get('label', row.get('id', 'Public record'))} ({row.get('date', 'date not stated')}): {row['url']}"
-            for row in valid
-        )
+    if result.get("status") == "clarify":
+        return clean(result.get("answer", ""), MAX_REPLY), []
+
+    sections = ["Verdict\n" + result.get("answer", "")]
+    findings = []
     for finding in result.get("findings", []):
         if isinstance(finding, dict):
             phrase = finding.get("phrase", "Claim")
             verdict = finding.get("verdict", "reviewed")
             reason = finding.get("reason", "")
-            detail = f" — {reason}" if reason and reason.casefold() not in text.casefold() else ""
-            text += f"\n\n{phrase}: {verdict}{detail}"
+            detail = f" — {reason}" if reason and reason.casefold() not in result.get("answer", "").casefold() else ""
+            findings.append(f"{phrase}: {verdict}{detail}")
+    if findings:
+        sections[0] += "\n" + "\n".join(findings)
     corrected = result.get("correctedCopy")
     if isinstance(corrected, str) and corrected.strip():
-        text += "\n\nCorrected copy: " + corrected
-    return clean(text, MAX_REPLY), []
-
+        sections.append("Corrected copy\n" + corrected)
+    caveats = result.get("limitations")
+    if isinstance(caveats, list) and caveats:
+        sections.append("Caveats\n" + "\n".join(str(item) for item in caveats))
+    if valid:
+        sources = "\n".join(
+            f"{row.get('label', row.get('id', 'Public record'))} ({row['date']})\n{row['url']}"
+            for row in valid
+        )
+        sections.append("Sources\n" + sources)
+    formatted = re.sub(r"[ \t]+", " ", "\n\n".join(sections))
+    formatted = re.sub(r"\n{3,}", "\n\n", formatted).strip()
+    return formatted[:MAX_REPLY], []
 
 def pending_key(sender: str, session: object) -> tuple[str, str]:
     return sender, str(session)

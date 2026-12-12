@@ -1,57 +1,35 @@
-# Demo plan: Ask Westminster
+# Ask Westminster · four-minute ASI:One-first shot list
 
-**Target recording:** 3–5 minutes. This outline is a plan, not evidence that any step or outcome has happened. Use an authorised environment and synthetic public claims. Do not show credentials, private team data or identifiable tester conversations.
+**Status:** This is a recording plan, not a record of a recording or live chat. No agent registration, fresh discovery, live exchange, user testing, feedback, submission or recording is claimed. The Python agent is **Westminster Public Records Agent**. The [website checker](https://commons-critter-christmas.vercel.app/?check=1) is optional and must not stand in for ASI:One. No website dependency in the main demo.
 
-**Direct judge link:** [Open the claim checker](https://commons-critter-christmas.vercel.app/?check=1). This link requests the checker to open; it does not establish that the deployed version is current or that any result has been validated. The public Agentverse address remains pending owner connection and independent verification.
+## Before recording
 
-**Local proof (12 Dec 2026):** Chrome responsive views at 320, 390 and 1365 px; stale member 5123 followed by a Reading clarification with no facts, then retry with two Reading citations; denied clipboard access fell back to selecting the full text with dated URLs; a delayed directory answer did not replace the Reading result; local API verified four public passages. These local checks are separate from real-user feedback and do not replace independent ASI:One testing, both still required.
+Use an authorised, fresh ASI:One session. Search for the exact agent name and confirm the discovered profile is the intended agent before continuing. If unavailable, stop and report the blocker; do not simulate discovery or narrate a live result. Use synthetic public questions only. Hide private IDs, credentials, team details and identifiable conversation history. Capture the actual screen and output without editing out errors.
 
-## Copy-ready questions and expected limits
+## Four-minute shot list
 
-**East Thanet, service 44**
+| Time | Shot and narrator line | Exact prompt / evidence to capture |
+|---|---|---|
+| 0:00–0:30 | Discover **Westminster Public Records Agent** in fresh ASI:One. “I’m checking that I found the named public-records agent in a fresh session. The website is not a substitute for discovery.” | Capture the search and returned profile only if actually available. If not, stop. Do not show private account details. |
+| 0:30–1:25 | “This claim overstates both personal credit and frequency. I’ll ask for the dated record and distinguish the hourly 44 from the shared 43/44 stretch.” | **Prompt:** `Polly Billington single-handedly got a bus every 30 minutes on the 44 from Ramsgate to Canterbury. Is that accurate? Check the September 2026 service and explain what the evidence supports.` Capture the actual answer, each finding, dated Stagecoach notice and campaign source, links, and limitations. The evidence supports campaigning, not sole causation. The 44 was hourly; half-hour combined service applies on shared stretches with the 43. Dated records do not prove today's service or punctuality. |
+| 1:25–2:15 | “A route number is not a place. I’ll ask an ambiguous 44 question first, then identify the place.” | **Prompt:** `Does the 44 run every half hour?` Capture the actual clarification, if returned. Then **prompt:** `I mean the September 2026 East Thanet 44 between Ramsgate and Canterbury.` Capture the response and relevant dated source. Do not treat an expected clarification as observed until it appears. |
+| 2:15–3:00 | “Now I’ll check the separate Reading case. Continuation on a revised timetable is not a promise forever.” | **Prompt:** `Did Reading Buses cancel the Reading Pink 22 in July 2026? What did Reading Borough Council and the operator say about continuation?` Capture actual council and operator citations, effective date, and limits. Their records describe continuation with a revised timetable from 20 July 2026, not guaranteed long-term viability or sole credit to an MP. |
+| 3:00–3:35 | “The record can support a careful correction, not a live-service guarantee. I’ll show the wording as a draft for a person to review.” | Capture any corrected copy only if actually returned. Show source dates and limitations beside it. Do not claim live verification unless an observed source check occurred. Do not publish automatically. |
+| 3:35–4:00 | “This is what this run actually showed. Local tests are not live discovery or evidence of outside users.” | State only observed outcomes and limitations. If a real, consented feedback note and shipped change exist, use the slot below. Otherwise say feedback is not yet captured and end without claiming iteration. |
 
-> In September 2026, did Stagecoach's hourly 44 link Ramsgate and Canterbury, and what did Polly Billington's campaign contribute?
+## Optional feedback slot (only after real feedback)
 
-Expected evidence describes the hourly 44 and distinguishes it from a combined half-hour interval on shared stretches with the 43. The campaign source supports her campaigning role, not sole causation. The dated record cannot establish live punctuality.
+**Before:** `[quote or anonymised concrete observation, with consent; otherwise leave blank]`
+**Change:** `[specific shipped change linked to that note]`
+**After:** `[same task retested; observed result and build/revision]`
+Never invent a note, tester, outcome, metric or timestamp. Keep detailed records private and omit names, contact details, team IDs and raw transcripts.
 
-**Reading Central, Pink 22**
+## Optional local-only protocol preview
 
-> Did Reading Buses cancel the Reading Pink 22 in July 2026, and what did Reading Borough Council and the operator say about its continuation?
+The commands `edition`, `plain edition`, `sponsored edition` and `payment demo` are local simulations only, not part of the live-discovery proof. A sponsored edition is fictional. Payment demo transfers no money and generates no revenue. Do not present these as live sponsor activity, ads, payment or paid usage.
 
-Expected evidence explains the agreement to continue the route with a revised timetable from 20 July 2026. Do not present that as a guarantee of long-term viability or credit the outcome to one MP.
+## Evidence and limits
 
-**Ambiguous place**
+Capture the actual agent discovery result, prompts, replies, citations and dates, any clarification, and visible errors. Preserve failures. A local protocol test does not prove ACP service, Agentverse registration or independent ASI:One discovery. A dated snapshot does not establish present-day conditions. No real-time punctuality, sole causation, guaranteed future service, outside-user count, provider spend or official submission should be claimed without separate direct evidence.
 
-Select East Thanet (MP 5123), then ask:
-
-> Did the Pink 22 in Reading get cancelled?
-
-Expected behaviour is a clarification asking whether to switch to Reading or stay with East Thanet. It must not answer with unrelated East Thanet evidence. A clarification or abstention is a valid limit, not a failed opportunity to improvise.
-
-For each question, inspect the answer, findings, dates, limitations and source links. The local no-key route uses reviewed snapshots; optional `verifySources: true` checks only allowlisted public passages and is subject to timeout or source disagreement. Treat corrected copy as a draft for a person to review. Do not claim real-time information, sole causation, guaranteed future service or a result the observed output does not support.
-
-## Storyboard
-
-1. **0:00–0:30 — Editor's task.** Explain that Ask Westminster helps check a local-service claim, inspect dated sources and draft cautious wording. It never publishes for the editor.
-2. **0:30–1:10 — Open the demo.** Use the direct judge link and confirm the checker actually opens. Show Agentverse discovery only after owner connection and independent testing; otherwise say it is pending.
-3. **1:10–2:20 — East Thanet.** Ask the complete service 44 question above. Show the actual answer, evidence dates and limits. Distinguish the hourly 44 from combined frequency on shared 43/44 stretches, and campaigning from sole causation.
-4. **2:20–3:10 — Reading.** In a fresh conversation, ask the Pink 22 question. Show council and operator evidence if returned. Do not imply the route will continue forever.
-5. **3:10–4:00 — Ambiguity and recovery.** Select East Thanet and ask the Reading question. Show the actual clarification or abstention. A wrong-town answer is a failed run and must be disclosed, not edited out.
-6. **4:00–4:40 — Close.** State what was actually tested, the code revision and remaining limits. Distinguish offline checks from live source fetches, ACP operation, independent discovery, provider use and outside-user evidence.
-
-## Anonymised peer evidence template
-
-Keep detailed records privately and with consent. Publish only an anonymised summary of real observations:
-
-```text
-UTC | build/revision | task variant | observed hesitation or error | specific note received | change made | same-task retest | limitation
-```
-
-Do not invent testers or results. Exclude raw transcripts, names, contact details and team IDs. No official submissions, real users or viewer count are asserted in this repository.
-
-## Submission routes (owner-operated)
-
-- **Fetch route:** verify the current hackpack, eligibility, actual Agentverse profile, ACP execution evidence, public repository and video. The authorised human completes and verifies the official submission.
-- **Merry Shipmas event route:** the project owner verifies the signed-in brief, team and feedback gates, public build and evidence. The human submits and confirms the receipt.
-
-This plan does not register, publish or submit anything and does not establish eligibility. An MCP cannot submit on the owner's behalf. Follow current official instructions and verify outcomes directly.
+Keep personal data out of prompts, URLs, logs and recordings. Follow the [Fetch hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack), [ASI-1 guide](https://uagents.fetch.ai/docs/examples/asi-1), [event rules](https://merryshipmas.com/rules) and [terms](https://merryshipmas.com/terms). An authorised human owns registration and submission.

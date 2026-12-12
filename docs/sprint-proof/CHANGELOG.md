@@ -1,5 +1,11 @@
 # Pre-sprint proof · Westminster Unwrapped and Rate Study
 
+## Sprint proof: inherited work and changes
+
+ The progression is documented with direct GitHub comparisons: [09ea0b7 → 8a50fb3](https://github.com/Uniyo-Ltd/gov/compare/09ea0b7...8a50fb3) · [8a50fb3 → b502dc5](https://github.com/Uniyo-Ltd/gov/compare/8a50fb3...b502dc5). At `b502dc5`, **52 offline tests passed** and a **fresh anonymous build** completed. Two of four Vercel source rechecks succeeded. This historical result is distinct from the latest local proof: **53 offline tests (22 Node + 31 Python)**, including chat readability and a clarification rehearsal. The rehearsal is local only; it is not real user feedback or live registration. The public website currently uses dated records; source rechecks do not establish live service accuracy or verify every source.
+
+This proof does not establish live ASI:One discovery/execution, agent registration, outside users or revenue. See [WRITEUP](WRITEUP.md) for the user-facing demo, example correction, limits and links.
+
 **11 December 2026, UTC.** This is pre-event work, not progress earned during the sprint that starts 12 December at 03:00 UTC. The candidate was built and tested locally; this pass did **not** replace the Vercel deployment.
 
 **Recovery point:** local branch `pre-sprint-baseline`, commit `25828b626eb879472bb53218f0f0232a0421a603`, subject `chore: pre-sprint baseline snapshot`. The snapshot used a separate Git worktree to include the existing tracked changes and nonignored untracked files without clearing the working copy on `main`. The after-state and proof are working-tree changes, not another commit.
