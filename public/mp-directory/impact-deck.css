@@ -40,3 +40,9 @@
 @keyframes foil-receipt{from{transform:translateX(-50%);opacity:.2}55%{opacity:.85}to{transform:translateX(0);opacity:.48}}
 #civic-advent[data-motion=off] .impact-art-wrap:after{animation:none!important}
 @media(prefers-reduced-motion:reduce){#civic-advent dialog .impact-art-wrap.foil-sweep:after{animation:none}}
+#civic-advent dialog .impact-evidence[open]{position:fixed;z-index:20;inset:clamp(12px,4vh,42px) max(12px,calc((100vw - 720px)/2));display:flex;flex-direction:column;overflow:auto;max-height:calc(100dvh - 24px);margin:0;padding:clamp(18px,4vw,32px);border:1px solid #d9e7ff;border-radius:18px;background:#f5f3ec;color:#18243b;box-shadow:0 20px 90px #000c}
+#civic-advent dialog .impact-evidence[open] summary{color:#17243a;font-size:1.2rem}
+#civic-advent dialog .impact-evidence[open] .impact-evidence-body{overflow:visible;color:#222d42;background:transparent}
+#civic-advent dialog .evidence-close{position:sticky;top:0;align-self:flex-end;min-height:40px;padding:8px 14px;border:1px solid #526579;border-radius:999px;background:#fff;color:#17243a;font-weight:750;cursor:pointer}
+#civic-advent dialog .impact-evidence[open] summary{order:-1}
+@media(max-width:620px){#civic-advent dialog .impact-evidence[open]{inset:8px;max-height:calc(100dvh - 16px);border-radius:14px}}

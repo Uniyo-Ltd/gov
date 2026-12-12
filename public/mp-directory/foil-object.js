@@ -11,7 +11,7 @@ if (button) {
   canvas.setAttribute('aria-hidden', 'true');
   const width = 2.12, height = 2.84;
   const group = new THREE.Group();
-  const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: .68, roughness: .27, clearcoat: .72, clearcoatRoughness: .22, side: THREE.DoubleSide });
+  const material = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: .68, roughness: .27, clearcoat: .72, clearcoatRoughness: .22, anisotropy: .85, iridescence: .82, iridescenceIOR: 1.32, iridescenceThicknessRange: [120, 520], side: THREE.DoubleSide });
 
   // A compact procedural studio environment supplies broad, readable foil reflections without network assets.
   function studioEnvironment() {
@@ -72,7 +72,7 @@ if (button) {
     const t = performance.now() * .00035;
     if (moving) {
       pack.rotation.y += (pointerX * .25 + Math.sin(t) * .045 - pack.rotation.y) * .045;
-      pack.rotation.x += (-pointerY * .2 + Math.sin(t * .7) * .025 - pack.rotation.x) * .045;
+      particles.rotation.y=Math.sin(t*.7)*.045;
       pack.rotation.z = THREE.MathUtils.lerp(pack.rotation.z, -.14 + Math.sin(t*.55)*.012, .035);
       const light = scene.getObjectByName('foil-light');
       light.position.x = Math.sin(t * 1.6) * 3.1; light.position.y = Math.cos(t * 1.1) * 2.3;
@@ -97,6 +97,12 @@ if (button) {
     scene.add(new THREE.HemisphereLight(0xd9efff,0x381c23,1.35));
     const key=new THREE.PointLight(0xfff1d8,95,18,2);key.position.set(-3.2,3.5,4);scene.add(key);
     const movingLight=new THREE.PointLight(0x9de7ff,72,16,2);movingLight.name='foil-light';movingLight.position.set(2,1,3);scene.add(movingLight);
+    const rim=new THREE.PointLight(0xff78d2,44,12,2);rim.position.set(2.7,.4,-2.2);scene.add(rim);
+    const particlePositions = new Float32Array(90 * 3);
+    for (let i=0;i<90;i++) { particlePositions[i*3]=(Math.random()-.5)*4.2; particlePositions[i*3+1]=(Math.random()-.5)*5; particlePositions[i*3+2]=(Math.random()-.5)*1.8-.35; }
+    const particleGeometry=new THREE.BufferGeometry();particleGeometry.setAttribute('position',new THREE.BufferAttribute(particlePositions,3));
+    const particles=new THREE.Points(particleGeometry,new THREE.PointsMaterial({color:0xf6ddb1,size:.022,transparent:true,opacity:.62,depthWrite:false}));
+    scene.add(particles);
     pack = new THREE.Group(); pack.rotation.set(0,.192,-.14); scene.add(pack); pack.add(group);
     const loader=new THREE.TextureLoader();
     loader.load(new URL('./art/frostwing-print.svg',import.meta.url).href, texture=>{

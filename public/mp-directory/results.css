@@ -5,6 +5,7 @@
 .results-deck{max-width:590px;margin:15px auto 0;color:#40545a;font-size:clamp(15px,2vw,18px);line-height:1.55}
 .results-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start;gap:20px;margin:0;padding:0;list-style:none}
 .results-entry{min-width:0;padding:3px;background:linear-gradient(125deg,#7d8790,#f8fbfa 16%,#b8c1c7 31%,#fff 45%,#8a949b 61%,#eef2f0 77%,#66727d);border-radius:17px;box-shadow:0 8px 22px #27363b20}
+.mp-match{content-visibility:auto;contain-intrinsic-size:auto 720px}
 .results-card{overflow:hidden;min-height:100%;border:1px solid #e9dfca;border-radius:14px;background:#fffcf5}
 .results-card::before{display:block;height:7px;content:"";background:linear-gradient(105deg,#b7dce1,#eee4fa 18%,#f2d7c7 35%,#e9e4b8 52%,#c8e7d4 70%,#d9d5f2 86%,#b7dce1)}
 .results-person{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 18px 14px;background:linear-gradient(110deg,#fffdf4,#f4ead3)}

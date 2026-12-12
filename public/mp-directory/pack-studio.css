@@ -47,3 +47,6 @@
 #civic-advent .solstice-well{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;mask-image:linear-gradient(to right,transparent,#0005 33%,#000 58%)}
 @media(max-width:800px){#civic-advent .solstice-well{mask-image:linear-gradient(to bottom,transparent,#0002 38%,#000 65%)}}
 @media(max-width:800px){#civic-advent .pack-stage img.solstice-pack{width:auto;height:226px}#civic-advent .pack-stage .foil-caption{bottom:0}}
+#civic-advent .pack-stage [data-pull-pack]:after{content:"Tap to unwrap";position:absolute;left:50%;bottom:2%;transform:translateX(-50%);padding:9px 16px;border:1px solid #f5dda5;border-radius:999px;background:#171520e8;color:#fff7e8;font-size:.82rem;font-weight:800;letter-spacing:.02em;box-shadow:0 5px 18px #0007;pointer-events:none}
+#civic-advent .pack-stage [data-pull-pack]{touch-action:pan-y}
+#civic-advent .pack-stage [data-pull-pack]:active{cursor:grabbing}

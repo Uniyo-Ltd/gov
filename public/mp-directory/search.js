@@ -1,6 +1,7 @@
 const assets = new URL('./', import.meta.url);
 const api = 'https://members-api.parliament.uk/api/';
 const textKey = s => s.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+import { rankMembers } from './search-filter.js';
 const pounds = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
 const num = new Intl.NumberFormat('en-GB');
 const PAGE = 6;
@@ -48,7 +49,7 @@ class MPDirectory extends HTMLElement {
       this.filtered=null;this.results.replaceChildren();this.nav.replaceChildren();if(!submit){this.status.textContent='Press Find MP to look up this postcode with UK Parliament.';return}
       this.status.textContent='Looking up constituency…';this.controller=new AbortController();
       try{const url=new URL('Location/Constituency/Search',api);url.searchParams.set('searchText',q.toUpperCase());const r=await json(url,{signal:this.controller.signal,referrerPolicy:'no-referrer'});if(seq!==this.seq)return;const seats=new Set(r.items.filter(x=>!x.value.endDate).map(x=>x.value.id));this.filtered=this.rows.filter(m=>seats.has(m.seatId));this.empty='No sitting MP matched this postcode in the directory. Check the postcode or search by constituency.'}catch{if(seq!==this.seq)return;this.status.textContent='Parliament’s postcode lookup is unavailable. Search by constituency name instead.';return}
-    }else{const words=textKey(q).split(' ').filter(Boolean);this.filtered=this.rows.filter(m=>words.every(w=>m.key.includes(w)));this.empty='No matching MP or constituency. Try a surname, constituency or full UK postcode.'}
+    }else{this.filtered=rankMembers(this.rows,q);this.empty='No matching MP or constituency. Try a surname, constituency or full UK postcode.'}
     this.sortBy='roster';this.render();
   }
   render(){
