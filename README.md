@@ -8,6 +8,17 @@ Help a newsletter editor check a public claim before publishing. Ask Westminster
 
 Ask Westminster is a civic evidence prototype built for Merry Shipmas London, December 2026. Reviewed example cases cover East Thanet's 44 bus link and Reading Central's Pink 22. The records are dated snapshots, not live timetables.
 
+## Sprint onboarding and submission
+
+- [Hackpack notes](docs/sprint-proof/HACKPACK.md)
+- [Submission write-up](https://github.com/Uniyo-Ltd/gov/blob/westminster-unwrapped/docs/sprint-proof/WRITEUP.md) ([working copy](docs/sprint-proof/WRITEUP.md))
+- [Public repository](https://github.com/Uniyo-Ltd/gov/tree/westminster-unwrapped)
+- Project name: Ask Westminster. Agent name in code: **Westminster Public Records Agent**. Public Agentverse address: **pending** owner connection and independent verification.
+
+The core checks are free and use dated public records by default. An opt-in fictional ad edition (`edition`, `plain edition`, or `sponsored edition`) is separate from the explicit `payment demo` chat command: that command runs a simulated £1 newsroom batch without charging anyone. Run the same local simulation with `python -m agent.payment_demo`. There are no live ads or payments.
+
+The demo's latest web recheck verified 2/4 sources; both operator pages were blocked in Vercel. Defaults therefore use dated records. This is a limited check, not live-source verification.
+
 ## Try the demo
 
 Open the demo link with `?check=1` to open **Check a claim** automatically. The landing page CTA is also **Check a claim**. Enter a complete question, including the place and service. For example:
@@ -33,7 +44,12 @@ python3 -m venv /tmp/ask-westminster-venv
 . /tmp/ask-westminster-venv/bin/activate
 python3 -m pip install -r agent/requirements.txt
 python3 -m unittest discover -s tests -p 'test_*.py'
+python -m agent.payment_demo
+python -c "import asyncio; from agent.editor_desk import build_brief; print(asyncio.run(build_brief()))"
+node scripts/check-hackpack.mjs --strict
 ```
+
+The strict Hackpack check is expected to exit nonzero at present; it reports outstanding proof requirements, not a broken local offline check.
 
 `agent/claim-cli.mjs` accepts one JSON object on stdin (for example `{"question":"Did the Pink 22 in Reading get cancelled?","memberId":4654}`) and writes a JSON result to stdout. The web handler is `agent/vercel/ask.mjs`; it serves `/api/ask` and supports allowlisted public-passage checks when `verifySources: true` is requested. Passage checks are bounded by a timeout and disagreements are treated cautiously. Without provider credentials the handler uses reviewed local source snapshots; no-key mode is not live-source verification.
 
@@ -41,7 +57,7 @@ Open `http://127.0.0.1:4173/`. Add `?mp=5123` to select East Thanet. Add `?check
 
 ## Chat and agent
 
-The Python ACP adapter is `agent/uagents_chat.py`; local setup and operator boundaries are in [agent/README.md](agent/README.md). Its public Agentverse address remains pending owner connection and independent verification. A local Python test does not establish live ACP operation.
+The Python ACP adapter is `agent/uagents_chat.py`; local setup and operator boundaries are in [agent/README.md](agent/README.md). Its features run locally in Python chat; public ACP use awaits authorised Agentverse registration. The public address remains pending owner connection and independent verification. A local Python test does not establish live ACP operation.
 
 ## Privacy and limits
 

@@ -1,10 +1,20 @@
-# Ask Westminster ACP adapter
+# Westminster Public Records Agent — Ask Westminster ACP adapter
 
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3) ![tag:hackathon](https://img.shields.io/badge/hackathon-5F43F1)
 
 **Profile description:** Ask Westminster helps editors check public claims about local services against dated public evidence, clarify the place when needed, and draft cautious corrected wording. It is an evidence aid, not a live timetable or publishing service.
 
 **Agentverse public address:** pending owner connection and independent verification. Do not publish or imply an address until the authorised owner has connected the profile and another person has verified it.
+
+## Sprint onboarding and submission
+
+- [Hackpack notes](../docs/sprint-proof/HACKPACK.md)
+- [Submission write-up](https://github.com/Uniyo-Ltd/gov/blob/westminster-unwrapped/docs/sprint-proof/WRITEUP.md) ([working copy](../docs/sprint-proof/WRITEUP.md))
+- [Public repository](https://github.com/Uniyo-Ltd/gov/tree/westminster-unwrapped)
+
+Core checks are free and use dated public records by default. An opt-in fictional ad edition (`edition`, `plain edition`, or `sponsored edition`) is separate from the explicit `payment demo` chat command, which runs a simulated £1 newsroom batch without any charge. Run it locally with `python -m agent.payment_demo`. No live ads or payments are enabled.
+
+The demo's latest web recheck verified 2/4 sources; both operator pages were blocked in Vercel. Defaults therefore use dated records; this is not live-source verification.
 
 ## Local setup and checks
 
@@ -18,15 +28,29 @@ python3 -c 'from uagents_core.contrib.protocols.chat import chat_protocol_spec a
 node --test tests/*.test.mjs
 node scripts/evaluate-claims.mjs
 python3 -m unittest discover -s tests -p 'test_*.py'
+python -m agent.payment_demo
+python -c "import asyncio; from agent.editor_desk import build_brief; print(asyncio.run(build_brief()))"
+node scripts/check-hackpack.mjs --strict
 ```
+
+The strict Hackpack check is expected to exit nonzero at present because proof requirements remain outstanding.
 
 The stdin JSON interface is `agent/claim-cli.mjs`; it accepts a request such as `{"question":"Did the Pink 22 in Reading get cancelled?","memberId":4654}` and prints a JSON response. The web handler `agent/vercel/ask.mjs` serves `/api/ask`. Its offline path uses reviewed local source snapshots and does not need a provider key. Optional `verifySources: true` checks allowlisted public passages with a timeout; source disagreement or unavailable verification should not be presented as certainty. This is not unrestricted web search.
 
-ACP is a separate chat transport. The adapter may use local evidence selection or an optional approved `CIVIC_ASK_ENDPOINT`; neither local tests nor this documentation establish live ACP operation.
+ACP is a separate chat transport. Features run locally in Python chat; public ACP operation awaits authorised Agentverse registration. The adapter may use local evidence selection or an optional approved `CIVIC_ASK_ENDPOINT`; neither local tests nor this documentation establish live ACP operation.
 
 ## Operator startup and profile
 
-Starting `agent/uagents_chat.py` can publish agent details and contact Agentverse. Only the authorised owner should do this after checking approval, intended identity and process ownership. Use the approved secret manager for `UAGENT_SEED`; never place it in shell history, commands, checkout files, logs or screenshots. Run only one process for that identity.
+Starting `agent/uagents_chat.py` can publish agent details and contact Agentverse. Only the authorised operator should launch it after checking approval, intended identity and process ownership. First complete Agentverse mailbox registration, then retrieve `UAGENT_SEED` from the approved secret manager at runtime; never place it in shell history, commands, checkout files, logs or screenshots. Run only one process for that identity.
+
+From the repository root, after registration and secret-manager setup:
+
+```sh
+. /path/to/approved/python-venv/bin/activate
+python -m agent.uagents_chat
+```
+
+Use the project's Python 3.12 environment with the pinned requirements. Do not start the process before the authorised operator has completed mailbox registration. This local launch is not proof of public discovery or a completed conversation.
 
 The direct judge URL is [Ask Westminster](https://commons-critter-christmas.vercel.app/?check=1). The public Agentverse address remains pending owner connection and independent verification. Add a real address only after that verification, then test discovery and a complete conversation from an independent account. Do not simulate discovery or claim a successful test from a local run.
 

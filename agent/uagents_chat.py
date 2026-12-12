@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import importlib
 import os
 import re
 import subprocess
@@ -275,8 +276,50 @@ def create_agent() -> Agent:
             status = "unsupported"
         elif POSTCODE.search(question):
             answer, clarify = "This agent does not need or use postcodes. Ask by MP name or constituency instead.", False
-            status = "private"
+        elif question.casefold() == "payment demo":
+            pending.pop(key, None)
+            package = "" if __package__ is None else "agent."
+            try:
+                desk = importlib.import_module(f"{package}editor_desk")
+                payment_demo = importlib.import_module(f"{package}payment_demo")
+                answer = await asyncio.wait_for(
+                    payment_demo.run_demo(desk.build_brief), timeout=12
+                )
+                if not isinstance(answer, str) or len(answer) > MAX_REPLY:
+                    raise ValueError("payment demo reply too long")
+            except Exception:
+                answer = "The offline payment simulation could not be completed."
+            contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
+            await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+            return
         else:
+            # Edition choices are opt-in and isolated from the public-record flow.
+            package = "" if __package__ is None else "agent."
+            try:
+                options = importlib.import_module(f"{package}edition_options")
+            except ModuleNotFoundError as exc:
+                if exc.name not in {"agent.edition_options", "agent", "edition_options"}:
+                    raise
+                options = None
+            choice = options.edition_choice(question) if options else None
+            if choice in {"menu", "plain", "sponsored"}:
+                pending.pop(key, None)
+                if choice == "menu":
+                    contents = options.menu_content()
+                    await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+                    return
+                try:
+                    desk = importlib.import_module(f"{package}editor_desk")
+                    brief = await asyncio.wait_for(desk.build_brief(), timeout=12)
+                    rendered = options.render_edition(brief, sponsored=(choice == "sponsored"))
+                    if not isinstance(rendered, str) or len(rendered) > MAX_REPLY:
+                        raise ValueError("edition reply too long")
+                    answer = rendered
+                except Exception:
+                    answer = "I couldn’t prepare that edition. Please try again; regular public-record checks remain free."
+                contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
+                await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+                return
             pending_case = pending.get(key)
             selected_id = None
             if pending_case:
