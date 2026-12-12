@@ -4,40 +4,151 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Advent of Parliament</title>
+  <title>Advent of Parliament · Ask Westminster</title>
   <style>
+    :root {
+      --navy: #0b1b2b;
+      --cream: #fff8e9;
+      --gold: #f0d28e;
+      --gold-deep: #d8b66a;
+      --muted: rgba(255, 248, 233, .74);
+    }
     * { box-sizing: border-box; }
     html, body { margin: 0; width: 100%; min-height: 100%; }
     body {
       min-height: 100dvh;
-      overflow-x: hidden;
-      background: linear-gradient(125deg, #0b2928, #286352);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
+      overflow: hidden;
+      color: var(--cream);
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--navy) url('/mp-directory/christmas/palace.webp') center bottom / cover no-repeat;
     }
+    /* Darken the left so the text reads over the palace scene. */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(6, 16, 30, .92) 0%, rgba(6, 16, 30, .78) 38%, rgba(6, 16, 30, .25) 62%, rgba(6, 16, 30, .1) 100%),
+        linear-gradient(0deg, rgba(6, 16, 30, .55) 0%, transparent 35%);
+      z-index: 0;
+    }
+    .snow {
+      position: fixed;
+      inset: -10vh 0 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image:
+        radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 51%),
+        radial-gradient(3px 3px at 30% 70%, rgba(255,255,255,.9) 50%, transparent 51%),
+        radial-gradient(2px 2px at 55% 40%, #fff 50%, transparent 51%),
+        radial-gradient(3px 3px at 75% 10%, rgba(255,255,255,.8) 50%, transparent 51%),
+        radial-gradient(2px 2px at 90% 60%, #fff 50%, transparent 51%),
+        radial-gradient(2px 2px at 45% 90%, rgba(255,255,255,.85) 50%, transparent 51%);
+      background-size: 420px 420px;
+      animation: fall 22s linear infinite;
+      opacity: .7;
+    }
+    .snow.far { background-size: 260px 260px; animation-duration: 34s; opacity: .45; }
+    @keyframes fall { to { background-position: 60px 420px, -40px 420px, 30px 420px, -20px 420px, 50px 420px, -30px 420px; } }
+    @media (prefers-reduced-motion: reduce) { .snow { animation: none; } }
+
     .stage {
-      width: 100%;
+      position: relative;
+      z-index: 2;
       min-height: 100dvh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: min(6vw, 96px);
+      padding: 4vh 6vw;
+    }
+    .intro { max-width: 46rem; }
+    .kicker {
+      margin: 0 0 1.2vh;
+      font: 600 clamp(.75rem, .55rem + .6vw, 1.05rem)/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    h1 {
+      margin: 0;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 1rem + 4.2vw, 5.4rem);
+      line-height: .98;
+      letter-spacing: -.01em;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .lede {
+      margin: 2.4vh 0 3vh;
+      font-size: clamp(1.05rem, .8rem + .9vw, 1.6rem);
+      line-height: 1.4;
+      color: var(--muted);
+      max-width: 34em;
+    }
+    .steps {
+      list-style: none;
+      margin: 0 0 3.4vh;
+      padding: 0;
+      display: grid;
+      gap: 1.3vh;
+      font: 500 clamp(.95rem, .75rem + .6vw, 1.3rem)/1.35 system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    .steps li { display: flex; align-items: center; gap: .8em; }
+    .steps b {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.1em;
+      height: 2.1em;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--gold), var(--gold-deep));
+      color: var(--navy);
+      font: 700 .9em/1 Georgia, serif;
+      box-shadow: 0 4px 14px rgba(216, 182, 106, .35);
+    }
+    .steps span strong { color: var(--cream); font-weight: 650; }
+    .steps span { color: var(--muted); }
+
+    .try {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: min(12vw, 180px);
-      padding: 1vh 3vw;
+      gap: 1.4vw;
+    }
+    .qr-card {
+      flex: none;
+      display: block;
+      padding: .7vh;
+      border-radius: 14px;
+      background: var(--cream);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35), 0 0 0 1px rgba(240, 210, 142, .5);
     }
     .qr {
       display: block;
-      width: min(62dvh, 38vw);
-      height: min(62dvh, 38vw);
-      object-fit: contain;
-      image-rendering: auto;
+      width: min(15dvh, 10vw);
+      height: min(15dvh, 10vw);
+      border-radius: 8px;
     }
+    .try-text { font: 500 clamp(.85rem, .7rem + .45vw, 1.1rem)/1.4 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    .try-text strong { display: block; font-size: 1.15em; color: var(--cream); }
+    .try-text .url { color: var(--gold); word-break: break-all; }
+    .try-text .chat { display: block; margin-top: .6vh; color: var(--muted); }
+    .badges { display: flex; flex-wrap: wrap; gap: .5em; margin-top: 1.2vh; }
+    .badges span {
+      padding: .25em .7em;
+      border-radius: 999px;
+      border: 1px solid rgba(240, 210, 142, .45);
+      background: rgba(255, 255, 255, .06);
+      font-size: .82em;
+      color: var(--cream);
+    }
+
     .phone {
       position: relative;
-      height: min(98dvh, 82vw);
+      height: min(92dvh, 70vw);
       aspect-ratio: 1419 / 2796;
       flex: none;
+      filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .55));
     }
     .screen {
       position: absolute;
@@ -48,7 +159,7 @@
       overflow: hidden;
       border-radius: 14.3% / 6.6%;
       clip-path: inset(0 round 14.3% / 6.6%);
-      background: #fff;
+      background: var(--navy);
     }
     .screen iframe {
       position: absolute;
@@ -68,33 +179,51 @@
       pointer-events: none;
       z-index: 2;
     }
+
     @media (orientation: portrait) {
-      .stage {
-        flex-direction: column;
-        gap: 2vh;
-        padding: 2vh 0;
-        justify-content: flex-start;
+      body { overflow-y: auto; background-position: 30% top; }
+      body::before {
+        background: linear-gradient(180deg, rgba(6, 16, 30, .65) 0%, rgba(6, 16, 30, .88) 40%, rgba(6, 16, 30, .92) 100%);
       }
-      .qr {
-        width: min(27dvh, 65vw);
-        height: min(27dvh, 65vw);
-        flex: none;
-      }
-      .phone {
-        height: min(67dvh, calc((100vw - 24px) * 2796 / 1419));
-        max-height: 67dvh;
-      }
+      body { overflow: hidden; }
+      .stage { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 2.5vh 5vw; gap: 2vh; align-content: start; }
+      h1 { font-size: clamp(2rem, 1rem + 4vw, 3.6rem); }
+      .lede { margin: 1.4vh auto 1.6vh; font-size: clamp(.95rem, .7rem + 1vw, 1.25rem); }
+      .steps { justify-content: center; text-align: left; margin-bottom: 1.8vh; gap: .9vh; font-size: clamp(.85rem, .7rem + .7vw, 1.05rem); }
+      .try { justify-content: center; text-align: left; gap: 3vw; }
+      .qr { width: min(8.5dvh, 17vw); height: min(8.5dvh, 17vw); }
+      .phone { height: min(57dvh, calc((100vw - 24px) * 2796 / 1419)); }
     }
   </style>
 </head>
 <body>
+  <div class="snow far" aria-hidden="true"></div>
+  <div class="snow" aria-hidden="true"></div>
   <main class="stage">
-    <a href="/" target="_blank" rel="noopener">
-      <img class="qr" src="/demo/scan.png" alt="Scan to open Advent of Parliament">
-    </a>
-    <div class="phone">
+    <section class="intro" aria-labelledby="demo-title">
+      <p class="kicker">Merry Shipmas · London</p>
+      <h1 id="demo-title">Advent of <em>Parliament</em></h1>
+      <p class="lede">24 real stories from the UK Parliament, one door a day, with a claim checker that compares what people say about MPs with dated public sources.</p>
+      <ol class="steps">
+        <li><b>1</b><span><strong>Open a door</strong> to see what changed for people, and what the record does not prove.</span></li>
+        <li><b>2</b><span><strong>Find your MP</strong> among all 650 and their documented public record.</span></li>
+        <li><b>3</b><span><strong>Check a claim</strong> and get corrected wording with cited, dated sources.</span></li>
+      </ol>
+      <div class="try">
+        <a class="qr-card" href="/" target="_blank" rel="noopener">
+          <img class="qr" src="/demo/scan.png" alt="QR code: scan to open Advent of Parliament on your phone">
+        </a>
+        <p class="try-text">
+          <strong>Scan to try it on your phone</strong>
+          <span class="url">commons-critter-christmas.vercel.app</span>
+          <span class="chat">Or ask the Westminster agents in ASI:One.</span>
+          <span class="badges"><span>Fetch.ai agents</span><span>Nebius Token Factory</span><span>Dated public sources</span></span>
+        </p>
+      </div>
+    </section>
+    <div class="phone" aria-label="The live app on a phone">
       <div class="screen">
-        <iframe src="/" title="Advent of Parliament"></iframe>
+        <iframe src="/" title="Advent of Parliament, live"></iframe>
       </div>
       <img class="frame" src="/demo/phone.png" alt="">
     </div>
@@ -103,7 +232,9 @@
     const displayBox = document.querySelector('.screen');
     const frame = document.querySelector('iframe');
     new ResizeObserver(() => {
-      const scale = displayBox.getBoundingClientRect().width / 393;
+      const box = displayBox.getBoundingClientRect();
+      const scale = box.width / 393;
+      frame.style.height = `${box.height / scale}px`;
       frame.style.transform = `scale(${scale})`;
     }).observe(displayBox);
   </script>
