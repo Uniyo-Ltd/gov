@@ -6,3 +6,6 @@ agent/**/__pycache__
 agent/vercel/
 **/*_data.json
 **/.env*
+
+# website illustrations are linked, not needed by the agents
+public/mp-directory/christmas/*.webp

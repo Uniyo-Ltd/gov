@@ -72,6 +72,21 @@ class CommandTests(unittest.TestCase):
         self.assertTrue(self.store.subs()[USER]["advent"])
         self.assertIn("Stopped the daily", self.cmd("stop advent"))
 
+    def test_door_uses_the_websites_illustrated_story(self):
+        door = next(d for d in chat.ADVENT if str(d["day"]) == "1")
+        text = watch.door_text(door)
+        self.assertIn("Westminster Unwrapped, door 1: Firefighter Hero", text)
+        self.assertIn("regular checks", text)
+        self.assertIn("/mp-directory/christmas/story-1.webp", text)
+        self.assertIn("Neil Duncan-Jordan", text)
+
+    def test_door_without_illustration_still_works(self):
+        door = next(d for d in chat.ADVENT if str(d["day"]) == "1")
+        with patch.object(watch, "illustrated_story", return_value=None):
+            text = watch.door_text(door)
+        self.assertIn("Westminster Unwrapped, door 1\n", text)
+        self.assertNotIn(".webp", text)
+
     def test_today_door_calendar(self):
         self.assertEqual(str(watch.today_door(datetime(2026, 12, 12, tzinfo=timezone.utc))["day"]), "12")
         self.assertIsNone(watch.today_door(datetime(2026, 12, 25, tzinfo=timezone.utc)))

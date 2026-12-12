@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import asyncio
 import hashlib
+import json
 import importlib
 import os
 import re
@@ -104,12 +105,37 @@ def today_door(now: datetime | None = None) -> dict | None:
     return next((d for d in _chat().ADVENT if str(d.get("day")) == str(now.day)), None)
 
 
+SITE_URL = "https://commons-critter-christmas.vercel.app"
+STORIES_PATH = Path(__file__).resolve().parents[1] / "public" / "mp-directory" / "christmas" / "stories.json"
+_stories: dict[tuple[str, str], dict] | None = None
+
+
+def illustrated_story(door: dict) -> dict | None:
+    """The website's illustrated version of a door (same day and MP), if available."""
+    global _stories
+    if _stories is None:
+        try:
+            rows = json.loads(STORIES_PATH.read_text(encoding="utf-8"))
+            _stories = {(str(r.get("day")), str(r.get("id"))): r for r in rows if isinstance(r, dict)}
+        except (OSError, ValueError):
+            _stories = {}
+    return _stories.get((str(door.get("day")), str(door.get("id"))))
+
+
 def door_text(door: dict) -> str:
     chat = _chat()
-    return (f"Westminster Unwrapped, door {door['day']}: {chat.clean(door['title'], 200)}\n"
-            f"{chat.clean(door['question'], 400)}\n{chat.clean(door['answer'], 600)}\n"
-            f"MP: {door['name']} ({door['seat']}). Source ({door['date']}): {door['source']}\n"
-            "A parliamentary answer describes a plan or statement, not proof of an outcome.")
+    story = illustrated_story(door)
+    lines = [f"Westminster Unwrapped, door {door['day']}"
+             + (f": {chat.clean(story['title'], 80)}" if story and story.get("title") else "")]
+    if story and isinstance(story.get("lines"), list):
+        lines.append(chat.clean(" ".join(str(x) for x in story["lines"]), 300))
+    lines += [chat.clean(door["title"], 200), chat.clean(door["question"], 400), chat.clean(door["answer"], 600),
+              f"MP: {door['name']} ({door['seat']}). Source ({door['date']}): {door['source']}"]
+    if story:
+        lines.append(f"Illustration: {SITE_URL}/mp-directory/christmas/story-{int(door['day'])}.webp")
+    lines += [f"Open the full calendar: {SITE_URL}/",
+              "A parliamentary answer describes a plan or statement, not proof of an outcome."]
+    return "\n".join(lines)
 
 
 def question_lines(member: dict, rows: list[dict]) -> str:
