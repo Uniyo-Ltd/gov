@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Ask Westminster</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; min-height: 100%; }
+    body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background: linear-gradient(125deg, #0b2928, #286352);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+    .stage {
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: min(12vw, 180px);
+      padding: 1vh 3vw;
+    }
+    .qr {
+      display: block;
+      width: min(62dvh, 38vw);
+      height: min(62dvh, 38vw);
+      object-fit: contain;
+      image-rendering: auto;
+    }
+    .phone {
+      position: relative;
+      height: min(98dvh, 82vw);
+      aspect-ratio: 1419 / 2796;
+      flex: none;
+    }
+    .screen {
+      position: absolute;
+      left: 8.45666%;
+      top: 4.29185%;
+      width: 83.08668%;
+      height: 91.41631%;
+      overflow: hidden;
+      border-radius: 14.3% / 6.6%;
+      clip-path: inset(0 round 14.3% / 6.6%);
+      background: #fff;
+    }
+    .screen iframe {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 393px;
+      height: 852px;
+      border: 0;
+      transform-origin: top left;
+    }
+    .frame {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @media (orientation: portrait) {
+      .stage {
+        flex-direction: column;
+        gap: 2vh;
+        padding: 2vh 0;
+        justify-content: flex-start;
+      }
+      .qr {
+        width: min(27dvh, 65vw);
+        height: min(27dvh, 65vw);
+        flex: none;
+      }
+      .phone {
+        height: min(67dvh, calc((100vw - 24px) * 2796 / 1419));
+        max-height: 67dvh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <a href="/?check=1" target="_blank" rel="noopener">
+      <img class="qr" src="/demo/scan.png" alt="Scan to open Ask Westminster">
+    </a>
+    <div class="phone">
+      <div class="screen">
+        <iframe src="/?check=1" title="Ask Westminster"></iframe>
+      </div>
+      <img class="frame" src="/demo/phone.png" alt="">
+    </div>
+  </main>
+  <script>
+    const displayBox = document.querySelector('.screen');
+    const frame = document.querySelector('iframe');
+    new ResizeObserver(() => {
+      const scale = displayBox.getBoundingClientRect().width / 393;
+      frame.style.transform = `scale(${scale})`;
+    }).observe(displayBox);
+  </script>
+</body>
+</html>

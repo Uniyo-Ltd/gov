@@ -22,6 +22,10 @@ try {
   const agentConfig = `<script>if(location.hostname.endsWith(".vercel.app"))window.CIVIC_AGENT_ENDPOINT="/api/ask"</script>`;
   const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08080A"><title>${title}</title><meta name="description" content="${description}"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta name="twitter:card" content="summary"><link rel="icon" href="./mp-directory/art/civic-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./mp-directory/sprint-tokens.css">${agentConfig}</head><body>${body}</body></html>`;
   await mkdir(out, {recursive:true});
+  await mkdir(join(out, 'demo'), {recursive:true});
+  for (const file of ['index.html', 'scan.png', 'phone.png']) {
+    await cp(join(root, 'demo', file), join(out, 'demo', file));
+  }
   const dataDir = join(root,'public/mp-directory');
   const {members} = JSON.parse(await readFile(join(dataDir,'members.json'),'utf8'));
   const byId = new Map(members.map(m=>[m.id,m]));
