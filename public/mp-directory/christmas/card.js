@@ -1,3 +1,5 @@
+import { celebrate } from './celebrate.js';
+
 const node = (tag, className, text) => {
   const element = document.createElement(tag);
   if (className) element.className = className;
@@ -114,5 +116,6 @@ export function openCard(row, story, trigger) {
   dialog._cardTrigger = trigger;
   dialog.dataset.collectibleReturnFocus = 'true';
   if (!dialog.open) dialog.showModal();
+  celebrate(dialog, row.day);
   close.focus({ preventScroll: true });
 }
