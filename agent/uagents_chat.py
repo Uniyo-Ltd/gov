@@ -139,6 +139,20 @@ async def run_claim_check(ctx: Context, question: str, member_id: int | None) ->
     return await asyncio.to_thread(check_claim, question, member_id), None
 
 
+def live_check_note(result: dict) -> str:
+    """'Live source check via Tavily …' line, from checks the Evidence Agent attached."""
+    checks = [c for c in result.get("liveSourceChecks") or [] if isinstance(c, dict)
+              and c.get("status") in {"confirmed", "changed", "unreachable"}
+              and isinstance(c.get("id"), str) and isinstance(c.get("checked"), str)]
+    if not checks:
+        return ""
+    confirmed = sum(c["status"] == "confirmed" for c in checks)
+    notes = [f"{c['id'].rsplit('-', 3)[0].replace('-', ' ')} {c['status']}" for c in checks if c["status"] != "confirmed"]
+    tail = f" ({'; '.join(notes)}; the dated snapshot is used for those)" if notes else ""
+    return "\n\n" + clean(f"Live source check via Tavily ({checks[0]['checked'][:24]}): "
+                           f"{confirmed}/{len(checks)} sources confirmed{tail}.", 300)
+
+
 def evidence_attribution(address: str) -> str:
     return f"\n\nChecked by Westminster Evidence Agent ({address[:12]}…{address[-6:]})"
 
@@ -315,6 +329,72 @@ def live_questions_text(rows: list[dict]) -> str:
             "Asking a question shows parliamentary activity, not an outcome.")
 
 
+def nebius_module():
+    package = "" if __package__ is None else "agent."
+    return importlib.import_module(f"{package}nebius_compose")
+
+
+def grounded_evidence(member: dict, live_rows: list[dict]) -> list[dict]:
+    """Numbered evidence items (E1, E2, …) from the reviewed records and live Parliament data."""
+    election, cases, story, written = record_context(member)
+    items: list[dict] = []
+
+    def add(kind: str, text: str, url: str | None = None, date: str | None = None, label: str | None = None):
+        safe_url = url if isinstance(url, str) and re.match(r"^https://[A-Za-z0-9.-]+(?:/|$)", url) else None
+        items.append({"id": f"E{len(items) + 1}", "kind": kind, "text": clean(text, 700), "url": safe_url,
+                      "date": date, "label": clean(label or kind, 120)})
+
+    add("directory", f"{member['name']} is the current MP for {member['seat']}; party: {member.get('party') or 'not listed'}.",
+        "https://members-api.parliament.uk/api/Members/Search?House=1&IsCurrentMember=true", None,
+        "Parliament members directory")
+    for case in cases[:3]:
+        add("reviewed case", f"{case.get('title', '')}. Before: {case.get('before', '')} After: {case.get('after', '')} "
+            f"Role and attribution limits: {case.get('role', '')}", case.get("source"), case.get("date"),
+            case.get("sourceLabel") or "Reviewed case source")
+    if story:
+        add("public-record item", f"{story.get('headline', '')}. {story.get('change', '')} Limitation: {story.get('limit', '')}")
+    for row in written[:2]:
+        add("written question (reviewed)", f"{row.get('name', '')} asked: {row.get('question', '')} Answer: {row.get('answer', '')}",
+            row.get("source"), None, "Written parliamentary question")
+    for row in live_rows:
+        status = f"answered {row['answered']}" if row.get("answered") else "awaiting answer"
+        add("written question (live)", f"{row['heading']} to {row.get('department') or 'a department'}, tabled {row['date']}, {status}.",
+            row["url"], row["date"], f"Written question, {row['date']}")
+    if election:
+        add("election result", f"{election['title']} ({election['date']}): majority {election['majority']:,} votes. "
+            "Election results are not evidence of an MP's personal impact.",
+            f"https://members.parliament.uk/member/{member['id']}/electionresult", election.get("date"),
+            "Official election result")
+    return items
+
+
+def is_claim(question: str) -> bool:
+    """A pasted statement to check, rather than a question."""
+    return not question.rstrip().endswith("?") and not re.match(
+        r"^(?:who|what|when|where|why|how|which|tell|show|list|is|are|did|does|has|have|can|could)\b", question.strip(), re.I)
+
+
+def composed_answer(member: dict, body: dict, evidence: list[dict], question: str = "") -> str:
+    """Render a Nebius-composed reply; links come only from the cited evidence items."""
+    by_id = {item["id"]: item for item in evidence}
+    lines = [f"{member['name']} · MP for {member['seat']} ({member.get('party') or 'party not listed'})", "",
+             clean(body["answer"], 900)]
+    if is_claim(question):  # verdicts only for pasted statements, never for ordinary questions
+        if body.get("verdict"):
+            lines += ["", f"Verdict: {body['verdict']}"]
+        if body.get("corrected") and clean(body["corrected"], 400) != clean(body["answer"], 400):
+            lines += ["", f"Wording the evidence supports: {clean(body['corrected'], 400)}"]
+    cited = [by_id[i] for i in body["evidence_ids"] if i in by_id]
+    lines += ["", "Evidence"] + [
+        f"[{item['id']}] {item['label']}" + (f" ({item['date']})" if item.get("date") and item["date"] not in item["label"] else "")
+        + (f": {item['url']}" if item.get("url") else "")
+        for item in cited]
+    if body.get("limits"):
+        lines += ["", f"Limits: {clean(body['limits'], 300)}"]
+    lines += ["", f"Written by an open model ({body['model'].split('/')[-1]}) on Nebius Token Factory from the evidence listed; it cannot add sources."]
+    return "\n".join(lines)[:MAX_REPLY]
+
+
 class LocalQuota:
     """Per-process protections; production also needs platform/provider spend ceilings."""
     def __init__(self):
@@ -484,7 +564,7 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                 status = checked.get("status", "unsupported")
                 answer, _ = checked_answer(checked)
                 if via and status == "checked" and answer.startswith("Verdict"):
-                    note = evidence_attribution(via)
+                    note = live_check_note(checked) + evidence_attribution(via)
                     answer = answer[:MAX_REPLY - len(note)] + note
                 clarify = status == "clarify"
                 case_id = checked.get("caseId")
@@ -504,21 +584,37 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                 answer, clarify = "I can answer about a named current MP or constituency in the local catalogue. No postcode is needed; this agent does not infer impact or policy positions.", False
                 status = "unsupported"
             else:
-                answer, links = offline_response(member, question)
-                try:
-                    answer, links = await asyncio.to_thread(ask_web_endpoint, question, member["id"])
-                except (KeyError, OSError, URLError, TimeoutError, ValueError, RuntimeError, json.JSONDecodeError):
-                    pass
+                rows: list[dict] = []
                 if live_parliament_enabled():
                     try:
                         rows = await asyncio.wait_for(
                             asyncio.to_thread(live_written_questions, member["id"]), LIVE_TIMEOUT + 1)
                     except Exception:
                         rows = []  # live data is optional; the dated answer still stands
+                composed = None
+                nebius = nebius_module() if os.environ.get("NEBIUS_API_KEY", "").strip() else None
+                if nebius is not None:
+                    evidence = grounded_evidence(member, rows)
+                    try:
+                        body = await asyncio.wait_for(
+                            asyncio.to_thread(nebius.compose, question, member, evidence),
+                            float(os.environ.get("NEBIUS_TIMEOUT_S", "8")) + 1)
+                        composed = composed_answer(member, body, evidence, question)
+                        ctx.logger.info("nebius composed reply: model=%s latency=%ss", body["model"], body["latency_s"])
+                    except Exception as exc:  # timeout, bad JSON, unknown evidence ids: use the dated answer
+                        ctx.logger.info("nebius fallback: %s", type(exc).__name__)
+                if composed:
+                    answer = composed
+                else:
+                    answer, links = offline_response(member, question)
+                    try:
+                        answer, links = await asyncio.to_thread(ask_web_endpoint, question, member["id"])
+                    except (KeyError, OSError, URLError, TimeoutError, ValueError, RuntimeError, json.JSONDecodeError):
+                        pass
                     if rows:
                         answer = clean(answer + " " + live_questions_text(rows), MAX_REPLY)
-                if links:
-                    answer = clean(answer + "\n\nSources: " + " · ".join(f"{row.get('label', 'Public record')}: {row['url']}" for row in links), MAX_REPLY)
+                    if links:
+                        answer = clean(answer + "\n\nSources: " + " · ".join(f"{row.get('label', 'Public record')}: {row['url']}" for row in links), MAX_REPLY)
                 clarify = False
                 status = "legacy"
         contents = [TextContent(type="text", text=answer)]

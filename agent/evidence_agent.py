@@ -10,6 +10,7 @@ Settings (environment):
   EVIDENCE_AGENT_SEED       private seed for this agent's identity (required)
   EVIDENCE_AGENT_PORT       local port, default 8002
   EVIDENCE_ALLOWED_SENDERS  optional comma-separated agent addresses allowed to ask
+  TAVILY_API_KEY            optional: recheck the reviewed source pages live via Tavily Extract
 """
 from __future__ import annotations
 
@@ -22,8 +23,10 @@ from pathlib import Path
 from uagents import Agent, Context
 
 if __package__:
+    from . import tavily_sources
     from .evidence_protocol import EvidenceRequest, EvidenceResponse, evidence_protocol
 else:  # run as a script: python agent/evidence_agent.py
+    import tavily_sources
     from evidence_protocol import EvidenceRequest, EvidenceResponse, evidence_protocol
 
 MAX_QUESTION = 600
@@ -71,9 +74,37 @@ async def gather_evidence(request: EvidenceRequest) -> EvidenceResponse:
                 asyncio.to_thread(chat.live_written_questions, request.member_id), LIVE_TIMEOUT_S)
         except Exception:
             live = []
+    if isinstance(result, dict) and tavily_sources.enabled():
+        sources = result.get("sources") if isinstance(result.get("sources"), list) else []
+        checks = tavily_sources.cached_checks(sources)
+        if checks:
+            result = {**result, "liveSourceChecks": checks}
+        stale = tavily_sources.stale_ids(sources)
+        if stale:  # refresh off the reply path; the next request gets the live result
+            _refresh_in_background(stale)
     # result None means "no reviewed claim matched" (or the checker failed closed); the chat
     # agent then takes its own safe path, exactly as when it runs the checker locally.
     return EvidenceResponse(request_id=request.request_id, result=result, live_questions=live)
+
+
+_refreshing: set[str] = set()
+
+
+def _refresh_in_background(source_ids: list[str] | None = None) -> None:
+    ids = [i for i in (source_ids or list(tavily_sources.CANONICAL)) if i not in _refreshing]
+    if not ids:
+        return
+    _refreshing.update(ids)
+
+    async def run():
+        try:
+            await asyncio.to_thread(tavily_sources.refresh, ids)
+        except Exception:
+            pass  # Tavily down: replies simply carry no live check
+        finally:
+            _refreshing.difference_update(ids)
+
+    asyncio.get_running_loop().create_task(run())
 
 
 def create_agent() -> Agent:
@@ -84,6 +115,11 @@ def create_agent() -> Agent:
                   port=int(os.environ.get("EVIDENCE_AGENT_PORT", "8002")), mailbox=True, publish_agent_details=True)
     protocol = evidence_protocol()
     quota = SenderQuota()
+
+    @agent.on_event("startup")
+    async def warm_source_cache(ctx: Context):
+        if tavily_sources.enabled():
+            _refresh_in_background()
 
     @protocol.on_message(EvidenceRequest, replies=EvidenceResponse)
     async def handle_request(ctx: Context, sender: str, request: EvidenceRequest):
