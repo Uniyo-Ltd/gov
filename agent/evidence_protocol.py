@@ -14,6 +14,7 @@ class EvidenceRequest(Model):
     question: str
     member_id: int | None = None
     include_live: bool = False
+    open_check: bool = False  # when no reviewed case matches, check the MP's live parliamentary record
 
 
 class EvidenceResponse(Model):

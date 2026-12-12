@@ -19,6 +19,9 @@ Rules:
 - Cite evidence by id (e.g. "E2"). Never write URLs.
 - A campaign, a promise, a published timetable and an actual outcome are different things. Never give sole credit
   to one person unless the evidence says so. Election margins are not evidence of performance.
+- Never write "did not", "has not", "never" or "no evidence that X happened" about a person's actions. The evidence is
+  only a sample of the record. Write "The record shows … but does not show …" instead. Only use "contradicted" when an
+  evidence item directly states the opposite of the claim.
 - No accusations, no party-political advice.
 - If the user quoted a claim to check, give a verdict: supported, partly supported, contradicted, or not enough evidence,
   and a corrected sentence that the evidence supports.

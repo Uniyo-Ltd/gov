@@ -116,7 +116,8 @@ class ChatUsesEvidenceAgentTests(unittest.TestCase):
             self.assertEqual(address, EVIDENCE_ADDRESS)
             self.assertIsInstance(request, proto.EvidenceRequest)
             self.assertEqual(request.member_id, 4654)
-            self.assertEqual(timeout, chat.EVIDENCE_TIMEOUT)
+            self.assertIn(timeout, (chat.EVIDENCE_TIMEOUT, chat.OPEN_CHECK_EVIDENCE_TIMEOUT))
+            self.assertTrue(request.open_check)  # a claim about a named MP asks for the open check too
             return proto.EvidenceResponse(request_id=request.request_id, result=CHECKED), None
 
         ctx, checker, reply = self.ask("Was the Pink 22 in Reading Central cancelled?",

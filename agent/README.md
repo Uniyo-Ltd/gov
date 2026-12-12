@@ -80,6 +80,17 @@ Set `CIVIC_VERIFY_SOURCES=1` to enable optional public source rechecks; by defau
 
 Set `CIVIC_LIVE_PARLIAMENT=1` to add each MP's latest written questions, fetched live from the [UK Parliament Written Questions API](https://questions-statements-api.parliament.uk/index.html) (4 s timeout, 15-minute cache, only the numeric member id is sent). It applies to general MP questions, not claim checks; if the API is unavailable the dated answer is returned unchanged. Asking a question shows parliamentary activity, not an outcome.
 
+## Claims about any MP (automated check)
+
+The two reviewed cases (East Thanet route 44, Reading Pink 22) still answer claims that are actually about them. Any other claim or yes/no question about a named MP gets an **automated check** of that MP's live parliamentary record (`agent/open_check.py`, run by the Evidence Agent):
+
+1. Topic words are taken from the claim (the MP's name, seat and verbs such as "voted" are dropped).
+2. The MP's **Hansard speeches**, **Commons votes** and **written questions** since 4 July 2024 are searched in parallel (8 s timeout per source).
+3. Records mentioning all the topic words rank first; up to 8 become numbered evidence.
+4. The Nebius composer gives a verdict (supported, partly supported, contradicted, not enough evidence), wording the evidence supports and citations. It may not say someone "did not" do something: only what the record does or does not show.
+
+Replies are labelled "Automated check … not a reviewed case". Finding nothing is reported as "the record does not show it", never as "false". Without a Nebius key the agent lists the records it found without a verdict. A topic guard stops a reviewed bus case from answering an unrelated claim about the same MP. Typical time is 7-10 s. Known limit: Hansard search is sometimes slow, so the set of records can vary between runs. Tests: `python3 -m unittest tests.test_open_check`.
+
 ## Westminster Evidence Agent (second agent)
 
 `agent/evidence_agent.py` is a separate agent, **Westminster Evidence Agent**, with its own seed and port (8002). The chat agent sends it each claim using the `WestminsterEvidence` protocol (`agent/evidence_protocol.py`). The evidence agent runs the same reviewed checker (`agent/claim-cli.mjs`) and, if asked, the member's live written questions, then returns the result. It never sees who the end user is: only the question text and an optional member id.

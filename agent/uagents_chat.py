@@ -116,9 +116,42 @@ def evidence_agent_address() -> str:
     return value if re.fullmatch(r"agent1[0-9a-z]{20,90}", value) else ""
 
 
-async def run_claim_check(ctx: Context, question: str, member_id: int | None) -> tuple[dict | None, str | None]:
+# A reviewed case only answers claims that are actually about it. Without this guard the
+# reviewed checker can return the East Thanet or Reading bus verdict for any claim about
+# those MPs (for example a vote on an unrelated bill).
+REVIEWED_CASE_TOPICS = {
+    "thanet-44": re.compile(r"\b(?:44|43|ramsgate|canterbury|stagecoach|thanet bus|westwood cross)\b", re.I),
+    "reading-22": re.compile(r"\b(?:pink\s*22|bus\s*22|route\s*22|reading buses)\b", re.I),
+}
+
+
+def reviewed_case_applies(question: str, result: dict | None) -> bool:
+    """False when a reviewed result belongs to a different topic than the question."""
+    if not isinstance(result, dict) or result.get("mode") == "open":
+        return True
+    pattern = REVIEWED_CASE_TOPICS.get(result.get("caseId"))
+    return pattern is None or bool(pattern.search(question))
+
+
+OPEN_CHECK_EVIDENCE_TIMEOUT = 17
+
+
+def claim_like(question: str) -> bool:
+    """A statement to check, or a yes/no question about what an MP did."""
+    return is_claim(question) or bool(re.match(r"^(?:did|has|have|is|was|were|does|do)\b", question.strip(), re.I))
+
+
+def open_check_module():
+    package = "" if __package__ is None else "agent."
+    return importlib.import_module(f"{package}open_check")
+
+
+async def run_claim_check(ctx: Context, question: str, member_id: int | None,
+                          open_check: bool = False) -> tuple[dict | None, str | None]:
     """Ask the Evidence Agent when configured; otherwise, or if it fails, check locally.
 
+    With open_check, claims that match no reviewed case get an automated check of the
+    MP's live parliamentary record (result["mode"] == "open").
     Returns (result, evidence_agent_address_or_None).
     """
     address = evidence_agent_address()
@@ -129,16 +162,29 @@ async def run_claim_check(ctx: Context, question: str, member_id: int | None) ->
             request_id = str(uuid4())
             response, _status = await ctx.send_and_receive(
                 address,
-                proto.EvidenceRequest(request_id=request_id, question=question, member_id=member_id),
+                proto.EvidenceRequest(request_id=request_id, question=question, member_id=member_id,
+                                      open_check=open_check),
                 response_type=proto.EvidenceResponse,
-                timeout=EVIDENCE_TIMEOUT,
+                timeout=OPEN_CHECK_EVIDENCE_TIMEOUT if open_check else EVIDENCE_TIMEOUT,
             )
             if response is not None and response.request_id == request_id and not response.error:
-                result = response.result
-                return (result if isinstance(result, dict) else None), address
+                result = response.result if isinstance(response.result, dict) else None
+                return (result if reviewed_case_applies(question, result) else None), address
         except Exception:
-            pass  # fall back to the local checker below
-    return await asyncio.to_thread(check_claim, question, member_id), None
+            pass  # fall back to the local reviewed checker below (no slow open check on this path)
+        result = await asyncio.to_thread(check_claim, question, member_id)
+        return (result if reviewed_case_applies(question, result) else None), None
+    result = await asyncio.to_thread(check_claim, question, member_id)
+    if not reviewed_case_applies(question, result):
+        result = None
+    if result is None and open_check and member_id is not None:
+        member = next((m for m in MEMBERS if m["id"] == member_id), None)
+        if member is not None:
+            try:
+                result = await asyncio.wait_for(asyncio.to_thread(open_check_module().check, question, member), 15)
+            except Exception:
+                result = None
+    return result, None
 
 
 def live_check_note(result: dict) -> str:
@@ -620,8 +666,18 @@ def create_agent(*, luxor_once: bool = False) -> Agent:
                     selected_id = CLAIM_MEMBER_IDS[case_id]
             member = find_member(question)
             member_id = selected_id if selected_id is not None else (member["id"] if member else None)
-            checked, via = await run_claim_check(ctx, question, member_id)
-            if checked is not None:
+            wants_open = False
+            if member_id is not None and claim_like(question):
+                topic_member = next((m for m in MEMBERS if m["id"] == member_id), None)
+                wants_open = bool(topic_member and open_check_module().topic_terms(question, topic_member))
+            checked, via = await run_claim_check(ctx, question, member_id, open_check=wants_open)
+            if isinstance(checked, dict) and checked.get("mode") == "open":
+                answer = open_check_module().render(checked, MAX_REPLY - 80)
+                if via:
+                    answer += evidence_attribution(via)
+                clarify, status = False, "open-check"
+                pending.pop(key, None)
+            elif checked is not None:
                 status = checked.get("status", "unsupported")
                 answer, _ = checked_answer(checked)
                 if via and status == "checked" and answer.startswith("Verdict"):

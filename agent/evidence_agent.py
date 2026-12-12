@@ -39,6 +39,13 @@ def _chat_module():
     return importlib.import_module("agent.uagents_chat" if __package__ else "uagents_chat")
 
 
+OPEN_CHECK_TIMEOUT_S = 15
+
+
+def _open_check():
+    return importlib.import_module("agent.open_check" if __package__ else "open_check")
+
+
 def allowed_senders() -> set[str]:
     return {item.strip() for item in os.environ.get("EVIDENCE_ALLOWED_SENDERS", "").split(",") if item.strip()}
 
@@ -74,7 +81,16 @@ async def gather_evidence(request: EvidenceRequest) -> EvidenceResponse:
                 asyncio.to_thread(chat.live_written_questions, request.member_id), LIVE_TIMEOUT_S)
         except Exception:
             live = []
-    if isinstance(result, dict) and tavily_sources.enabled():
+    if not chat.reviewed_case_applies(question, result):
+        result = None  # a reviewed case about a different topic must not answer this claim
+    if result is None and request.open_check and request.member_id is not None:
+        member = next((m for m in chat.MEMBERS if m["id"] == request.member_id), None)
+        if member is not None:
+            try:
+                result = await asyncio.wait_for(asyncio.to_thread(_open_check().check, question, member), OPEN_CHECK_TIMEOUT_S)
+            except Exception:
+                result = None  # the chat agent then gives its usual safe answer
+    if isinstance(result, dict) and result.get("mode") != "open" and tavily_sources.enabled():
         sources = result.get("sources") if isinstance(result.get("sources"), list) else []
         checks = tavily_sources.cached_checks(sources)
         if checks:
