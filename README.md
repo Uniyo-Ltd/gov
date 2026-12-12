@@ -14,11 +14,11 @@ Fetch is planned as the main track, with Luxor Agent Cloud as a Power-Up; event 
 
 **[Remaining tasks by owner](todo.md)**
 
-**[Two-person live submission checklist (12 Dec)](docs/sprint-proof/SUBMIT.md)** · [Hackpack notes](docs/sprint-proof/HACKPACK.md)
+**[Two-person live submission checklist (12 Dec)](docs/sprint-proof/SUBMIT.md)** · [Hackpack notes](docs/sprint-proof/HACKPACK.md) · **[How we use each track and sponsor](docs/sprint-proof/TRACKS.md)**
 
 - [Submission write-up](https://github.com/Uniyo-Ltd/gov/blob/westminster-unwrapped/docs/sprint-proof/WRITEUP.md) ([working copy](docs/sprint-proof/WRITEUP.md))
 - [Public repository](https://github.com/Uniyo-Ltd/gov/tree/westminster-unwrapped)
-- Project name: Ask Westminster. Agent name in code: **Westminster Public Records Agent**. Public Agentverse address: **pending** owner connection and independent verification.
+- Project name: Ask Westminster. Agent name in code: **Westminster Public Records Agent**. Agentverse: three agents registered with mailboxes (addresses under [Chat and agents](#chat-and-agents)); independent ASI:One verification is still pending.
 
 
 The core checks are free and use dated public records by default. An opt-in fictional ad edition (`edition`, `plain edition`, or `sponsored edition`) is separate from the explicit `payment demo` chat command: that command runs a simulated £1 newsroom batch without charging anyone. Run the same local simulation with `python -m agent.payment_demo`. There are no live ads or payments.
