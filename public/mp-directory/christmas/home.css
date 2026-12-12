@@ -1,0 +1,59 @@
+
+html, body { margin: 0; min-height: 100%; background: #071326; }
+#advent {
+  --gold: #f0d28e;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  padding: clamp(20px, 3vh, 34px) 20px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff8e9;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#advent *, #advent *::before, #advent *::after { box-sizing: border-box; }
+.advent-hero { position: relative; z-index: 1; text-align: center; margin: 0 auto clamp(24px, 4vh, 40px); }
+.hero-rule { display: block; color: var(--gold); font-size: 18px; line-height: 1; }
+.hero-rule::before, .hero-rule::after { content: ''; display: inline-block; width: clamp(42px, 8vw, 105px); border-top: 1px solid #e4c477cc; vertical-align: middle; margin: 0 13px 5px; }
+.advent-hero h1 { margin: 7px 0 10px; font-size: clamp(2.3rem, 5vw, 4.25rem); line-height: 1.05; font-weight: 400; letter-spacing: -.045em; text-shadow: 0 2px 24px #020916; }
+.advent-hero h1 i { color: #f0cf81; font-weight: 400; }
+.advent-hero p { margin: 0; color: #eee8dc; font: 500 clamp(.9rem, 1.35vw, 1.05rem)/1.45 system-ui, sans-serif; letter-spacing: .015em; }
+#doors { position: relative; z-index: 1; width: min(60vw, 920px); margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.25vw, 18px); flex: 1; max-height: 590px; }
+.advent-door { --door: #164a3c; --door-light: #34745c; position: relative; isolation: isolate; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 10px 8px 8px; border: 1px solid #f0d28e; border-radius: 5px 5px 3px 3px; color: #fff8e9; background: linear-gradient(115deg, #fff2 0 1px, transparent 1px 100%), linear-gradient(135deg, var(--door-light), var(--door) 45%, #0b3029); box-shadow: inset 0 0 0 3px #e7c98333, inset 0 0 0 5px #081c1c55, inset 0 1px 1px #fff8, 0 8px 18px #02081572; cursor: pointer; transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, filter .3s; }
+.advent-door::before { content: ''; position: absolute; inset: 6px; border: 1px solid #f2d58dbb; border-radius: 2px; pointer-events: none; }
+.advent-door::after { content: ''; position: absolute; inset: 10px 12px; border: 1px solid #fff3; border-radius: 45% 45% 2px 2px; pointer-events: none; }
+.door-tone-0 { --door: #762b3b; --door-light: #b85155; }
+.door-tone-1 { --door: #164555; --door-light: #347c87; }
+.door-tone-2 { --door: #28513b; --door-light: #54804b; }
+.door-number { position: relative; z-index: 1; font: 400 clamp(1.2rem, 2.35vw, 2rem)/1 Georgia, 'Times New Roman', serif; text-shadow: 0 2px 7px #07121c; }
+.door-ornament { position: relative; z-index: 1; width: 76%; height: 46%; margin-top: auto; margin-bottom: 5%; object-fit: contain; filter: drop-shadow(0 5px 5px #0308128c); }
+.door-knob { position: absolute; right: 12%; top: 52%; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff0bd, #d5a74e 60%, #805426); box-shadow: 0 1px 3px #030812; }
+.advent-door:hover, .advent-door:focus-visible { z-index: 2; transform: translateY(-5px) perspective(700px) rotateY(-4deg); box-shadow: inset 0 0 0 3px #e7c98355, 0 14px 28px #020815a8, 0 0 20px #efcc7888; }
+.advent-door:focus-visible { outline: 2px solid #ffe9ae; outline-offset: 3px; }
+.advent-door.is-today { border-color: #ffe09a; box-shadow: inset 0 0 0 3px #e7c98366, 0 0 22px #f1c86eaa, 0 8px 18px #02081572; }
+.advent-door.is-visited::before { border-color: #ffe6a9; }
+@media (max-width: 759px), (orientation: portrait) {
+  #advent { min-height: 100svh; padding: 0 13px max(22px, env(safe-area-inset-bottom)); }
+  .advent-hero { height: max(155px, 23svh); flex: 0 0 max(155px, 23svh); width: 100%; display: flex; flex-direction: column; justify-content: center; margin: 0 0 10px; }
+  .hero-rule { font-size: 15px; }
+  .advent-hero h1 { max-width: 340px; margin: 5px auto 8px; font-size: clamp(2.05rem, 9vw, 3.1rem); line-height: .98; }
+  .advent-hero h1 i { display: block; }
+  .advent-hero p { width: min(64vw, 300px); margin: 0 auto; font-size: .84rem; }
+  #doors { width: min(100%, 520px); max-height: none; min-height: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: clamp(6px, 1.8vw, 10px); flex: 1; }
+  #advent.winter-narrow #doors { margin: 0; }
+  .advent-door { padding: 6px 3px 3px; }
+  .advent-door::before { inset: 4px; }
+  .advent-door::after { inset: 7px; }
+  .door-number { font-size: clamp(1.05rem, 5vw, 1.55rem); }
+  .door-ornament { width: 76%; height: 43%; margin-bottom: 4%; }
+  .door-knob { width: 5px; height: 5px; right: 10%; }
+}
+@media (max-height: 620px) {
+  #advent { padding-top: 10px; }
+  .advent-hero { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .advent-door { transition: none; } }
+#advent{height:100svh;min-height:455px}#doors{min-height:235px}.advent-hero h1 i{margin-inline:.04em .12em}.door-ornament{margin-block:auto}.advent-door{justify-content:space-evenly}.door-number{margin-top:3px}
+@media(max-width:759px),(orientation:portrait){#advent{height:100svh;min-height:485px;padding-top:0}.advent-hero h1{max-width:60vw;font-size:clamp(27px,8vw,46px);line-height:1.03;text-wrap:balance;margin:3px auto 7px}.advent-hero h1 i{display:inline;margin:0}.advent-hero p{font-size:clamp(12px,3.25vw,15px);max-width:52vw;text-wrap:balance;line-height:1.24;text-shadow:0 1px 4px #000}.advent-hero{background:radial-gradient(ellipse 43% 78% at center,#03152dd9 0%,#03152dbb 59%,transparent 100%)}#doors{min-height:300px}.door-ornament{margin:auto}.door-number{margin-top:2px}}

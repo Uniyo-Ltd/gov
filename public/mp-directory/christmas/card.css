@@ -1,0 +1,80 @@
+/* Collectible card: all rules are scoped to the native story dialog. */
+#story.collectible-dialog {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(430px, calc(100vw - 16px));
+  max-width: none;
+  height: min(680px, calc(100dvh - 16px));
+  max-height: calc(100dvh - 16px);
+  margin: auto;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f9f0d8;
+  perspective: 1400px;
+}
+#story.collectible-dialog::backdrop { background: rgb(3 12 29 / 82%); backdrop-filter: blur(7px); }
+#story .collectible, #story .collectible * { box-sizing: border-box; }
+#story .collectible {
+  --gold: #d8b66a;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 1px solid #f0d797;
+  border-radius: 22px;
+  padding: 7px;
+  background: linear-gradient(135deg, #f0d991, #98743a 18%, #f7e5ae 34%, #896632 52%, #e8cd83 76%, #77572a);
+  box-shadow: 0 30px 90px #0009, inset 0 0 0 1px #fff8;
+}
+#story .collectible::before {
+  position: absolute; z-index: 2; inset: 12px; border: 1px solid rgb(231 201 129 / 58%);
+  border-radius: 15px; content: "✦"; color: #e5c878; font-size: 17px; line-height: 1;
+  padding: 6px; text-align: right; pointer-events: none;
+}
+#story .collectible-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 720ms cubic-bezier(.2,.72,.18,1); }
+#story .collectible.is-flipped .collectible-flipper { transform: rotateY(180deg); }
+#story .collectible-face {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: 27px 22px 18px; border-radius: 15px; border: 1px solid rgb(239 218 166 / 25%);
+  background: radial-gradient(ellipse at 50% 12%, #1a5360 0, #103c50 31%, #0b2942 72%, #071b32 100%);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+#story .collectible-face::after { position: absolute; inset: 7px; border: 1px solid rgb(218 184 105 / 38%); border-radius: 11px; content: ""; pointer-events: none; }
+#story .collectible-back { transform: rotateY(180deg); padding-top: 38px; }
+#story .collectible-topline { z-index: 1; width: 100%; flex: none; color: #e5cb8d; text-align: center; font: 600 .78rem/1.35 system-ui,sans-serif; letter-spacing: .12em; }
+#story .collectible-star { z-index: 1; position: absolute; top: 58px; right: 23px; color: #f4d987; text-shadow: 0 0 12px #f4d98799; }
+#story .collectible-close { position: absolute; z-index: 4; top: 21px; right: 21px; width: 38px; height: 38px; border: 1px solid #dfc47f; border-radius: 50%; background: #09273a; color: #fff2cf; font: 26px/1 Georgia,serif; cursor: pointer; }
+#story .collectible-art { position: relative; z-index: 1; display: block; flex: 0 1 auto; min-height: 0; width: min(100%, 300px); max-height: 34%; margin: 5px auto 2px; object-fit: contain; filter: drop-shadow(0 10px 8px rgb(0 0 0 / 45%)); }
+#story .collectible-title { z-index: 1; flex: none; max-width: 100%; margin: 3px 0 5px; color: #fff4dc; text-align: center; text-wrap: balance; font: 700 clamp(1.45rem, 5.6vw, 2rem)/1.08 Georgia, 'Times New Roman', serif; text-shadow: 0 2px 8px #0008; }
+#story .collectible-lines { z-index: 1; flex: none; width: 100%; margin: 0 auto 8px; text-align: center; }
+#story .collectible-lines p { margin: 2px 0; color: #f4ead6; font: 500 clamp(.82rem, 3.5vw, .98rem)/1.25 system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#story .collectible-flip-button { position: relative; z-index: 1; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 9px; min-height: 44px; margin-top: 4px; padding: 9px 18px; border: 1px solid #e5c87e; border-radius: 999px; background: linear-gradient(#f0d894,#c7a85e); color: #142d3b; font: 700 .9rem/1 system-ui,sans-serif; box-shadow: 0 4px 12px #0004; cursor: pointer; }
+#story .collectible-flip-icon { font-size: 1.25rem; line-height: .8; }
+#story .collectible-back-title { margin: 18px 0 5px; }
+#story .collectible-seat { z-index: 1; flex: none; margin: 0 0 14px; color: #e2ce9f; text-align: center; font: 500 .95rem/1.4 system-ui,sans-serif; }
+#story .collectible-detail { z-index: 1; flex: none; width: 100%; margin: 0 0 12px; color: #fff4df; text-align: left; font: 1rem/1.5 Georgia,'Times New Roman',serif; white-space: pre-line; }
+#story .collectible-date { z-index: 1; flex: none; margin: 0 0 10px; color: #ddc786; text-align: center; font: .8rem/1.4 system-ui,sans-serif; }
+#story .collectible-source { z-index: 1; display: block; flex: none; max-width: 100%; margin: 5px 0 12px; color: #f2d991; text-align: center; font: 600 .88rem/1.5 system-ui,sans-serif; overflow-wrap: anywhere; text-underline-offset: 3px; }
+#story .collectible-flip-back { margin: 12px 0 2px; }
+#story .collectible button:focus-visible, #story .collectible a:focus-visible { outline: 3px solid #fff5d0; outline-offset: 3px; }
+@media (max-width: 380px) {
+  #story.collectible-dialog { width: calc(100vw - 12px); height: calc(100dvh - 12px); max-height: calc(100dvh - 12px); }
+  #story .collectible { padding: 5px; }
+  #story .collectible-face { padding: 26px 14px 13px; }
+  #story .collectible-back { padding-top: 35px; }
+  #story .collectible-art { max-height: 30%; margin-block: 4px 1px; }
+  #story .collectible-title { font-size: clamp(1.35rem, 6vw, 1.65rem); margin-block: 2px 4px; }
+  #story .collectible-lines { margin-bottom: 5px; }
+  #story .collectible-lines p { font-size: .8rem; }
+  #story .collectible-close { top: 17px; right: 17px; }
+  #story .collectible-back-title { margin-top: 14px; }
+  #story .collectible-seat { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #story .collectible-flipper { transition: none; }
+}
+#story.collectible-dialog{height:min(540px,calc(100dvh - 20px));width:min(388px,calc(100vw - 20px))}#story .collectible-face{justify-content:safe center}#story .collectible-front{gap:clamp(4px,1.2svh,10px)}#story .collectible-art{max-height:40%}#story .collectible-lines p{font-size:clamp(13px,4vw,16px);overflow:visible;text-overflow:clip;white-space:normal}#story .collectible-title{font-size:clamp(21px,6.5vw,28px)}#story .collectible-back-title{font-size:clamp(19px,6vw,24px)}
