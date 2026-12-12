@@ -16,11 +16,18 @@ try {
   await writeFile(join(compiled, 'package.json'), '{"type":"commonjs"}');
   execFileSync(join(root,'node_modules/.bin/tsc'), ['--strict','--skipLibCheck','--target','es2020','--module','commonjs','--jsx','react-jsx','--esModuleInterop','--resolveJsonModule','--outDir',compiled,'src/app/page.tsx'], {cwd:root,stdio:'inherit'});
   const page = createRequire(import.meta.url)(join(compiled,'app/page.js'));
-  const body = renderToStaticMarkup(page.default());
   const {title,description}=page.metadata;
+  const homeBody = renderToStaticMarkup(await page.default({}));
+  const checkerBody = renderToStaticMarkup(await page.default({searchParams: Promise.resolve({check:'1'})}));
   // Vercel serves the bundled function. Plain static hosts run the local evidence engine.
   const agentConfig = `<script>if(location.hostname.endsWith(".vercel.app"))window.CIVIC_AGENT_ENDPOINT="/api/ask"</script>`;
-  const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08080A"><title>${title}</title><meta name="description" content="${description}"><meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta name="twitter:card" content="summary"><link rel="icon" href="./mp-directory/art/civic-mark.svg" type="image/svg+xml"><link rel="stylesheet" href="./mp-directory/sprint-tokens.css">${agentConfig}</head><body>${body}</body></html>`;
+  const shell = (body, {checker=false}={}) => {
+    const pageTitle = checker ? 'Ask Westminster' : title;
+    const checkerAssets = checker ? `<link rel="stylesheet" href="./mp-directory/sprint-tokens.css">${agentConfig}` : '';
+    return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071326"><title>${pageTitle}</title><meta name="description" content="${description}"><meta property="og:type" content="website"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${description}"><meta name="twitter:card" content="summary"><link rel="icon" href="./mp-directory/art/civic-mark.svg" type="image/svg+xml">${checkerAssets}</head><body>${body}</body></html>`;
+  };
+  const html = shell(homeBody);
+  const checkerHtml = shell(checkerBody, {checker:true});
   await mkdir(out, {recursive:true});
   await mkdir(join(out, 'demo'), {recursive:true});
   for (const file of ['index.html', 'scan.png', 'phone.png']) {
@@ -38,6 +45,7 @@ try {
   await writeFile(join(dataDir,'scored-cases.json'),JSON.stringify(scored));
   for (const dir of ['commons-portraits','mp-directory']) await cp(join(root,'public',dir),join(out,dir),{recursive:true});
   await writeFile(join(out,'index.html'),html);
+  await writeFile(join(out,'checker.html'),checkerHtml);
   await build({
     entryPoints:[join(root,'agent/vercel/ask.mjs')],
     outfile:join(out,'api/ask.mjs'),
