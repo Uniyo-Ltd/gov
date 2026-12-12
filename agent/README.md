@@ -9,6 +9,8 @@
 ## Sprint onboarding and submission
 
 - [Hackpack notes](../docs/sprint-proof/HACKPACK.md)
+- [Luxor sponsor runbook](../docs/sprint-proof/SPONSOR_PROOF.md)
+In an actual ACP chat, try `audit edition` for the local edition audit. It evaluates whether the result changes when either publisher is removed and cites dated public evidence. This local prompt does not prove a live Luxor run.
 - [Submission write-up](https://github.com/Uniyo-Ltd/gov/blob/westminster-unwrapped/docs/sprint-proof/WRITEUP.md) ([working copy](../docs/sprint-proof/WRITEUP.md))
 - [Public repository](https://github.com/Uniyo-Ltd/gov/tree/westminster-unwrapped)
 

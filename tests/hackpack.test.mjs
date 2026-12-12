@@ -66,3 +66,35 @@ test('strict requires the agent profile address in both READMEs', () => {
   assert.doesNotMatch(r.stdout,/HUMAN APP CHECK/);
  } finally {rmSync(f.dir,{recursive:true,force:true});}
 });
+test('Luxor template exposes manual attestations separately', () => {
+ const f=fakeProject({});
+ try {
+  const r=f.run('--luxor','--template'); assert.equal(r.status,0,r.stderr);
+  const fields=JSON.parse(r.stdout);
+  assert.equal(fields.luxorItem1,false); assert.equal(fields.luxorItem2,false); assert.equal(fields.luxorItem3,false);
+ } finally {rmSync(f.dir,{recursive:true,force:true});}
+});
+test('Luxor strict audit rejects missing and simulated-only proof', () => {
+ const f=fakeProject({...completeFiles,
+  'agent/luxor_audit.py':'# Sandbox.create()\\n# .exec()',
+  'agent/requirements.txt':'luxor-ai==1.9.1',
+  'agent/uagents_chat.py':'chat_protocol_spec ChatMessage luxor audit edition',
+ });
+ const evidence=path.join(f.dir,'PRIVATE.json');
+ try {
+  let r=f.run('--luxor','--strict'); assert.equal(r.status,1); assert.match(r.stdout,/MANUAL LUXOR EVIDENCE/);
+  writeFileSync(evidence,JSON.stringify({luxorItem1:true,luxorItem2:true,luxorItem3:true}));
+  r=f.run('--luxor','--strict','--evidence',evidence);
+  assert.equal(r.status,1); assert.match(r.stdout,/Sandbox\.create and \.exec/);
+  assert.doesNotMatch(r.stdout,/MANUAL LUXOR EVIDENCE/);
+ } finally {rmSync(f.dir,{recursive:true,force:true});}
+});
+test('Luxor local code and dependency indicators cannot be replaced by manual attestations', () => {
+ const f=fakeProject({...completeFiles,'agent/uagents_chat.py':'chat_protocol_spec ChatMessage'});
+ const evidence=path.join(f.dir,'PRIVATE.json');
+ try {
+  writeFileSync(evidence,JSON.stringify({luxorItem1:true,luxorItem2:true,luxorItem3:true}));
+  const r=f.run('--luxor','--strict','--evidence',evidence);
+  assert.equal(r.status,1); assert.match(r.stdout,/agent\/luxor_audit\.py/); assert.match(r.stdout,/luxor-ai==1\.9\.1/);
+ } finally {rmSync(f.dir,{recursive:true,force:true});}
+});

@@ -2,7 +2,7 @@
 
 ## Sprint proof: inherited work and changes
 
- The progression is documented with direct GitHub comparisons: [09ea0b7 → 8a50fb3](https://github.com/Uniyo-Ltd/gov/compare/09ea0b7...8a50fb3) · [8a50fb3 → b502dc5](https://github.com/Uniyo-Ltd/gov/compare/8a50fb3...b502dc5). At `b502dc5`, **52 offline tests passed** and a **fresh anonymous build** completed. Two of four Vercel source rechecks succeeded. This historical result is distinct from the latest local proof: **53 offline tests (22 Node + 31 Python)**, including chat readability and a clarification rehearsal. The rehearsal is local only; it is not real user feedback or live registration. The public website currently uses dated records; source rechecks do not establish live service accuracy or verify every source.
+ The progression is documented with direct GitHub comparisons: [09ea0b7 → 8a50fb3](https://github.com/Uniyo-Ltd/gov/compare/09ea0b7...8a50fb3) · [8a50fb3 → b502dc5](https://github.com/Uniyo-Ltd/gov/compare/8a50fb3...b502dc5). At `b502dc5`, **52 offline tests passed** and a **fresh anonymous build** completed. Two of four Vercel source rechecks succeeded. This historical result is distinct from the latest local proof: **67 offline tests (25 Node + 42 Python)**, including chat readability and a clarification rehearsal. The rehearsal is local only; it is not real user feedback or live registration. The public website currently uses dated records; source rechecks do not establish live service accuracy or verify every source.
 
 This proof does not establish live ASI:One discovery/execution, agent registration, outside users or revenue. See [WRITEUP](WRITEUP.md) for the user-facing demo, example correction, limits and links.
 

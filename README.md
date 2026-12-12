@@ -8,6 +8,8 @@ Help a newsletter editor check a public claim before publishing. Ask Westminster
 
 Ask Westminster is a civic evidence prototype built for Merry Shipmas London, December 2026. Reviewed example cases cover East Thanet's 44 bus link and Reading Central's Pink 22. The records are dated snapshots, not live timetables.
 
+Fetch is planned as the main track, with Luxor Agent Cloud as a Power-Up; event enrollment is unconfirmed. Prioritize Fetch, and skip Luxor if unfunded. See the [sponsor proof runbook](docs/sprint-proof/SPONSOR_PROOF.md). Run `python -m agent.luxor_audit` or ask the local chat `audit edition` for offline evidence only; neither is sponsor proof.
+
 ## Sprint onboarding and submission
 
 **[Remaining tasks by owner](todo.md)**

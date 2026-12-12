@@ -15,13 +15,13 @@ The checker presents dated evidence and limits; a person reviews revised wording
 
 ## Evidence, tools and limits
 
-Latest local proof: **53 offline tests passed (22 Node + 31 Python)**, including chat readability and a clarification rehearsal; see [sprint proof and dated screenshots](CHANGELOG.md). Historical proof at `b502dc5` remains distinct: 52 offline tests, a fresh anonymous build, and Vercel source rechecks succeeding for 2 of 4 checked sources. Neither establishes live service verification.
+Latest local proof: **67 offline tests passed (25 Node + 42 Python)**, including chat readability and a clarification rehearsal; see [sprint proof and dated screenshots](CHANGELOG.md). Historical proof at `b502dc5` remains distinct: 52 offline tests, a fresh anonymous build, and Vercel source rechecks succeeding for 2 of 4 checked sources. Neither establishes live service verification.
 
 Fact checks are free. Ads are absent from the event rules; the optional fictional ad-preview is only a card preview, not a real campaign, sponsor or paid placement. The local £1 batch-payment protocol is simulation only: no real payment, revenue or commercial launch. No personal data is needed; do not submit it.
 
 This project builds on credited pre-sprint work, including the existing site, 24 stories, 650-member directory, reviewed case records, search, receipts, browser checker and server handler. The pre-sprint baseline and detailed evidence remain documented in [CHANGELOG](CHANGELOG.md); sprint changes and inherited work are distinguished there.
 
-Agent registration/profile, independent live ASI:One discovery and end-to-end execution, provider usage, outside-user counts and both event submissions remain pending. Offline tests, screenshots, the public site and source rechecks do not prove these. No user counts or revenue are claimed. The selected plan is Fetch main with no optional Power-Ups. See the [two-person Fetch plan](HACKPACK.md).
+Agent registration/profile, independent live ASI:One discovery and end-to-end execution, provider usage, outside-user counts and both event submissions remain pending. Offline tests, screenshots, the public site and source rechecks do not prove these. No user counts or revenue are claimed. Fetch main with Luxor Agent Cloud Power-Up is the plan; event enrollment is unconfirmed. Prioritize Fetch and skip Luxor if unfunded. See the [two-person plan](HACKPACK.md) and [Luxor runbook](SPONSOR_PROOF.md).
 
 **Tools and licence:** Built with OpenAI Codex and omp/Astra, using the repository’s JavaScript/TypeScript, Rust/WASM and Python uAgents components. Code is MIT licensed ([LICENSE](../../LICENSE)); data and portraits retain their own terms and credits, documented in their source notices. Local test/build evidence is not proof of live agent operation.
 

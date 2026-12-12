@@ -12,6 +12,7 @@ import importlib
 import os
 import re
 import subprocess
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -237,15 +238,25 @@ class LocalQuota:
         return True
 
 
-def create_agent() -> Agent:
+def create_agent(*, luxor_once: bool = False) -> Agent:
     seed = os.environ.get("UAGENT_SEED")
     if not seed:
-        raise RuntimeError("Set UAGENT_SEED to a private uAgents seed before startup.")
-    agent = Agent(name="Westminster Public Records Agent", seed=seed,
-                  port=int(os.environ.get("UAGENT_PORT", "8001")), mailbox=True, publish_agent_details=True)
+        raise RuntimeError("Set UAGENT_SEED to a private uagents seed before startup.")
+    agent = Agent(
+        name="Westminster Public Records Agent", seed=seed,
+        port=int(os.environ.get("UAGENT_PORT", "8001")), mailbox=True,
+        publish_agent_details=True,
+        readme_path=str(Path(__file__).resolve().with_name("README.md")),
+        description="Evidence-led Westminster public-record answers with dated sources and cautious corrections.",
+    )
     protocol = Protocol(spec=chat_protocol_spec)
     quota = LocalQuota()
-
+    authorized_sender = os.environ.get("LUXOR_AUDIT_SENDER", "")
+    from uagents_core.identity import is_valid_address
+    audit_allowed = (
+        luxor_once and authorized_sender.startswith("agent1")
+        and is_valid_address(authorized_sender) and bool(os.environ.get("LUXOR_API_KEY"))
+    )
     @protocol.on_message(ChatAcknowledgement)
     async def handle_acknowledgement(ctx: Context, sender: str, msg: ChatAcknowledgement):
         return
@@ -255,6 +266,7 @@ def create_agent() -> Agent:
 
     @protocol.on_message(ChatMessage)
     async def handle_message(ctx: Context, sender: str, msg: ChatMessage):
+        nonlocal audit_allowed
         key = pending_key(sender, getattr(ctx, "session", ""))
         now = time.monotonic()
         for old_key, expires in list(replied.items()):
@@ -278,6 +290,11 @@ def create_agent() -> Agent:
         if has_lifecycle and not text_parts:
             pending.pop(key, None)
             return
+        raw_audit_command = (
+            len(msg.content) == 1
+            and isinstance(msg.content[0], TextContent)
+            and msg.content[0].text in {"audit edition", "audit edition live"}
+        )
         question = clean(" ".join(text_parts), MAX_TEXT)
         if not question:
             pending.pop(key, None)
@@ -287,15 +304,32 @@ def create_agent() -> Agent:
             status = "unsupported"
         elif POSTCODE.search(question):
             answer, clarify = "This agent does not need or use postcodes. Ask by MP name or constituency instead.", False
+        elif raw_audit_command:
+            pending.pop(key, None)
+            live = text_parts[0] == "audit edition live"
+            if live and (not audit_allowed or sender != authorized_sender):
+                answer = "Live audit is unavailable. Confirm the authorized Agent address, Luxor configuration and single-use approval with the operator."
+            else:
+                if live:
+                    audit_allowed = False
+                try:
+                    package = "" if __package__ is None else "agent."
+                    audit = importlib.import_module(f"{package}luxor_audit")
+                    answer = await asyncio.wait_for(audit.audit_edition(live=live), timeout=90 if live else 20)
+                    if not isinstance(answer, str) or not answer or len(answer) > MAX_REPLY:
+                        raise ValueError("invalid audit response")
+                except Exception:
+                    answer = "The edition audit could not be completed safely. Check startup, Luxor configuration, network availability, and the operator-approved one-shot setting; review local logs without sharing secrets."
+            contents = [TextContent(type="text", text=answer), EndSessionContent(type="end-session")]
+            await ctx.send(sender, ChatMessage(timestamp=datetime.now(timezone.utc), msg_id=uuid4(), content=contents))
+            return
         elif question.casefold() == "payment demo":
             pending.pop(key, None)
             package = "" if __package__ is None else "agent."
             try:
                 desk = importlib.import_module(f"{package}editor_desk")
                 payment_demo = importlib.import_module(f"{package}payment_demo")
-                answer = await asyncio.wait_for(
-                    payment_demo.run_demo(desk.build_brief), timeout=12
-                )
+                answer = await asyncio.wait_for(payment_demo.run_demo(desk.build_brief), timeout=12)
                 if not isinstance(answer, str) or len(answer) > MAX_REPLY:
                     raise ValueError("payment demo reply too long")
             except Exception:
@@ -386,4 +420,4 @@ def create_agent() -> Agent:
 
 
 if __name__ == "__main__":
-    create_agent().run()
+    create_agent(luxor_once="--luxor-once" in sys.argv[1:]).run()

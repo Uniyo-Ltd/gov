@@ -1,7 +1,7 @@
 
 # Two-person plan · Fetch main
 
-**Decision:** Choose Fetch as the main track and no optional Power-Ups. The official [Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack), [event rules](https://merryshipmas.com/rules) and [terms](https://merryshipmas.com/terms) govern. Public web access and local protocols are available; agent registration and ASI:One evidence remain pending.
+**Plan:** Fetch main with Luxor Agent Cloud Power-Up; event enrollment is unconfirmed. The official [Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack), [event rules](https://merryshipmas.com/rules) and [terms](https://merryshipmas.com/terms) govern. Public web access and local protocols are available; agent registration and ASI:One evidence remain pending. Prioritize Fetch; skip Luxor if unfunded.
 
 | Status · 12 Dec 2026 | Evidence and next step |
 |---|---|
@@ -33,6 +33,8 @@
 
 **Optional local protocol preview:** use the ASI:One commands edition and payment demo only as a local protocol preview. It is not a claim of real payment, revenue or live sponsor activity.
 
+**Luxor Power-Up:** Local `python -m agent.luxor_audit` and chat prompt `audit edition` are offline checks, not paid use or proof. See the [Luxor runbook](SPONSOR_PROOF.md). Event enrollment is unconfirmed; confirm it in the app before claiming it.
+
 ## Offline evidence commands
 
 Run the template command once, then strict validation. Mark an item true only when it is genuinely completed; a template does not establish evidence.
@@ -40,4 +42,5 @@ Run the template command once, then strict validation. Mark an item true only wh
 ```sh
 node scripts/check-hackpack.mjs --template > "$HOME/ask-west-evidence.json"
 node scripts/check-hackpack.mjs --evidence "$HOME/ask-west-evidence.json" --strict
+node scripts/check-hackpack.mjs --luxor --strict
 ```

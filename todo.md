@@ -1,19 +1,23 @@
-# Ask Westminster · submission checklist
+# Ask Westminster · submit by 20 Dec 2026, 07:59 UTC
 
-**Shipmas closes 20 Dec 2026, 07:59 UTC** · [Rules](https://merryshipmas.com/rules) · [Fetch requirements](docs/sprint-proof/HACKPACK.md) · [Full checklist](docs/sprint-proof/SUBMIT.md)
+[Demo](https://commons-critter-christmas.vercel.app/?check=1) · [Rules](https://merryshipmas.com/rules) · [Fetch checklist](docs/sprint-proof/HACKPACK.md) · [Luxor runbook](docs/sprint-proof/SPONSOR_PROOF.md)
 
-## Start in parallel
+- [x] Public repo and demo. Fetch ACP, signed editorial handoff and `audit edition` tested locally. Payment and ads are demos.
 
-- [ ] **Lead** — Publish the [demo](https://commons-critter-christmas.vercel.app/?check=1) in [Shipmas](https://app.merryshipmas.com/). Pick Fetch.ai and a team of two.
-- [ ] **Sunil** — Test two other projects via in-app tester links for **45+ seconds each**. Leave one specific note per project.
-- [ ] **Lead** — [Run the agent](agent/README.md) and register **Westminster Public Records Agent** on [Agentverse](https://agentverse.ai/). Verify a live ACP exchange. Add both badges to the profile and its URL, name and address to both READMEs.
-- [ ] **Both** — Get notes from two builders. Ship, explain and retest one requested fix. Confirm **2/2/1** unlocks Submit.
+## Start together
 
-## Capture proof and submit twice
+- [ ] **Lead** — In [Shipmas](https://app.merryshipmas.com/), confirm team of two, select **Fetch.ai** main + **Luxor Agent Cloud** Power-Up and publish V1. Confirm check-in for the London local prize.
+- [ ] **Sunil** — Test two other projects via their tester links for **45+ seconds each**. Give one specific note per project.
+- [ ] **Both** — Get two builders’ notes. Ship, explain and retest one requested change. Verify **2/2/1**. Track outside users separately.
 
-- [ ] **Sunil** — Find the agent independently in [ASI:One](https://asi1.ai/). Check a claim, show tool results and correct it in chat. Share the chat and [record 3–5 minutes](docs/sprint-proof/DEMO.md).
-- [ ] **Lead** — Finish the [write-up](docs/sprint-proof/WRITEUP.md) with before/after evidence, prior work, AI tools and licences. Check all public links signed out.
-- [ ] **Lead** — [Submit in London](https://asi1.ai/festival/merry-shipmas-ldn/dashboard). Share the Team ID privately so **Sunil** can join. Verify **Submitted**.
-- [ ] **Lead** — [Submit in Shipmas](https://app.merryshipmas.com/) and save the [email receipt](https://merryshipmas.com/terms).
+## Prove it
 
-**Scoring** — Document progress (40 points, tie-break) and verified use by people outside the event (20). Exclude builders, peer testers and voters. The £1 payment and ad are simulations.
+- [ ] **Lead** — [Run the Fetch agent](agent/README.md). Verify [Agentverse](https://agentverse.ai/) registration, both badges and a live ACP reply. Put its name, public address and profile URL in both READMEs.
+- [ ] **Lead** — Confirm [Luxor credits and auto-reload](https://app.luxor.ai/billing). Run **one** approved in-product Sandbox audit. Publish redacted proof with its decision, UTC, run reference and dashboard match. Local tests don’t count. Skip Luxor if unfunded.
+- [ ] **Sunil** — Find the agent independently in [ASI:One](https://asi1.ai/). Complete a correction in chat with sources and tools. Save the shared chat and [record 3–5 minutes](docs/sprint-proof/DEMO.md).
+- [ ] **Both** — Validate the problem with a real editor; add shared-chat and video links to the README.
+
+## Submit twice
+
+- [ ] **Lead** — Finish the [write-up](docs/sprint-proof/WRITEUP.md), disclose prior work, AI and licences. Check links signed out. [Submit to London](https://asi1.ai/festival/merry-shipmas-ldn/dashboard). **Sunil** joins via private Team ID. Verify **Submitted**.
+- [ ] **Lead** — [Submit in Shipmas](https://app.merryshipmas.com/), save the [email receipt](https://merryshipmas.com/terms) and keep the demo and agent online through 23 Dec.

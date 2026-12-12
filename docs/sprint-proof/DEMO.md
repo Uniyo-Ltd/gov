@@ -28,6 +28,8 @@ Never invent a note, tester, outcome, metric or timestamp. Keep detailed records
 
 The commands `edition`, `plain edition`, `sponsored edition` and `payment demo` are local simulations only, not part of the live-discovery proof. A sponsored edition is fictional. Payment demo transfers no money and generates no revenue. Do not present these as live sponsor activity, ads, payment or paid usage.
 
+The local `audit edition` prompt and `python -m agent.luxor_audit` are offline checks only. The [Luxor runbook](SPONSOR_PROOF.md) describes the separate approved live proof; neither track selection is verified here.
+
 ## Evidence and limits
 
 Capture the actual agent discovery result, prompts, replies, citations and dates, any clarification, and visible errors. Preserve failures. A local protocol test does not prove ACP service, Agentverse registration or independent ASI:One discovery. A dated snapshot does not establish present-day conditions. No real-time punctuality, sole causation, guaranteed future service, outside-user count, provider spend or official submission should be claimed without separate direct evidence.

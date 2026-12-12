@@ -11,10 +11,12 @@ Deadline: 20 Dec 2026, 07:59 UTC. Lead: publish V1 now in the builder app, selec
 ## Ready to show
 
 - [x] Public project: [checker](https://commons-critter-christmas.vercel.app/?check=1) and [GitHub repository](https://github.com/Uniyo-Ltd/gov/tree/westminster-unwrapped).
-- [x] Fresh-clone setup and runnable project instructions are in the repository. Local checks passed: 22 Node and 31 Python tests, plus the public build and web checks.
+- [x] Fresh-clone setup and runnable project instructions are in the repository. Local checks passed: 25 Node and 42 Python tests, plus the public build and web checks.
 - [x] Both agent repository READMEs have the `innovationlab` and `hackathon` badges.
 - [x] The local problem and tool work, signed research and editorial handoff, simulated £1 payment and opt-in fictional ad were checked offline. These checks do not prove live service or paid use.
 
+
+Plan: Fetch main and Luxor Agent Cloud Power-Up; event enrollment is unconfirmed. Prioritize Fetch and skip Luxor if unfunded. Follow the [Luxor runbook](SPONSOR_PROOF.md); claim sponsor use only after its live proof requirements are observed.
 ## Fetch proof still needed
 
 - [ ] **Lead:** Register **Westminster Public Records Agent** on [Agentverse](https://agentverse.ai/). Keep the actual public profile and address as evidence; never share its secret seed.
