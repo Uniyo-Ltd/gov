@@ -24,7 +24,8 @@ try {
   const shell = (body, {checker=false}={}) => {
     const pageTitle = checker ? 'Ask Westminster' : title;
     const checkerAssets = checker ? `<link rel="stylesheet" href="./mp-directory/sprint-tokens.css">${agentConfig}` : '';
-    return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071326"><title>${pageTitle}</title><meta name="description" content="${description}"><meta property="og:type" content="website"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${description}"><meta name="twitter:card" content="summary"><link rel="icon" href="./mp-directory/art/civic-mark.svg" type="image/svg+xml">${checkerAssets}</head><body>${body}</body></html>`;
+    const analytics = '<script defer src="./mp-directory/vercel-analytics.js"></script>';
+    return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071326"><title>${pageTitle}</title><meta name="description" content="${description}"><meta property="og:type" content="website"><meta property="og:title" content="${pageTitle}"><meta property="og:description" content="${description}"><meta name="twitter:card" content="summary"><link rel="icon" href="./mp-directory/art/civic-mark.svg" type="image/svg+xml">${checkerAssets}${analytics}</head><body>${body}</body></html>`;
   };
   const html = shell(homeBody);
   const checkerHtml = shell(checkerBody, {checker:true});
